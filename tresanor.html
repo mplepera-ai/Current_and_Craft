@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Tresanor | Capital program management for public works agencies
+  </title>
+  <link href="assets/styles.css" rel="stylesheet"/>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+  <meta content="Tresanor brings a public works agency's capital program into one place: the ten-year plan, budgets and funding, contracts and invoices, schedules, monthly status reports and an at-a-glance program overview." name="description"/>
+  <link href="https://currentandcraft.net/tresanor.html" rel="canonical"/>
+  <meta content="Tresanor | Capital program management for public works agencies" property="og:title"/>
+  <meta content="Plan, fund, build and report on every capital project in one place." property="og:description"/>
+  <meta content="website" property="og:type"/>
+  <meta content="https://currentandcraft.net/tresanor.html" property="og:url"/>
+ <style>
+.tr-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px}
+.tr-actions .button.alt{background:transparent;color:#26344c;border:1px solid #26344c}
+.tr-actions .button.alt:hover{background:#eeeae1}
+.tr-soon{display:inline-block;padding:12px 22px;border:1px dashed #b8b3a5;border-radius:5px;color:#6b6f76;font-size:14px;font-weight:650}
+.tr-section{padding:45px 0;border-top:1px solid #d8d5ce}
+.tr-section>.eyebrow{margin-bottom:6px}
+.tr-section>h2{margin:6px 0 12px}
+.tr-section>.lead{max-width:760px;color:#536075;font-size:17px;margin:0 0 26px}
+.tr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tr-card{background:#fdfcf9;border:1px solid #d8d5ce;border-radius:8px;padding:24px;min-width:0}
+.tr-card h3{font-size:24px;margin:0 0 10px}
+.tr-card p{color:#536075;font-size:15px;margin:0}
+.tr-num{display:block;font:700 12px/1.5 system-ui,sans-serif;letter-spacing:.12em;color:#806a3d;margin-bottom:8px}
+.tr-shot{margin:0;background:#eeeae1;border:1px solid #d8d5ce;border-radius:8px;min-height:320px;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;color:#536075}
+.tr-shot img{display:block;width:100%;height:auto;border-radius:5px}
+.tr-shot figcaption{font-size:12px;margin-top:9px}
+.tr-demo{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:start}
+.tr-demo ul{padding-left:20px;color:#536075;margin:0 0 6px}
+.tr-note{font-size:14px;color:#536075;margin:14px 0 0}
+.tr-docs{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tr-docs li{background:#fdfcf9;border:1px solid #d8d5ce;border-radius:8px;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.tr-docs b{display:block;font-size:16px}
+.tr-docs span.d{display:block;color:#536075;font-size:14px}
+.tr-docs a{white-space:nowrap;font-weight:700;font-size:14px;color:#26344c}
+.tr-docs .tr-soon{padding:6px 12px;font-size:13px;white-space:nowrap}
+.tr-quote{background:#26344c;color:#f7f5ef;border-radius:10px;padding:36px;margin:45px 0 0;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center}
+.tr-quote h2{color:#fff;margin:6px 0 12px}
+.tr-quote p{color:#d9dde5;margin:0}
+.tr-quote .button{background:#b69a62;color:#1c2639}
+.tr-quote .button:hover{background:#c9ae79}
+.tr-quote .tr-soon{color:#d9dde5;border-color:#6b7891}
+.tr-quote .tr-actions{margin-top:0;justify-content:flex-end}
+a:focus-visible,.button:focus-visible{outline:3px solid #b69a62;outline-offset:4px}
+@media(max-width:850px){.tr-grid,.tr-docs,.tr-demo,.tr-quote{grid-template-columns:1fr}.tr-quote{padding:26px}.tr-quote .tr-actions{justify-content:flex-start}.tr-shot{min-height:200px}}
+</style>
+</head>
+ <body data-page="tresanor">
+  <div class="wrap">
+   <header>
+    <a aria-label="Current and Craft home" href="index.html">
+     <img alt="Current and Craft" class="logo" loading="eager" src="assets/current-and-craft.svg"/>
+    </a>
+    <nav aria-label="Main navigation">
+     <a data-page="home" href="index.html">
+      Company
+     </a>
+     <a data-page="games" href="games.html">
+      Games &amp; Apps
+     </a>
+     <a data-page="engineering" href="engineering.html">
+      Engineering
+     </a>
+     <a aria-current="page" data-page="tresanor" href="tresanor.html">
+      Tresanor
+     </a>
+    </nav>
+   </header>
+   <main>
+    <div data-view="tresanor">
+     <section class="pagehead">
+      <div class="eyebrow">
+       Tresanor · For public works agencies
+      </div>
+      <h1>
+       Every capital project.
+       <br/>
+       One clear picture.
+      </h1>
+      <p>
+       Tresanor brings an agency’s capital program into one place: the ten-year plan and its funding, contracts and invoices, schedules, monthly status reports, and an overview that shows where the whole program stands at a glance.
+      </p>
+      <div class="tr-actions">
+       <!-- Filled in by the TRESANOR settings at the bottom of this page. Until then these show "coming soon". -->
+       <span data-fill="demo" data-label="Look around the demo" data-placement="tresanor_hero"><span class="tr-soon">Demo opening soon</span></span>
+       <span data-fill="quote" data-label="Request a pricing quote" data-style="alt"><span class="tr-soon">Quote requests opening soon</span></span>
+      </div>
+     </section>
+
+     <section class="tr-section" aria-labelledby="tr-overview-title">
+      <div class="eyebrow">
+       The program overview
+      </div>
+      <h2 id="tr-overview-title">
+       Know what needs attention before the meeting starts.
+      </h2>
+      <p class="lead">
+       The opening screen shows the whole program: budget and spending by phase, projects that are late, over budget or overdue for an update, upcoming milestones, and the invoices waiting on someone.
+      </p>
+      <!-- Screenshot slot: replace the text below with <img src="assets/tresanor-overview.webp" alt="..."> once a picture with invented project names is ready. -->
+      <figure class="tr-shot" data-slot="overview-screenshot">
+       <div>
+        <strong>Overview picture coming soon.</strong>
+        <figcaption>
+         Shown with an invented sample agency and example projects.
+        </figcaption>
+       </div>
+      </figure>
+     </section>
+
+     <section class="tr-section" aria-labelledby="tr-features-title">
+      <div class="eyebrow">
+       What it does
+      </div>
+      <h2 id="tr-features-title">
+       Built for how capital programs actually run.
+      </h2>
+      <p class="lead">
+       Designed by a Florida Professional Engineer with hands-on municipal infrastructure experience, for the people who plan, fund, build and report on public infrastructure.
+      </p>
+      <div class="tr-grid">
+       <div class="tr-card">
+        <span class="tr-num">01</span>
+        <h3>Ten-year plan &amp; funding</h3>
+        <p>Budgets by fund and fiscal year, appropriations, and a plan that stays tied to the projects it pays for.</p>
+       </div>
+       <div class="tr-card">
+        <span class="tr-num">02</span>
+        <h3>Contracts &amp; invoices</h3>
+        <p>Contracts, change orders and pay applications with checks against the contractor’s figures, retainage, and a printable receiving report.</p>
+       </div>
+       <div class="tr-card">
+        <span class="tr-num">03</span>
+        <h3>Schedules &amp; milestones</h3>
+        <p>Baselines that can’t be quietly moved, forecast and actual dates with reasons, delay logs and a three-week lookahead.</p>
+       </div>
+       <div class="tr-card">
+        <span class="tr-num">04</span>
+        <h3>Monthly status reports</h3>
+        <p>Project updates, decisions and action items roll into clean, printable reports for directors and elected officials.</p>
+       </div>
+       <div class="tr-card">
+        <span class="tr-num">05</span>
+        <h3>Fast data entry</h3>
+        <p>Quick-entry screens and paste from Excel, so staff spend less time typing.</p>
+       </div>
+       <div class="tr-card">
+        <span class="tr-num">06</span>
+        <h3>Your agency’s look</h3>
+        <p>Your logo and colors, the screens your agency cares about, and roles that keep each person to the work they own.</p>
+       </div>
+      </div>
+     </section>
+
+     <section class="tr-section tr-demo" aria-labelledby="tr-demo-title">
+      <div>
+       <div class="eyebrow">
+        Look around
+       </div>
+       <h2 id="tr-demo-title">
+        Try it with a sample agency.
+       </h2>
+       <p class="lead" style="margin-bottom:18px">
+        The demo opens Tresanor for an invented agency filled with example projects at every stage, from planning to closeout.
+       </p>
+       <ul>
+        <li>Every project, company and figure in the demo is made up.</li>
+        <li>The demo is for looking around; changes are switched off.</li>
+        <li>Nothing you see belongs to a real agency.</li>
+       </ul>
+      </div>
+      <div>
+       <div class="tr-actions" style="margin-top:0">
+        <span data-fill="demo" data-label="Open the demo" data-placement="tresanor_demo"><span class="tr-soon">Demo opening soon</span></span>
+       </div>
+       <p class="tr-note">
+        Works in any current browser. No download needed.
+       </p>
+      </div>
+     </section>
+
+     <section class="tr-section" aria-labelledby="tr-docs-title">
+      <div class="eyebrow">
+       Downloads
+      </div>
+      <h2 id="tr-docs-title">
+       Short guides you can share.
+      </h2>
+      <p class="lead">
+       PDFs to pass along to your team.
+      </p>
+      <ul class="tr-docs">
+       <li><div><b>Tresanor at a glance</b><span class="d">The program overview and quick wins.</span></div><span data-fill="pdf" data-key="overview"><span class="tr-soon">Coming soon</span></span></li>
+       <li><div><b>Getting started</b><span class="d">Step by step: entering your SOPs and calendars.</span></div><span data-fill="pdf" data-key="gettingStarted"><span class="tr-soon">Coming soon</span></span></li>
+       <li><div><b>Example monthly status report</b><span class="d">A sample report from the demo agency.</span></div><span data-fill="pdf" data-key="reportMonthly"><span class="tr-soon">Coming soon</span></span></li>
+       <li><div><b>Example program report</b><span class="d">A second sample report from the demo agency.</span></div><span data-fill="pdf" data-key="reportProgram"><span class="tr-soon">Coming soon</span></span></li>
+      </ul>
+     </section>
+
+     <section class="tr-quote" aria-labelledby="tr-quote-title" id="pricing">
+      <div>
+       <div class="eyebrow">
+        Pricing
+       </div>
+       <h2 id="tr-quote-title">
+        Priced for your agency.
+       </h2>
+       <p>
+        Pricing depends on your agency’s size and what you need. Reach out for a quote and we’ll get back to you.
+       </p>
+      </div>
+      <div class="tr-actions">
+       <span data-fill="quote" data-label="Request a pricing quote"><span class="tr-soon">Quote requests opening soon</span></span>
+      </div>
+     </section>
+    </div>
+   </main>
+   <section class="contact">
+    <div class="eyebrow">
+     Company contact
+    </div>
+    <h2>
+     Let’s keep in touch.
+    </h2>
+    <p>
+     <a href="mailto:support@currentandcraft.net">support@currentandcraft.net</a>
+    </p>
+   </section>
+   <footer>
+    <strong>
+     © 2026 Current &amp; Craft, LLC
+    </strong>
+    <span>
+     A Florida limited liability company · currentandcraft.net
+    </span>
+     <a href="privacy.html">Website Privacy Notice</a>
+     <a href="employee/" rel="nofollow">Employee Login</a>
+  </footer>
+  </div>
+  <script>
+  /* TRESANOR settings. Fill these in when each piece is ready; anything left empty keeps showing "coming soon".
+     demoUrl:    the address that opens the read-only demo (for example https://app.tresanor.com/?demo=1).
+     quoteEmail: the Current & Craft address that receives pricing requests, once that mailbox works.
+     pdfs:       paths to the PDFs, kept in assets/tresanor/ (for example "assets/tresanor/tresanor-at-a-glance.pdf"). */
+  window.TRESANOR = {
+    demoUrl: "",
+    quoteEmail: "support@currentandcraft.net",
+    pdfs: { overview: "", gettingStarted: "", reportMonthly: "", reportProgram: "" }
+  };
+  (() => {
+    const cfg = window.TRESANOR;
+    const safe = u => /^(https:\/\/|assets\/tresanor\/[\w.-]+\.pdf$)/.test(u || "");
+    const link = (href, text, cls, attrs) => {
+      const a = document.createElement("a");
+      a.href = href; a.textContent = text; if (cls) a.className = cls;
+      Object.entries(attrs || {}).forEach(([k, v]) => a.setAttribute(k, v));
+      return a;
+    };
+    document.querySelectorAll("[data-fill]").forEach(slot => {
+      const kind = slot.dataset.fill;
+      let a = null;
+      if (kind === "demo" && safe(cfg.demoUrl)) {
+        a = link(cfg.demoUrl, slot.dataset.label, "button", { target: "_blank", rel: "noopener", "data-product": "Tresanor", "data-placement": slot.dataset.placement || "tresanor" });
+      } else if (kind === "quote" && /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(cfg.quoteEmail || "")) {
+        const subject = encodeURIComponent("Tresanor pricing quote");
+        const body = encodeURIComponent("Agency:\nYour name and title:\nNumber of capital projects (roughly):\nNumber of staff who would use Tresanor:\nAnything else we should know:\n");
+        a = link("mailto:" + cfg.quoteEmail + "?subject=" + subject + "&body=" + body, slot.dataset.label, "button" + (slot.dataset.style === "alt" ? " alt" : ""));
+      } else if (kind === "pdf" && safe(cfg.pdfs[slot.dataset.key])) {
+        a = link(cfg.pdfs[slot.dataset.key], "Download PDF", "", { download: "" });
+      }
+      if (a) slot.replaceChildren(a);
+    });
+  })();
+  </script>
+  <script defer="True" src="assets/analytics.js">
+  </script>
+ </body>
+</html>

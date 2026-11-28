@@ -14,6 +14,7 @@
     home: "Current & Craft | Company",
     games: "Current & Craft | Games & Apps",
     engineering: "Current & Craft | Engineering Software",
+    tresanor: "Current & Craft | Tresanor",
     privacy: "Current & Craft | Website Privacy Notice"
   };
   const productCategories = {
@@ -26,7 +27,8 @@
     Tiedown: "Engineering",
     SiteConnect: "Engineering",
     LiftWorks: "Engineering",
-    Mainline: "Engineering"
+    Mainline: "Engineering",
+    Tresanor: "Engineering"
   };
 
   let allowed = false;
