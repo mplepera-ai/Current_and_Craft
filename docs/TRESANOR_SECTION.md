@@ -9,14 +9,14 @@ All live settings sit in one block near the bottom of `tresanor.html` (`window.T
 | Setting | What to put there | Status |
 |---|---|---|
 | `demoUrl` | The address that opens the read-only demo, e.g. `https://app.tresanor.com/?demo=1` | Waits on the demo agency and one-click demo sign-in (see below) |
-| `quoteEmail` | The Current & Craft mailbox for pricing requests | Set to quotes@currentandcraft.net, an alias on the Zoho support@ mailbox (Nov 28). Send a test message to it before publishing. |
+| `quoteEmail` | The Current & Craft mailbox for pricing requests | Set to support@currentandcraft.net (Zoho mailbox, Matt's choice Nov 28). |
 | `pdfs.overview` | `assets/tresanor/<file>.pdf`, Tresanor at a glance (overview + quick wins) | Waits on the PDFs |
 | `pdfs.gettingStarted` | Step by step: entering SOPs and calendars | Waits on the PDFs |
 | `pdfs.reportMonthly`, `pdfs.reportProgram` | One or two example reports from the demo agency | Waits on the PDFs |
 
 Only `https://` addresses and PDFs inside `assets/tresanor/` are accepted; anything else is ignored and keeps "coming soon".
 The overview picture slot (`data-slot="overview-screenshot"`) takes `assets/tresanor-overview.webp` once a picture with invented project names exists.
-When the company mailbox works, also update the shared contact block on every page (it still says the mailbox is not active).
+The shared contact block on every page and the privacy notice use support@currentandcraft.net.
 
 ## Pointing tresanor.com (owner does this at the registrar)
 
