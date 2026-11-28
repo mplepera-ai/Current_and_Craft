@@ -9,7 +9,7 @@ All live settings sit in one block near the bottom of `tresanor.html` (`window.T
 | Setting | What to put there | Status |
 |---|---|---|
 | `demoUrl` | The address that opens the read-only demo, e.g. `https://app.tresanor.com/?demo=1` | Waits on the demo agency and one-click demo sign-in (see below) |
-| `quoteEmail` | The Current & Craft mailbox for pricing requests | Waits on the Current & Craft email set-up |
+| `quoteEmail` | The Current & Craft mailbox for pricing requests | Set to Samantha@currentandcraft.net (Matt's choice, Nov 28); free forwarding to Gmail being set up, so check it delivers before publishing |
 | `pdfs.overview` | `assets/tresanor/<file>.pdf`, Tresanor at a glance (overview + quick wins) | Waits on the PDFs |
 | `pdfs.gettingStarted` | Step by step: entering SOPs and calendars | Waits on the PDFs |
 | `pdfs.reportMonthly`, `pdfs.reportProgram` | One or two example reports from the demo agency | Waits on the PDFs |
