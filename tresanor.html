@@ -40,15 +40,20 @@
 .tr-docs span.d{display:block;color:#536075;font-size:14px}
 .tr-docs a{white-space:nowrap;font-weight:700;font-size:14px;color:#26344c}
 .tr-docs .tr-soon{padding:6px 12px;font-size:13px;white-space:nowrap}
-.tr-quote{background:#26344c;color:#f7f5ef;border-radius:10px;padding:36px;margin:45px 0 0;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center}
+.tr-quote{background:#26344c;color:#f7f5ef;border-radius:10px;padding:36px;margin:45px 0 0;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:start}
 .tr-quote h2{color:#fff;margin:6px 0 12px}
 .tr-quote p{color:#d9dde5;margin:0}
 .tr-quote .button{background:#b69a62;color:#1c2639}
 .tr-quote .button:hover{background:#c9ae79}
 .tr-quote .tr-soon{color:#d9dde5;border-color:#6b7891}
 .tr-quote .tr-actions{margin-top:0;justify-content:flex-end}
+.tr-form{min-width:0}
+.tr-form-frame{background:#fff;border-radius:8px;overflow:hidden}
+.tr-form-frame iframe{display:block;width:100%;height:900px;border:0}
+.tr-quote .tr-note{color:#d9dde5;margin:12px 0 0}
+.tr-quote .tr-note a{color:#fff;text-decoration:underline}
 a:focus-visible,.button:focus-visible{outline:3px solid #b69a62;outline-offset:4px}
-@media(max-width:850px){.tr-grid,.tr-docs,.tr-demo,.tr-quote{grid-template-columns:1fr}.tr-quote{padding:26px}.tr-quote .tr-actions{justify-content:flex-start}.tr-shot{min-height:200px}}
+@media(max-width:850px){.tr-grid,.tr-docs,.tr-demo,.tr-quote{grid-template-columns:1fr}.tr-quote{padding:26px}.tr-quote .tr-actions{justify-content:flex-start}.tr-shot{min-height:200px}.tr-form-frame iframe{height:1000px}}
 </style>
 </head>
  <body data-page="tresanor">
@@ -87,9 +92,9 @@ a:focus-visible,.button:focus-visible{outline:3px solid #b69a62;outline-offset:4
        Tresanor brings an agency’s capital program into one place: the ten-year plan and its funding, contracts and invoices, schedules, monthly status reports, and an overview that shows where the whole program stands at a glance.
       </p>
       <div class="tr-actions">
-       <!-- Filled in by the TRESANOR settings at the bottom of this page. Until then these show "coming soon". -->
+       <!-- The demo button is filled in by the TRESANOR settings at the bottom of this page. Until then it shows "coming soon". -->
        <span data-fill="demo" data-label="Look around the demo" data-placement="tresanor_hero"><span class="tr-soon">Demo opening soon</span></span>
-       <span data-fill="quote" data-label="Request a pricing quote" data-style="alt"><span class="tr-soon">Quote requests opening soon</span></span>
+       <a class="button alt" href="#pricing">Request a pricing quote</a>
       </div>
      </section>
 
@@ -212,11 +217,16 @@ a:focus-visible,.button:focus-visible{outline:3px solid #b69a62;outline-offset:4
         Priced for your agency.
        </h2>
        <p>
-        Pricing depends on your agency’s size and what you need. Reach out for a quote and we’ll get back to you.
+        Pricing depends on your agency’s size and what you need. Send the short form and we’ll get back to you with a quote.
        </p>
       </div>
-      <div class="tr-actions">
-       <span data-fill="quote" data-label="Request a pricing quote"><span class="tr-soon">Quote requests opening soon</span></span>
+      <div class="tr-form">
+       <div class="tr-form-frame">
+        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScBwSeAIS_IXDrfAEbyWwCA46WY4fnMRp6IFMAESRqiq7lsaA/viewform?embedded=true" title="Request a pricing quote" loading="lazy">Loading the quote request form…</iframe>
+       </div>
+       <p class="tr-note">
+        Can’t see the form? Email <a href="mailto:support@currentandcraft.net?subject=Tresanor%20pricing%20quote">support@currentandcraft.net</a> instead. See our <a href="privacy.html">Website Privacy Notice</a>.
+       </p>
       </div>
      </section>
     </div>
@@ -246,11 +256,10 @@ a:focus-visible,.button:focus-visible{outline:3px solid #b69a62;outline-offset:4
   <script>
   /* TRESANOR settings. Fill these in when each piece is ready; anything left empty keeps showing "coming soon".
      demoUrl:    the address that opens the read-only demo (for example https://app.tresanor.com/?demo=1).
-     quoteEmail: the Current & Craft address that receives pricing requests, once that mailbox works.
-     pdfs:       paths to the PDFs, kept in assets/tresanor/ (for example "assets/tresanor/tresanor-at-a-glance.pdf"). */
+     pdfs:       paths to the PDFs, kept in assets/tresanor/ (for example "assets/tresanor/tresanor-at-a-glance.pdf").
+     Pricing quotes use the Google Form embedded in the Pricing section above. */
   window.TRESANOR = {
     demoUrl: "https://tresanor.com/?demo",
-    quoteEmail: "support@currentandcraft.net",
     pdfs: { overview: "", gettingStarted: "", reportMonthly: "", reportProgram: "" }
   };
   (() => {
@@ -267,10 +276,6 @@ a:focus-visible,.button:focus-visible{outline:3px solid #b69a62;outline-offset:4
       let a = null;
       if (kind === "demo" && safe(cfg.demoUrl)) {
         a = link(cfg.demoUrl, slot.dataset.label, "button", { target: "_blank", rel: "noopener", "data-product": "Tresanor", "data-placement": slot.dataset.placement || "tresanor" });
-      } else if (kind === "quote" && /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(cfg.quoteEmail || "")) {
-        const subject = encodeURIComponent("Tresanor pricing quote");
-        const body = encodeURIComponent("Agency:\nYour name and title:\nNumber of capital projects (roughly):\nNumber of staff who would use Tresanor:\nAnything else we should know:\n");
-        a = link("mailto:" + cfg.quoteEmail + "?subject=" + subject + "&body=" + body, slot.dataset.label, "button" + (slot.dataset.style === "alt" ? " alt" : ""));
       } else if (kind === "pdf" && safe(cfg.pdfs[slot.dataset.key])) {
         a = link(cfg.pdfs[slot.dataset.key], "Download PDF", "", { download: "" });
       }
