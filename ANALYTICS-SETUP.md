@@ -14,7 +14,8 @@ a **launch attempt**, not proof that the application finished loading.
 | product_impression | A product card is at least 20% visible in the viewport | product_name, product_category, placement |
 | product_launch_click | A known software link is clicked | product_name, product_category, placement, destination_domain |
 | product_detail_click | A product information link is clicked | product_name, product_category, placement, destination_domain |
-| product_inquiry_click | A product email inquiry link is clicked | product_name, product_category, placement |
+| product_inquiry_click | A product email, pricing-section, or direct quote-form link is clicked | product_name, product_category, placement, destination_domain when available |
+| product_resource_click | A product example image or report link is clicked | product_name, product_category, placement, destination_domain |
 | navigation_click | Header or footer navigation link clicked | navigation_target |
 | section_navigation_click | Engineering-discipline or games/app-purpose jump link clicked | target_section |
 | category_click | Homepage product category card clicked | target_section |
@@ -34,7 +35,8 @@ and resources links.
 Phase 2 gives StormRoute, Tresanor, and CommonSlate separate homepage flagship
 cards. Each card reports its own impression once per page load. Its primary
 product-information button sends `product_detail_click`; the launch or demo link
-sends `product_launch_click`. Discipline/purpose jump links send
+sends `product_launch_click`. CommonSlate’s official-site and pricing links are
+product details, since they lead to its existing product website. Discipline/purpose jump links send
 `section_navigation_click`, separately from header and footer navigation.
 
 As of December 4, 2026, Tresanor and Stagewick use the **Project Management** category.
@@ -43,8 +45,16 @@ Engineering products retain **Engineering**. Games and everyday apps retain the 
 is **Games & Everyday Apps**. New events do not recategorize historical GA4 records.
 
 Links with `data-product-action="details"` send product_detail_click. Product mailto links
-send product_inquiry_click; these events contain no email address, subject, or message body.
-Neither event counts as a software launch or a completed inquiry.
+and links marked `data-product-action="inquiry"` send product_inquiry_click; these
+events contain no email address, subject, or message body. Links marked
+`data-product-action="resource"` send product_resource_click. Resource events
+indicate interest in an example image or report, not a confirmed download or read.
+These events do not count as a software launch or a completed inquiry.
+
+The dedicated StormRoute page uses the `stormroute` site section. Its product
+links use the Engineering category and placements for the hero, examples,
+resources, and contact section. Screenshot and report contents are never sent
+as analytics parameters.
 
 ## One-time GA4 configuration
 
@@ -85,6 +95,12 @@ Create a GA4 **Explore → Blank → Free form** exploration:
 - Sort: descending Event count; date range: last 30 or 90 days
 
 This ranks **clicks to open products from the company website**.
+
+After Phase 3, CommonSlate's official product-site and pricing links count as
+`product_detail_click`, since the application is entered from its own website.
+Use a separate `product_detail_click` view to compare product discovery across
+the portfolio. Launch counts alone do not represent CommonSlate interest, and
+the classification change does not rewrite historical events.
 
 For product-card exposure, change the filter to product_impression.
 For interest by site placement, put Placement below Product name in rows.

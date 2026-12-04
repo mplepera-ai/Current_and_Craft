@@ -6,13 +6,15 @@ Static company website for engineering software, project management, and games a
 
 - `index.html` — company homepage, three-category software portfolio, and equal flagship features for StormRoute, Tresanor, and CommonSlate.
 - `engineering.html` — StormRoute, Reamwright, Copestone, SiteConnect, LiftWorks, Mainline, and Tiedown.
+- `stormroute.html` — dedicated StormRoute product page, example workflow and outputs, current free access, and product inquiries.
 - `project-management.html` — Tresanor and Stagewick.
 - `games.html` — CommonSlate, Curious Cove, CODEBREAK, and Incident Lab.
-- `tresanor.html` — product information, public demo links, screenshot placeholder, and the existing Google pricing form.
+- `tresanor.html` — product information, captured public-demo imagery, public demo links, and the existing Google pricing form.
 - `privacy.html` — website privacy notice and analytics preferences.
 - `assets/styles.css` — shared Ink & Brass design tokens, layout, components, and responsive rules.
 - `assets/catalog.css` — engineering and games/everyday-app catalog layouts.
 - `assets/products.css` — project-management and Tresanor product-page layouts.
+- `assets/stormroute.css` — StormRoute product-page layout.
 - `assets/site.js` — progressively enhanced mobile navigation.
 - `assets/analytics.js` — public-site analytics and visitor preferences.
 - Other files in `assets/` — existing vector brand assets and product imagery.
@@ -34,11 +36,11 @@ The repository publishes through GitHub Pages. Changes merged into `main` trigge
 
 ## Editing and product facts
 
-Edit each page’s HTML and use the appropriate stylesheet listed above. Keep the header and footer consistent across all six marketing pages. Contact links use `support@currentandcraft.net`. The mobile menu is a JavaScript enhancement; navigation links remain visible when JavaScript is unavailable.
+Edit each page’s HTML and use the appropriate stylesheet listed above. Keep the header and footer consistent across all seven marketing pages. Contact links use `support@currentandcraft.net`. The mobile menu is a JavaScript enhancement; navigation links remain visible when JavaScript is unavailable.
 
-The six marketing pages version their CSS and JavaScript URLs with a `?v=` query
+The seven marketing pages version their CSS and JavaScript URLs with a `?v=` query
 containing the first 12 characters of the file’s SHA-256 hash. After changing
-`styles.css`, `catalog.css`, `products.css`, `site.js`, or `analytics.js`, update
+`styles.css`, `catalog.css`, `products.css`, `stormroute.css`, `site.js`, or `analytics.js`, update
 that asset’s version everywhere it is referenced. This makes returning visitors
 receive the matching release instead of a cached copy. The query does not change
 the asset filename on disk.
@@ -51,7 +53,18 @@ organization when adding content instead of implying that unrelated products are
 alternatives in a comparison table. The original logo is already an SVG vector;
 adjust its display size in CSS rather than replacing it with a raster export.
 
-Keep incomplete product descriptions concise and provide an honest next step. Tresanor’s screenshot placeholder is intentional until approved screenshots are ready. Publish downloadable resources only when the files exist; see `docs/TRESANOR_SECTION.md` for those updates.
+Keep incomplete product descriptions concise and provide an honest next step.
+Phase 3 replaces Tresanor’s placeholders with authorized captures of its public
+demo. Screenshots and example outputs must use clearly identified fictional data;
+retain the original source and capture details in `docs/PHASE_3.md`. Publish
+downloadable resources only when the actual files exist; see
+`docs/TRESANOR_SECTION.md` for product-specific maintenance.
+
+CommonSlate has its own product site at `https://commonslate.net/` and its current
+plans at `https://commonslate.net/#plans`. Link there instead of duplicating a
+CommonSlate landing page or copying prices into this repository. StormRoute is
+currently free to use; this is its present access model, not a permanent pricing
+commitment.
 
 ## Existing integrations to preserve
 
@@ -59,6 +72,6 @@ This repository primarily contains the marketing website. Most applications are 
 
 Tresanor’s demo opens `https://tresanor.com/?demo`. The current Google pricing quote form remains embedded, with a direct-form link and support-email fallback. `employee/` continues to link to the independently hosted Jarvis Hub; do not copy private application code or data into this website.
 
-GA4 measurement ID: `G-64ZL6JMETJ`. Tracking runs only on `currentandcraft.net` and `www.currentandcraft.net`; local previews do not transmit events. Product categories include Project Management for Tresanor and Stagewick. Details and email inquiries have separate click events from application launches. Existing analytics preferences and data sanitization remain in place; see `ANALYTICS-SETUP.md`.
+GA4 measurement ID: `G-64ZL6JMETJ`. Tracking runs only on `currentandcraft.net` and `www.currentandcraft.net`; local previews do not transmit events. Product categories include Project Management for Tresanor and Stagewick. Details, inquiries, and example-resource clicks have separate events from application launches. Existing analytics preferences and data sanitization remain in place; see `ANALYTICS-SETUP.md`.
 
 Copyright © 2026 Current & Craft, LLC. All rights reserved.
