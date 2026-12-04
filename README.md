@@ -4,13 +4,18 @@ Static company website for engineering software, project management, and games a
 
 ## Pages and assets
 
-- `index.html` — company homepage, three-category software portfolio, and CommonSlate feature.
+- `index.html` — company homepage, three-category software portfolio, and equal flagship features for StormRoute, Tresanor, and CommonSlate.
 - `engineering.html` — StormRoute, Reamwright, Copestone, SiteConnect, LiftWorks, Mainline, and Tiedown.
 - `project-management.html` — Tresanor and Stagewick.
 - `games.html` — CommonSlate, Curious Cove, CODEBREAK, and Incident Lab.
 - `tresanor.html` — product information, public demo links, screenshot placeholder, and the existing Google pricing form.
 - `privacy.html` — website privacy notice and analytics preferences.
-- `assets/` — shared styles, analytics, brand assets, and product imagery.
+- `assets/styles.css` — shared Ink & Brass design tokens, layout, components, and responsive rules.
+- `assets/catalog.css` — engineering and games/everyday-app catalog layouts.
+- `assets/products.css` — project-management and Tresanor product-page layouts.
+- `assets/site.js` — progressively enhanced mobile navigation.
+- `assets/analytics.js` — public-site analytics and visitor preferences.
+- Other files in `assets/` — existing vector brand assets and product imagery.
 - `codebreak/` — existing development build of CODEBREAK.
 - `employee/` — independent employee entry linking to Jarvis Hub.
 - `sitemap.xml`, `robots.txt`, `CNAME`, and `.nojekyll` — discovery and GitHub Pages configuration.
@@ -29,15 +34,22 @@ The repository publishes through GitHub Pages. Changes merged into `main` trigge
 
 ## Editing and product facts
 
-Edit each page’s HTML and use `assets/styles.css` for shared styling. Keep the header and footer consistent across all six marketing pages. Contact links use `support@currentandcraft.net`.
+Edit each page’s HTML and use the appropriate stylesheet listed above. Keep the header and footer consistent across all six marketing pages. Contact links use `support@currentandcraft.net`. The mobile menu is a JavaScript enhancement; navigation links remain visible when JavaScript is unavailable.
 
-The six marketing pages version shared CSS and analytics URLs with a `?v=` query
+The six marketing pages version their CSS and JavaScript URLs with a `?v=` query
 containing the first 12 characters of the file’s SHA-256 hash. After changing
-either asset, update its version on all six pages so returning visitors receive
-the matching release instead of a cached copy. The query does not change the
-asset filename on disk.
+`styles.css`, `catalog.css`, `products.css`, `site.js`, or `analytics.js`, update
+that asset’s version everywhere it is referenced. This makes returning visitors
+receive the matching release instead of a cached copy. The query does not change
+the asset filename on disk.
 
 The owner-confirmed product organization and release statuses are recorded in `docs/PHASE_1.md`. Use **Available**, **Beta**, **Prototype**, and **In development** consistently; keep pricing separate. A development preview remains labeled as in development even when a public build can be opened.
+
+Phase 2’s visual system, navigation behavior, and validation are documented in
+`docs/PHASE_2.md`. Products serve distinct purposes and disciplines; preserve that
+organization when adding content instead of implying that unrelated products are
+alternatives in a comparison table. The original logo is already an SVG vector;
+adjust its display size in CSS rather than replacing it with a raster export.
 
 Keep incomplete product descriptions concise and provide an honest next step. Tresanor’s screenshot placeholder is intentional until approved screenshots are ready. Publish downloadable resources only when the files exist; see `docs/TRESANOR_SECTION.md` for those updates.
 

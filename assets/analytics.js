@@ -11,7 +11,7 @@
   const HOSTS = ["currentandcraft.net", "www.currentandcraft.net"];
   const live = HOSTS.includes(location.hostname);
   const titles = {
-    home: "Current & Craft | Company",
+    home: "Current & Craft | Independent Software Studio",
     games: "Current & Craft | Games & Everyday Apps",
     "project-management": "Current & Craft | Project Management",
     engineering: "Current & Craft | Engineering Software",
@@ -215,7 +215,9 @@
         trackProduct(productName, link.dataset.placement, eventName, destination);
         return;
       }
-      if (link.closest("nav")) {
+      if (link.closest(".discipline-nav")) {
+        sendEvent("section_navigation_click", { target_section: link.dataset.section || "unknown" });
+      } else if (link.closest("nav")) {
         sendEvent("navigation_click", { navigation_target: link.dataset.page || "home" });
       } else if (link.classList.contains("category")) {
         sendEvent("category_click", { target_section: link.dataset.section || "unknown" });
@@ -237,7 +239,7 @@
       });
     }, { threshold: 0.2 });
 
-    document.querySelectorAll(".flagship, article.product, article.ws-card").forEach(card => {
+    document.querySelectorAll(".flagship, .flagship-card, article.product, article.ws-card").forEach(card => {
       if (card.querySelector("a[data-product]")) observer.observe(card);
     });
   }

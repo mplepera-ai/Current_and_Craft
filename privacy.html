@@ -2,17 +2,18 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Current &amp; Craft — Website Privacy Notice</title>
 <link rel="canonical" href="https://currentandcraft.net/privacy.html">
-<link rel="stylesheet" href="assets/styles.css?v=7674435711b8">
+<link rel="stylesheet" href="assets/styles.css?v=164e6bd55ea2">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<style>.privacy-content{max-width:800px;margin:45px auto 80px}main h1{font-size:clamp(30px,4vw,46px)}main h2{font-size:24px;margin-top:30px}main p,main li{line-height:1.7}main li{margin-bottom:8px}main a{color:#26344c;text-decoration:underline}</style></head>
+</head>
 <body data-page="privacy">
   <a class="skip-link" href="#main-content">Skip to content</a>
 <div class="wrap">
 <header class="site-header">
-    <a aria-label="Current and Craft home" href="index.html">
-     <img alt="Current and Craft" class="logo" loading="eager" src="assets/current-and-craft.svg"/>
+    <a class="brand-link" aria-label="Current and Craft home" href="index.html">
+     <img alt="Current and Craft" class="logo" src="assets/current-and-craft.svg" width="760" height="154" loading="eager"/>
     </a>
-    <nav class="site-nav" aria-label="Main navigation">
+    <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" hidden>Menu<span class="nav-toggle__icon" aria-hidden="true"></span></button>
+    <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
      <a data-page="home" href="index.html">Company</a>
      <a data-page="engineering" href="engineering.html">Engineering</a>
      <a data-page="project-management" href="project-management.html">Project Management</a>
@@ -20,7 +21,7 @@
      <a data-page="contact" href="index.html#contact">Contact</a>
     </nav>
    </header>
-<main class="privacy-content" id="main-content">
+<main class="privacy-content" id="main-content" tabindex="-1">
 <h1>Website Privacy Notice</h1>
 <p>Effective upon publication: October 29, 2026. Updated December 4, 2026. Website operated by Current &amp; Craft, LLC.</p>
 <p>This notice covers the public marketing pages at currentandcraft.net and www.currentandcraft.net.
@@ -88,12 +89,32 @@ must not be sent to website analytics.</p>
 <p>For privacy inquiries, contact <a href="mailto:support@currentandcraft.net">support@currentandcraft.net</a>.
 We will update this notice if our data practices materially change.</p>
 </main>
-<footer>
-    <strong>© 2026 Current &amp; Craft, LLC</strong>
-    <span>A Florida limited liability company · currentandcraft.net</span>
-    <a href="privacy.html" aria-current="page">Website Privacy Notice</a>
-    <a href="employee/" rel="nofollow">Employee Login</a>
+<footer class="site-footer">
+    <div class="footer-main">
+     <div class="footer-brand">
+      <p class="footer-name">Current &amp; Craft</p>
+      <p>Thoughtful software. Room to play.</p>
+      <p>An independent software studio in Florida.</p>
+     </div>
+     <nav class="footer-nav" aria-label="Software links">
+      <h2 class="footer-heading">Our software</h2>
+      <a href="engineering.html" data-page="engineering">Engineering</a>
+      <a href="project-management.html" data-page="project-management">Project Management</a>
+      <a href="games.html" data-page="games">Games &amp; Everyday Apps</a>
+     </nav>
+     <nav class="footer-nav" aria-label="Company links">
+      <h2 class="footer-heading">The company</h2>
+      <a href="index.html#about" data-page="about">About Current &amp; Craft</a>
+      <a href="index.html#contact" data-page="contact">Contact &amp; support</a>
+      <a href="privacy.html" data-page="privacy" aria-current="page">Website Privacy Notice</a>
+     </nav>
+    </div>
+    <div class="footer-bottom">
+     <span>© 2026 Current &amp; Craft, LLC · A Florida limited liability company</span>
+     <a href="employee/" rel="nofollow">Employee Login</a>
+    </div>
    </footer>
 </div>
-<script src="assets/analytics.js?v=c08df8b18ea5" defer></script>
+<script src="assets/analytics.js?v=52775a440b71" defer></script>
+ <script src="assets/site.js?v=e71392c97065" defer></script>
 </body></html>

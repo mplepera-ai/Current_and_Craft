@@ -6,7 +6,8 @@
   <title>
    Games &amp; Everyday Apps | Current &amp; Craft
   </title>
-  <link href="assets/styles.css?v=7674435711b8" rel="stylesheet"/>
+  <link href="assets/styles.css?v=164e6bd55ea2" rel="stylesheet"/>
+  <link href="assets/catalog.css?v=3633d7a7fe1d" rel="stylesheet"/>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
   <meta content="Explore CommonSlate for everyday family planning, Curious Cove and CODEBREAK games, and Incident Lab for professional scenario practice." name="description"/>
   <link href="https://currentandcraft.net/games.html" rel="canonical"/>
@@ -19,10 +20,11 @@
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="wrap">
    <header class="site-header">
-    <a aria-label="Current and Craft home" href="index.html">
-     <img alt="Current and Craft" class="logo" loading="eager" src="assets/current-and-craft.svg"/>
+    <a class="brand-link" aria-label="Current and Craft home" href="index.html">
+     <img alt="Current and Craft" class="logo" src="assets/current-and-craft.svg" width="760" height="154" loading="eager"/>
     </a>
-    <nav class="site-nav" aria-label="Main navigation">
+    <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" hidden>Menu<span class="nav-toggle__icon" aria-hidden="true"></span></button>
+    <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
      <a data-page="home" href="index.html">Company</a>
      <a data-page="engineering" href="engineering.html">Engineering</a>
      <a data-page="project-management" href="project-management.html">Project Management</a>
@@ -30,168 +32,170 @@
      <a data-page="contact" href="index.html#contact">Contact</a>
     </nav>
    </header>
-   <main id="main-content">
+   <main id="main-content" tabindex="-1">
     <div data-view="games">
      <section class="pagehead">
-      <div class="eyebrow">
-       Games &amp; everyday apps
-      </div>
-      <h1>
-       A little more discovery.
-       <br/>
-       A little less everyday friction.
-      </h1>
-      <p>
-       Bring your family’s plans together, explore a learning adventure, investigate a coding mystery, or practice professional command scenarios.
-      </p>
+      <p class="eyebrow">Games &amp; everyday apps</p>
+      <h1>Tools for daily life.<br/>Experiences to explore.</h1>
+      <p>Bring your family’s plans together, explore a learning adventure, investigate a coding mystery, or practice professional command scenarios.</p>
      </section>
-     <article class="product" id="commonslate">
-      <div>
-       <div class="eyebrow">
-        Family organization
-       </div>
-       <h2>
-        CommonSlate
-       </h2>
-       <span class="pill" data-status="available">Available</span>
-       <p>
-        Our flagship app brings school, sports, chores, and meals into one shared place. Pictures and personal avatars help children follow along while parents organize the family’s plans.
-       </p>
-       <ul>
-        <li>
-         Shared family calendar
-        </li>
-        <li>
-         Chores and rewards
-        </li>
-        <li>
-         Meal planning
-        </li>
-       </ul>
-       <a class="button" data-product="CommonSlate" data-placement="games_listing" href="https://commonslate.net/" rel="noopener" target="_blank">
-        Visit CommonSlate
-       </a>
+
+     <nav class="discipline-nav" aria-label="Games and everyday app purposes">
+      <a href="#everyday-family" data-section="everyday-family">Everyday family life</a>
+      <a href="#learning-adventure" data-section="learning-adventure">Learning adventures</a>
+      <a href="#coding-mystery" data-section="coding-mystery">Coding mysteries</a>
+      <a href="#professional-training" data-section="professional-training">Professional training</a>
+     </nav>
+
+     <section class="discipline-section" id="everyday-family" aria-labelledby="everyday-family-title">
+      <div class="section-heading">
+       <h2 id="everyday-family-title">Everyday family organization</h2>
       </div>
-      <figure class="visual">
-       <img alt="CommonSlate product preview" class="" loading="lazy" src="assets/commonslate-product-preview.webp"/>
-       <figcaption>
-        Sample screens with example family details.
-       </figcaption>
-      </figure>
-     </article>
-     <article class="product" id="curious-cove">
-      <div>
-       <div class="eyebrow">
-        Learning through exploration
+      <article class="product" id="commonslate" aria-labelledby="commonslate-title">
+       <div class="product-content">
+        <p class="eyebrow">Family organization</p>
+        <h3 id="commonslate-title">CommonSlate</h3>
+        <span class="pill" data-status="available">Available</span>
+        <p>Bring school, sports, chores, and meals into one shared place. Pictures and personal avatars help children follow along while parents organize the family’s plans.</p>
+        <ul>
+         <li>Shared family calendar</li>
+         <li>Chores and rewards</li>
+         <li>Meal planning</li>
+        </ul>
+        <div class="product-actions">
+         <a class="button" href="https://commonslate.net/" target="_blank" rel="noopener" data-product="CommonSlate" data-placement="games_listing">Visit CommonSlate</a>
+        </div>
        </div>
-       <h2>
-        Curious Cove
-       </h2>
-       <span class="pill" data-status="prototype">Prototype</span>
-       <p>
-        A welcoming island adventure for curious minds, with residents to help and playful challenges to discover.
-       </p>
-       <ul>
-        <li>
-         Designed for ages 4–8
-        </li>
-        <li>
-         Explore the island, workshop, and waterfront
-        </li>
-        <li>
-         Practice counting, patterns, and problem-solving
-        </li>
-       </ul>
-       <a class="button" data-product="Curious Cove" data-placement="games_listing" href="https://matthew-apps.mplepera.chatgpt.site/curious-cove/" rel="noopener" target="_blank">
-        Try Curious Cove prototype
-       </a>
+       <figure class="visual">
+        <img src="assets/commonslate-product-preview.webp" width="2048" height="1338" alt="CommonSlate product preview" loading="lazy"/>
+        <figcaption>Sample screens with example family details.</figcaption>
+       </figure>
+      </article>
+     </section>
+
+     <section class="discipline-section" id="learning-adventure" aria-labelledby="learning-adventure-title">
+      <div class="section-heading">
+       <h2 id="learning-adventure-title">Learning through exploration</h2>
       </div>
-      <figure class="visual">
-       <img alt="Curious Cove product preview" class="" loading="lazy" src="assets/the-island-world-of-curious-cove.webp"/>
-       <figcaption>
-        Artwork from the currently hosted game.
-       </figcaption>
-      </figure>
-     </article>
-     <article class="product" id="codebreak">
-      <div>
-       <div class="eyebrow">Interactive coding mystery</div>
-       <h2>CODEBREAK: The Last Transmission</h2>
-       <span class="pill" data-status="development">In development</span>
-       <span class="product-price">Free preview</span>
-       <p>Investigate a researcher's mysterious death by writing real Python in an interactive computer terminal. Recover evidence, inspect access records, and reconstruct the final events.</p>
-       <ul>
-        <li>Five story-driven programming missions</li>
-        <li>Write and execute Python directly in your browser</li>
-        <li>Hints, evidence files, and saved progress</li>
-       </ul>
-       <a class="button" data-product="CODEBREAK" data-placement="games_listing" href="codebreak/">Preview CODEBREAK</a>
-       <p class="load">Development preview; features and story content are still being refined.</p>
-      </div>
-      <figure class="visual">
-       <div style="background:linear-gradient(135deg,#101b27,#163b42);color:#85e6df;aspect-ratio:16/9;border-radius:9px;display:grid;place-content:center;text-align:center;padding:20px;font-family:Consolas,monospace">
-        <strong style="font-size:clamp(22px,3vw,38px);letter-spacing:.15em">CODEBREAK</strong>
-        <span style="color:#dce7eb;margin-top:12px">CASE 001 // THE LAST TRANSMISSION</span>
-        <span style="color:#f8c27d;margin-top:12px;font-size:12px">&gt; Investigate. Code. Uncover.</span>
+      <article class="product" id="curious-cove" aria-labelledby="curious-cove-title">
+       <div class="product-content">
+        <p class="eyebrow">A learning adventure</p>
+        <h3 id="curious-cove-title">Curious Cove</h3>
+        <span class="pill" data-status="prototype">Prototype</span>
+        <p>A welcoming island adventure for curious minds, with residents to help and playful challenges to discover.</p>
+        <ul>
+         <li>Designed for ages 4–8</li>
+         <li>Explore the island, workshop, and waterfront</li>
+         <li>Practice counting, patterns, and problem-solving</li>
+        </ul>
+        <div class="product-actions">
+         <a class="button" href="https://matthew-apps.mplepera.chatgpt.site/curious-cove/" target="_blank" rel="noopener" data-product="Curious Cove" data-placement="games_listing">Try Curious Cove prototype</a>
+        </div>
+        <p class="product-note">An early prototype; the experience is still being developed.</p>
        </div>
-       <figcaption>Development preview in your browser. Python runtime loads on first launch.</figcaption>
-      </figure>
-     </article>
-     <article class="product" id="incident-lab">
-      <div>
-       <div class="eyebrow">
-        Professional training &amp; simulation
-       </div>
-       <h2>
-        Incident Lab
-       </h2>
-       <span class="pill" data-status="prototype">Prototype</span>
-       <p>
-        A scenario-practice prototype for fire officers and facilitators. Practice command decisions in a fictional residential fire, assign crews, reassess conditions, and review how your decisions shaped the response.
-       </p>
-       <ul>
-        <li>
-         Scenario-based decision practice
-        </li>
-        <li>
-         Resource assignments and changing conditions
-        </li>
-        <li>
-         Review decisions with a facilitator
-        </li>
-       </ul>
-       <a class="button" data-product="Incident Lab" data-placement="games_listing" href="https://matthew-apps.mplepera.chatgpt.site/incident-lab/" rel="noopener" target="_blank">
-        Try Incident Lab prototype
-       </a>
+       <figure class="visual">
+        <img src="assets/the-island-world-of-curious-cove.webp" width="1500" height="1000" alt="Curious Cove island game artwork" loading="lazy"/>
+        <figcaption>Artwork from the currently hosted game.</figcaption>
+       </figure>
+      </article>
+     </section>
+
+     <section class="discipline-section" id="coding-mystery" aria-labelledby="coding-mystery-title">
+      <div class="section-heading">
+       <h2 id="coding-mystery-title">Coding &amp; investigation</h2>
       </div>
-      <figure class="visual">
-       <img alt="Incident Lab promotional scenario artwork" class="" loading="lazy" src="assets/incident-lab-product-preview.png"/>
-       <figcaption>
-        Promotional scenario artwork. Current product status: Prototype.
-       </figcaption>
-      </figure>
-     </article>
+      <article class="product" id="codebreak" aria-labelledby="codebreak-title">
+       <div class="product-content">
+        <p class="eyebrow">Interactive coding mystery</p>
+        <h3 id="codebreak-title">CODEBREAK: The Last Transmission</h3>
+        <div class="catalog-status"><span class="pill" data-status="development">In development</span><span class="product-price">Free preview</span></div>
+        <p>Investigate a researcher’s mysterious death by writing real Python in an interactive computer terminal. Recover evidence, inspect access records, and reconstruct the final events.</p>
+        <ul>
+         <li>Five story-driven programming missions</li>
+         <li>Write and execute Python directly in your browser</li>
+         <li>Hints, evidence files, and saved progress</li>
+        </ul>
+        <div class="product-actions">
+         <a class="button" href="codebreak/" data-product="CODEBREAK" data-placement="games_listing">Preview CODEBREAK</a>
+        </div>
+        <p class="product-note">Development preview; features and story content are still being refined.</p>
+       </div>
+       <figure class="visual">
+        <div class="codebreak-cover" aria-hidden="true">
+         <span class="codebreak-case">Case 001</span>
+         <strong>CODEBREAK</strong>
+         <span class="codebreak-subtitle">The Last Transmission</span>
+         <span class="codebreak-prompt">&gt; Investigate. Code. Uncover.</span>
+        </div>
+        <figcaption>Development preview in your browser. Python runtime loads on first launch.</figcaption>
+       </figure>
+      </article>
+     </section>
+
+     <section class="discipline-section" id="professional-training" aria-labelledby="professional-training-title">
+      <div class="section-heading">
+       <h2 id="professional-training-title">Professional training &amp; simulation</h2>
+      </div>
+      <article class="product" id="incident-lab" aria-labelledby="incident-lab-title">
+       <div class="product-content">
+        <p class="eyebrow">Fire officer scenario practice</p>
+        <h3 id="incident-lab-title">Incident Lab</h3>
+        <span class="pill" data-status="prototype">Prototype</span>
+        <p>A scenario-practice prototype for fire officers and facilitators. Practice command decisions in a fictional residential fire, assign crews, and reassess changing conditions.</p>
+        <ul>
+         <li>Scenario-based decision practice</li>
+         <li>Resource assignments and changing conditions</li>
+         <li>Review decisions with a facilitator</li>
+        </ul>
+        <div class="product-actions">
+         <a class="button" href="https://matthew-apps.mplepera.chatgpt.site/incident-lab/" target="_blank" rel="noopener" data-product="Incident Lab" data-placement="games_listing">Try Incident Lab prototype</a>
+        </div>
+        <p class="product-note">An early prototype for scenario practice; features are still being developed.</p>
+       </div>
+       <figure class="visual">
+        <img src="assets/incident-lab-product-preview.png" width="1672" height="941" alt="Incident Lab promotional scenario artwork" loading="lazy"/>
+        <figcaption>Promotional scenario artwork. Current product status: Prototype.</figcaption>
+       </figure>
+      </article>
+     </section>
     </div>
    </main>
-   <section class="contact" id="contact" aria-labelledby="contact-title">
-    <div class="eyebrow">
-     Company contact
+   <section class="contact" id="contact" aria-labelledby="contact-title" tabindex="-1">
+    <div>
+     <p class="eyebrow">Company contact</p>
+     <h2 id="contact-title">Let’s keep in touch.</h2>
+     <p>For product questions, support, and pricing inquiries.</p>
     </div>
-    <h2 id="contact-title">
-     Let’s keep in touch.
-    </h2>
-    <p>
-     <a href="mailto:support@currentandcraft.net">support@currentandcraft.net</a>
-    </p>
+    <a class="contact-email" href="mailto:support@currentandcraft.net">support@currentandcraft.net</a>
    </section>
-   <footer>
-    <strong>© 2026 Current &amp; Craft, LLC</strong>
-    <span>A Florida limited liability company · currentandcraft.net</span>
-    <a href="privacy.html">Website Privacy Notice</a>
-    <a href="employee/" rel="nofollow">Employee Login</a>
+   <footer class="site-footer">
+    <div class="footer-main">
+     <div class="footer-brand">
+      <p class="footer-name">Current &amp; Craft</p>
+      <p>Thoughtful software. Room to play.</p>
+      <p>An independent software studio in Florida.</p>
+     </div>
+     <nav class="footer-nav" aria-label="Software links">
+      <h2 class="footer-heading">Our software</h2>
+      <a href="engineering.html" data-page="engineering">Engineering</a>
+      <a href="project-management.html" data-page="project-management">Project Management</a>
+      <a href="games.html" data-page="games">Games &amp; Everyday Apps</a>
+     </nav>
+     <nav class="footer-nav" aria-label="Company links">
+      <h2 class="footer-heading">The company</h2>
+      <a href="index.html#about" data-page="about">About Current &amp; Craft</a>
+      <a href="index.html#contact" data-page="contact">Contact &amp; support</a>
+      <a href="privacy.html" data-page="privacy">Website Privacy Notice</a>
+     </nav>
+    </div>
+    <div class="footer-bottom">
+     <span>© 2026 Current &amp; Craft, LLC · A Florida limited liability company</span>
+     <a href="employee/" rel="nofollow">Employee Login</a>
+    </div>
    </footer>
   </div>
-  <script defer="True" src="assets/analytics.js?v=c08df8b18ea5">
+  <script defer="True" src="assets/analytics.js?v=52775a440b71">
   </script>
- </body>
+  <script src="assets/site.js?v=e71392c97065" defer></script>
+</body>
 </html>

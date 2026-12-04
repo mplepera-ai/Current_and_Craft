@@ -6,7 +6,8 @@
   <title>
    Engineering Software | Current &amp; Craft
   </title>
-  <link href="assets/styles.css?v=7674435711b8" rel="stylesheet"/>
+  <link href="assets/styles.css?v=164e6bd55ea2" rel="stylesheet"/>
+  <link href="assets/catalog.css?v=3633d7a7fe1d" rel="stylesheet"/>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
   <meta content="Explore StormRoute for South Florida hydraulic modeling, plus Reamwright, Copestone, Tiedown, and the SiteConnect, LiftWorks, and Mainline water and sewer suite." name="description"/>
   <link href="https://currentandcraft.net/engineering.html" rel="canonical"/>
@@ -14,19 +15,16 @@
   <meta content="Explore StormRoute for South Florida hydraulic modeling, plus Reamwright, Copestone, Tiedown, and the SiteConnect, LiftWorks, and Mainline water and sewer suite." property="og:description"/>
   <meta content="website" property="og:type"/>
   <meta content="https://currentandcraft.net/engineering.html" property="og:url"/>
- <style>
-.ws-suite{grid-column:1/-1;margin:42px 0;padding:32px;background:#eeeae1;border:1px solid #d8d5ce;border-radius:12px;color:#26344c;scroll-margin-top:24px}
-.ws-suite *{box-sizing:border-box}.ws-suite .ws-kicker{font:700 12px/1.5 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#806a3d;margin:0 0 10px}.ws-suite h2{font:400 clamp(28px,4vw,42px)/1.12 Georgia,serif;letter-spacing:-.03em;margin:0 0 15px;color:#26344c}.ws-suite .ws-intro{max-width:750px;color:#536075;font:17px/1.6 system-ui,sans-serif;margin:0 0 24px}.ws-suite figure{margin:0 0 28px}.ws-suite .ws-art-button{display:block;width:100%;padding:0;border:0;border-radius:8px;overflow:hidden;cursor:zoom-in;background:#f7f5ef}.ws-suite .ws-art-button img{display:block;width:100%;height:auto;max-height:440px;object-fit:cover}.ws-suite figcaption{font:12px/1.5 system-ui,sans-serif;color:#536075;margin-top:8px}.ws-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.ws-card{min-width:0;background:#fdfcf9;border:1px solid #d8d5ce;border-radius:8px;padding:24px;display:flex;flex-direction:column;scroll-margin-top:24px}.ws-suite .ws-card h3{font:400 29px/1.2 Georgia,serif;color:#26344c;letter-spacing:-.02em;margin:0 0 8px}.ws-card .ws-domain{font:600 13px/1.5 system-ui,sans-serif;color:#806a3d;margin:0 0 16px}.ws-card .pill{align-self:flex-start;margin:0 0 17px}.ws-card p{font:15px/1.6 system-ui,sans-serif;color:#536075;margin:0 0 17px}.ws-card ul{padding-left:18px;margin:0 0 24px;font:14px/1.7 system-ui,sans-serif;color:#536075}.ws-card .ws-action{display:block;text-align:center;margin-top:auto;padding:12px 14px;background:#26344c;color:#fff;border-radius:5px;font:700 14px/1.5 system-ui,sans-serif;text-decoration:none}.ws-card .ws-action:hover{background:#40516c}.ws-card .ws-coming{margin-top:auto;border:1px dashed #b8b3a5;padding:12px;text-align:center;color:#6b6f76;font:600 14px/1.5 system-ui,sans-serif;border-radius:5px}.ws-suite button:focus-visible,.ws-suite a:focus-visible,.ws-dialog button:focus-visible{outline:3px solid #b69a62;outline-offset:4px}.ws-dialog{width:min(1250px,94vw);max-height:94vh;padding:15px;border:0;border-radius:10px;background:#f7f5ef;color:#26344c}.ws-dialog::backdrop{background:#121b2dcc}.ws-dialog img{display:block;max-width:100%;max-height:80vh;object-fit:contain;margin:auto}.ws-dialog header{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:0 0 12px;border:0}.ws-dialog button{padding:9px 15px;cursor:pointer;border:1px solid #b8b3a5;border-radius:5px;background:#fff;color:#26344c}.ws-dialog h2{font:400 22px/1.3 Georgia,serif;margin:0}@media(max-width:850px){.ws-grid{grid-template-columns:1fr}.ws-suite{padding:22px}.ws-card{padding:24px}.ws-suite .ws-art-button img{max-height:none}.ws-dialog header{flex-direction:row}}
-</style>
 </head>
  <body data-page="engineering">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="wrap">
    <header class="site-header">
-    <a aria-label="Current and Craft home" href="index.html">
-     <img alt="Current and Craft" class="logo" loading="eager" src="assets/current-and-craft.svg"/>
+    <a class="brand-link" aria-label="Current and Craft home" href="index.html">
+     <img alt="Current and Craft" class="logo" src="assets/current-and-craft.svg" width="760" height="154" loading="eager"/>
     </a>
-    <nav class="site-nav" aria-label="Main navigation">
+    <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" hidden>Menu<span class="nav-toggle__icon" aria-hidden="true"></span></button>
+    <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
      <a data-page="home" href="index.html">Company</a>
      <a data-page="engineering" href="engineering.html" aria-current="page">Engineering</a>
      <a data-page="project-management" href="project-management.html">Project Management</a>
@@ -34,211 +32,228 @@
      <a data-page="contact" href="index.html#contact">Contact</a>
     </nav>
    </header>
-   <main id="main-content">
+   <main id="main-content" tabindex="-1">
     <div data-view="engineering">
      <section class="pagehead">
-      <div class="eyebrow">
-       Engineering software
-      </div>
-      <h1>
-       From design questions
-       <br/>
-       to informed decisions.
-      </h1>
-      <p>
-       Purpose-built calculation tools for engineering workflows, with inputs, comparisons, and results brought together in one place.
-      </p>
+      <p class="eyebrow">Engineering software</p>
+      <h1>From design questions<br/>to informed decisions.</h1>
+      <p>Focused applications for distinct engineering disciplines. Explore the area you work in, from rainfall and stormwater to pools, underground infrastructure, and wind loads.</p>
      </section>
-     <aside class="license">
-      <p>
-       Our engineering software is currently licensed for use by
-       <a href="https://auleengineering.com" rel="noopener" target="_blank">
-        Aule Engineering Consultants, LLC
-       </a>
-       .
-      </p>
+
+     <nav class="discipline-nav" aria-label="Engineering disciplines">
+      <a href="#stormwater" data-section="stormwater">Rainfall &amp; stormwater</a>
+      <a href="#pool-design" data-section="pool-design">Pool design</a>
+      <a href="#directional-drilling" data-section="directional-drilling">Directional drilling</a>
+      <a href="#water-sewer-suite" data-section="water-sewer-suite">Water &amp; wastewater</a>
+      <a href="#wind-loads" data-section="wind-loads">Wind loads</a>
+     </nav>
+
+     <aside class="catalog-license" aria-label="Engineering software license acknowledgment">
+      <p>Our engineering software is currently licensed for use by <a href="https://auleengineering.com" rel="noopener" target="_blank">Aule Engineering Consultants, LLC</a>.</p>
      </aside>
-     <article class="product" id="stormroute">
-      <div>
-       <div class="eyebrow">
-        Stormwater routing &amp; permitting
-       </div>
-       <h2>
-        StormRoute
-       </h2>
-       <span class="pill" data-status="available">Available</span>
-       <span class="product-price">Free to use</span>
-       <p>
-        Hydraulic modeling software developed specifically for projects in South Florida and within the South Florida Water Management District (SFWMD). Model stormwater systems, evaluate storage and exfiltration, and compare existing and proposed conditions.
-       </p>
-       <ul>
-        <li>
-         Water-quality credits, trenches, and pond storage
-        </li>
-        <li>
-         Design comparisons and flow/stage hydrographs
-        </li>
-        <li>
-         QA findings and generated permit narratives
-        </li>
-       </ul>
-       <a class="button" data-product="StormRoute" data-placement="engineering_listing" href="https://hydraulic-modeling.onrender.com/?licensed=1" rel="noopener" target="_blank">
-        Launch StormRoute
-       </a>
-       <p class="load">
-        Please allow 30–60 seconds for the software to start up.
-       </p>
+
+     <section class="discipline-section" id="stormwater" aria-labelledby="stormwater-title">
+      <div class="section-heading">
+       <h2 id="stormwater-title">Rainfall hydrology &amp; stormwater</h2>
       </div>
-      <figure class="visual">
-       <img alt="StormRoute product preview" class="" loading="lazy" src="assets/stormroute-flow-and-stage-calculation-charts.webp"/>
-       <figcaption>
-        Harbor Pointe Commercial Plaza · Fictional example project.
-       </figcaption>
+      <article class="product" id="stormroute" aria-labelledby="stormroute-title">
+       <div class="product-content">
+        <p class="eyebrow">Stormwater routing &amp; permitting</p>
+        <h3 id="stormroute-title">StormRoute</h3>
+        <div class="catalog-status"><span class="pill" data-status="available">Available</span><span class="product-price">Free to use</span></div>
+        <p>Hydraulic modeling for projects in South Florida and within the South Florida Water Management District. Model stormwater systems, evaluate storage and exfiltration, and review existing and proposed conditions.</p>
+        <ul>
+         <li>Water-quality credits, trenches, and pond storage</li>
+         <li>Flow and stage hydrographs</li>
+         <li>QA findings and generated permit narratives</li>
+        </ul>
+        <div class="product-actions">
+         <a class="button" href="https://hydraulic-modeling.onrender.com/?licensed=1" target="_blank" rel="noopener" data-product="StormRoute" data-placement="engineering_listing">Launch StormRoute</a>
+        </div>
+        <p class="product-note">Please allow 30–60 seconds for the software to start up.</p>
+       </div>
+       <figure class="visual">
+        <img src="assets/stormroute-flow-and-stage-calculation-charts.webp" width="3200" height="2200" alt="StormRoute flow and stage calculation charts" loading="lazy"/>
+        <figcaption>Harbor Pointe Commercial Plaza · Fictional example project.</figcaption>
+       </figure>
+      </article>
+     </section>
+
+     <section class="discipline-section" id="pool-design" aria-labelledby="pool-design-title">
+      <div class="section-heading">
+       <h2 id="pool-design-title">Pool design</h2>
+      </div>
+      <article class="product" id="copestone" aria-labelledby="copestone-title">
+       <div class="product-content">
+        <p class="eyebrow">Pool design calculations</p>
+        <h3 id="copestone-title">Copestone</h3>
+        <span class="pill" data-status="available">Available</span>
+        <p>Bring uplift, electrical, piping, and pump calculations together in one pool design tool.</p>
+        <ul>
+         <li>Buoyancy and uplift evaluation</li>
+         <li>Electrical calculations</li>
+         <li>Piping and pumping requirements</li>
+        </ul>
+        <div class="product-actions">
+         <a class="button" href="https://pool-design-calculator.onrender.com/" target="_blank" rel="noopener" data-product="Copestone" data-placement="engineering_listing">Launch Copestone</a>
+        </div>
+       </div>
+       <figure class="visual">
+        <img src="assets/copestone-product-preview.webp" width="1536" height="1024" alt="Pool design illustration for Copestone" loading="lazy"/>
+        <figcaption>Pool design illustration.</figcaption>
+       </figure>
+      </article>
+     </section>
+
+     <section class="discipline-section" id="directional-drilling" aria-labelledby="directional-drilling-title">
+      <div class="section-heading">
+       <h2 id="directional-drilling-title">Directional drilling</h2>
+      </div>
+      <article class="product" id="reamwright" aria-labelledby="reamwright-title">
+       <div class="product-content">
+        <p class="eyebrow">Horizontal directional drilling</p>
+        <h3 id="reamwright-title">Reamwright</h3>
+        <span class="pill" data-status="development">In development</span>
+        <p>Evaluate bore geometry, pipe loads, and drilling pressures in an HDD workflow, with HDPE as the primary mode and simplified steel-pipe checks.</p>
+        <ul>
+         <li>Path radii, tolerances, and as-built comparisons</li>
+         <li>Pull loads, external loads, and collapse checks</li>
+         <li>Hydrofracture analysis and printable reports</li>
+        </ul>
+        <div class="product-actions">
+         <a class="button" href="https://reamwright.onrender.com" target="_blank" rel="noopener" data-product="Reamwright" data-placement="engineering_listing">Preview Reamwright</a>
+        </div>
+        <p class="product-note">Development preview; features are still being refined.</p>
+       </div>
+       <figure class="visual">
+        <img src="assets/reamwright-product-preview.webp" width="980" height="1231" alt="Reamwright path and pull-load calculation screen" loading="lazy"/>
+        <figcaption>3D path and pull-load calculation screen.</figcaption>
+       </figure>
+      </article>
+     </section>
+
+     <section class="discipline-section ws-suite" id="water-sewer-suite" aria-labelledby="water-sewer-title">
+      <div class="section-heading">
+       <h2 id="water-sewer-title">Water &amp; wastewater</h2>
+       <p>From a building connection to a pumping system and the mains beyond. Three applications address the connected disciplines of water and sewer infrastructure.</p>
+      </div>
+      <figure class="ws-illustration">
+       <button class="ws-art-button" type="button" aria-haspopup="dialog" aria-controls="ws-art-dialog" aria-label="Enlarge water and sewer suite concept artwork">
+        <img src="assets/water-sewer-suite.png" width="1536" height="1024" alt="Concept illustration of property connections, a wastewater lift station, and municipal underground utilities" loading="lazy"/>
+       </button>
+       <figcaption>Illustrative concept artwork · Not a software screenshot or construction detail. Select to enlarge.</figcaption>
       </figure>
-     </article>
-     <article class="product" id="reamwright">
-      <div>
-       <div class="eyebrow">
-        Horizontal directional drilling
-       </div>
-       <h2>
-        Reamwright
-       </h2>
-       <span class="pill" data-status="development">In development</span>
-       <p>
-        Evaluate bore geometry, pipe loads, and drilling pressures in an HDD workflow, with HDPE as the primary mode and simplified steel-pipe checks.
-       </p>
-       <ul>
-        <li>
-         Path radii, tolerances, and as-built comparisons
-        </li>
-        <li>
-         Pull loads, external loads, and collapse checks
-        </li>
-        <li>
-         Hydrofracture analysis and printable reports
-        </li>
-       </ul>
-       <a class="button" data-product="Reamwright" data-placement="engineering_listing" href="https://reamwright.onrender.com" rel="noopener" target="_blank">
-        Preview Reamwright
-       </a>
-       <p class="load">Development preview; features are still being refined.</p>
+      <div class="ws-grid">
+       <article class="ws-card" id="siteconnect" aria-labelledby="siteconnect-title">
+        <p class="eyebrow">Property connections</p>
+        <h3 id="siteconnect-title">SiteConnect</h3>
+        <span class="pill" data-status="beta">Beta</span>
+        <p>Evaluate water and sewer connections for residential and commercial sites, from service sizing to gravity sewer feasibility.</p>
+        <ul>
+         <li>Water demand, meters &amp; pressure losses</li>
+         <li>Hydrant-flow &amp; supply analysis</li>
+         <li>Sewer slopes, inverts &amp; connections</li>
+        </ul>
+        <div class="product-actions">
+         <a class="button ws-action" href="https://siteconnect-app.onrender.com" target="_blank" rel="noopener" data-product="SiteConnect" data-placement="water_sewer_suite">Try SiteConnect beta</a>
+        </div>
+       </article>
+       <article class="ws-card" id="liftworks" aria-labelledby="liftworks-title">
+        <p class="eyebrow">Lift stations &amp; force mains</p>
+        <h3 id="liftworks-title">LiftWorks</h3>
+        <span class="pill" data-status="beta">Beta</span>
+        <p>Bring wastewater flows, force-main hydraulics, pump performance, and wet-well operation together in one design workspace.</p>
+        <ul>
+         <li>Head losses, TDH &amp; system curves</li>
+         <li>Pump operating points &amp; alternatives</li>
+         <li>Wet-well cycling &amp; PDF reports</li>
+        </ul>
+        <div class="product-actions">
+         <a class="button ws-action" href="https://liftworks.onrender.com" target="_blank" rel="noopener" data-product="LiftWorks" data-placement="water_sewer_suite">Try LiftWorks beta</a>
+        </div>
+       </article>
+       <article class="ws-card" id="mainline" aria-labelledby="mainline-title">
+        <p class="eyebrow">Municipal water &amp; sewer mains</p>
+        <h3 id="mainline-title">Mainline</h3>
+        <span class="pill" data-status="beta">Beta</span>
+        <p>Explore municipal water-main and gravity sewer design, including utility profiles and crossing checks.</p>
+        <ul>
+         <li>Water-main hydraulics</li>
+         <li>Gravity sewer capacity &amp; slopes</li>
+         <li>Profiles, cover &amp; utility crossings</li>
+        </ul>
+        <div class="product-actions">
+         <a class="button ws-action" href="https://mainline-jx68.onrender.com" target="_blank" rel="noopener" data-product="Mainline" data-placement="water_sewer_suite">Try Mainline beta</a>
+        </div>
+       </article>
       </div>
-      <figure class="visual">
-       <img alt="Reamwright product preview" class="" loading="lazy" src="assets/reamwright-product-preview.webp"/>
-       <figcaption>
-        3D path and pull-load calculation screen.
-       </figcaption>
-      </figure>
-     </article>
-     <article class="product" id="copestone">
-      <div>
-       <div class="eyebrow">
-        Pool design calculations
-       </div>
-       <h2>
-        Copestone
-       </h2>
-       <span class="pill" data-status="available">Available</span>
-       <p>
-        Bring uplift, electrical, piping, and pump calculations together in one pool design tool.
-       </p>
-       <ul>
-        <li>
-         Buoyancy and uplift evaluation
-        </li>
-        <li>
-         Electrical calculations
-        </li>
-        <li>
-         Piping and pumping requirements
-        </li>
-       </ul>
-       <a class="button" data-product="Copestone" data-placement="engineering_listing" href="https://pool-design-calculator.onrender.com/" rel="noopener" target="_blank">
-        Launch Copestone
-       </a>
+     </section>
+
+     <section class="discipline-section" id="wind-loads" aria-labelledby="wind-loads-title">
+      <div class="section-heading">
+       <h2 id="wind-loads-title">Wind loads</h2>
       </div>
-      <figure class="visual">
-       <img alt="Copestone product preview" class="" loading="lazy" src="assets/copestone-product-preview.webp"/>
-       <figcaption>
-        Pool design illustration.
-       </figcaption>
-      </figure>
-     </article>
-     <section class="ws-suite" id="water-sewer-suite" aria-labelledby="water-sewer-title">
-<p class="ws-kicker">Current &amp; Craft · Engineering</p>
-<h2 id="water-sewer-title">Water &amp; Sewer Engineering Suite</h2>
-<p class="ws-intro">From a building connection to a pumping system and the mains beyond. Three focused applications for the way civil engineers design water and sewer infrastructure.</p>
-<figure><button class="ws-art-button" type="button" aria-haspopup="dialog" aria-label="Enlarge water and sewer suite concept artwork"><img src="assets/water-sewer-suite.png" alt="Concept illustration of property connections, a wastewater lift station, and municipal underground utilities" width="1536" height="1024" loading="lazy"></button><figcaption>Illustrative concept artwork · Not a software screenshot or construction detail. Click to enlarge.</figcaption></figure>
-<div class="ws-grid">
-<article class="ws-card" id="siteconnect" aria-labelledby="siteconnect-title"><h3 id="siteconnect-title">SiteConnect</h3><p class="ws-domain">Private-property utility connections</p><span class="pill" data-status="beta">Beta</span><p>Evaluate water and sewer connections for residential and commercial sites, from service sizing to gravity sewer feasibility.</p><ul><li>Water demand, meters &amp; pressure losses</li><li>Hydrant-flow &amp; supply analysis</li><li>Sewer slopes, inverts &amp; connections</li></ul><a class="ws-action" href="https://siteconnect-app.onrender.com" target="_blank" rel="noopener" data-product="SiteConnect" data-placement="water_sewer_suite">Try SiteConnect beta</a></article>
-<article class="ws-card" id="liftworks" aria-labelledby="liftworks-title"><h3 id="liftworks-title">LiftWorks</h3><p class="ws-domain">Lift stations &amp; force mains</p><span class="pill" data-status="beta">Beta</span><p>Bring wastewater flows, force-main hydraulics, pump performance, and wet-well operation together in one design workspace.</p><ul><li>Head losses, TDH &amp; system curves</li><li>Pump operating points &amp; alternatives</li><li>Wet-well cycling &amp; PDF reports</li></ul><a class="ws-action" href="https://liftworks.onrender.com" target="_blank" rel="noopener" data-product="LiftWorks" data-placement="water_sewer_suite">Try LiftWorks beta</a></article>
-<article class="ws-card" id="mainline" aria-labelledby="mainline-title"><h3 id="mainline-title">Mainline</h3><p class="ws-domain">Municipal water &amp; sewer mains</p><span class="pill" data-status="beta">Beta</span><p>Explore municipal water-main and gravity sewer design, including utility profiles and crossing checks.</p><ul><li>Water-main hydraulics</li><li>Gravity sewer capacity &amp; slopes</li><li>Profiles, cover &amp; utility crossings</li></ul><a class="ws-action" href="https://mainline-jx68.onrender.com" target="_blank" rel="noopener" data-product="Mainline" data-placement="water_sewer_suite">Try Mainline beta</a></article>
-</div></section>
-     <article class="product compact" id="tiedown">
-      <div>
-       <div class="eyebrow">
-        Wind-load calculations
+      <article class="product" id="tiedown" aria-labelledby="tiedown-title">
+       <div class="product-content">
+        <p class="eyebrow">Wind-load calculations</p>
+        <h3 id="tiedown-title">Tiedown</h3>
+        <span class="pill" data-status="beta">Beta</span>
+        <p>Calculate wind loads on small structures with a focused, browser-based engineering tool.</p>
+        <div class="product-actions">
+         <a class="button" href="https://tiedown.onrender.com" target="_blank" rel="noopener" data-product="Tiedown" data-placement="engineering_listing">Try Tiedown beta</a>
+        </div>
        </div>
-       <h2>
-        Tiedown
-       </h2>
-       <span class="pill" data-status="beta">Beta</span>
-       <p>
-        Calculate wind loads on small structures with a focused engineering tool.
-       </p>
-       <ul>
-        <li>
-         Small-structure wind loading
-        </li>
-        <li>
-         Browser-based access
-        </li>
-       </ul>
-       <a class="button" data-product="Tiedown" data-placement="engineering_listing" href="https://tiedown.onrender.com" rel="noopener" target="_blank">
-        Try Tiedown beta
-       </a>
-      </div>
-      <aside>
-       <div class="eyebrow" style="color:#d5bd87">
-        Focused engineering
-       </div>
-       <h3>
-        Small structures.
-        <br/>
-        Clear calculations.
-       </h3>
-       <p>
-        A dedicated web tool for wind-load calculations.
-       </p>
-      </aside>
-     </article>
-     <aside class="license" id="stagewick" aria-label="Stagewick project management">
+       <aside class="catalog-note" aria-label="Tiedown scope">
+        <p class="eyebrow">Focused engineering</p>
+        <h4>Small structures.<br/>Clear calculations.</h4>
+        <p>A dedicated workspace for small-structure wind loading, accessible through your browser.</p>
+       </aside>
+      </article>
+     </section>
+
+     <aside class="section-link" id="stagewick" aria-label="Stagewick project management">
       <p>Looking for Stagewick? Explore <a href="project-management.html#stagewick">Stagewick and Tresanor in Project Management</a>.</p>
      </aside>
     </div>
    </main>
-   <section class="contact" id="contact" aria-labelledby="contact-title">
-    <div class="eyebrow">
-     Company contact
+   <section class="contact" id="contact" aria-labelledby="contact-title" tabindex="-1">
+    <div>
+     <p class="eyebrow">Company contact</p>
+     <h2 id="contact-title">Let’s keep in touch.</h2>
+     <p>For product questions, support, and pricing inquiries.</p>
     </div>
-    <h2 id="contact-title">
-     Let’s keep in touch.
-    </h2>
-    <p>
-     <a href="mailto:support@currentandcraft.net">support@currentandcraft.net</a>
-    </p>
+    <a class="contact-email" href="mailto:support@currentandcraft.net">support@currentandcraft.net</a>
    </section>
-   <footer>
-    <strong>© 2026 Current &amp; Craft, LLC</strong>
-    <span>A Florida limited liability company · currentandcraft.net</span>
-    <a href="privacy.html">Website Privacy Notice</a>
-    <a href="employee/" rel="nofollow">Employee Login</a>
+   <footer class="site-footer">
+    <div class="footer-main">
+     <div class="footer-brand">
+      <p class="footer-name">Current &amp; Craft</p>
+      <p>Thoughtful software. Room to play.</p>
+      <p>An independent software studio in Florida.</p>
+     </div>
+     <nav class="footer-nav" aria-label="Software links">
+      <h2 class="footer-heading">Our software</h2>
+      <a href="engineering.html" data-page="engineering">Engineering</a>
+      <a href="project-management.html" data-page="project-management">Project Management</a>
+      <a href="games.html" data-page="games">Games &amp; Everyday Apps</a>
+     </nav>
+     <nav class="footer-nav" aria-label="Company links">
+      <h2 class="footer-heading">The company</h2>
+      <a href="index.html#about" data-page="about">About Current &amp; Craft</a>
+      <a href="index.html#contact" data-page="contact">Contact &amp; support</a>
+      <a href="privacy.html" data-page="privacy">Website Privacy Notice</a>
+     </nav>
+    </div>
+    <div class="footer-bottom">
+     <span>© 2026 Current &amp; Craft, LLC · A Florida limited liability company</span>
+     <a href="employee/" rel="nofollow">Employee Login</a>
+    </div>
    </footer>
   </div>
-  <script defer="True" src="assets/analytics.js?v=c08df8b18ea5">
+  <script defer="True" src="assets/analytics.js?v=52775a440b71">
   </script>
- <dialog class="ws-dialog" id="ws-art-dialog" aria-labelledby="ws-art-title"><header><h2 id="ws-art-title">Water &amp; Sewer Engineering Suite</h2><button type="button" data-ws-close autofocus>Close ×</button></header><img src="assets/water-sewer-suite.png" alt="Water and sewer infrastructure concept illustration"></dialog>
+ <dialog class="ws-dialog" id="ws-art-dialog" aria-labelledby="ws-art-title"><div class="ws-dialog-header"><h2 id="ws-art-title">Water &amp; Sewer Engineering Suite</h2><button type="button" data-ws-close autofocus>Close ×</button></div><img src="assets/water-sewer-suite.png" width="1536" height="1024" alt="Water and sewer infrastructure concept illustration"></dialog>
 <script>(()=>{const dialog=document.getElementById('ws-art-dialog');document.querySelector('.ws-art-button').addEventListener('click',()=>dialog.showModal());dialog.querySelector('[data-ws-close]').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});})();</script>
+ <script src="assets/site.js?v=e71392c97065" defer></script>
 </body>
 </html>

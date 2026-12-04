@@ -1,6 +1,6 @@
 # Tresanor product page
 
-Updated December 4, 2026 for Phase 1 of the company website improvements.
+Updated December 4, 2026 for Phases 1 and 2 of the company website improvements.
 
 ## Confirmed product information
 
@@ -35,7 +35,11 @@ private agency information.
    add an `<img>` with useful alt text and its real width and height.
 3. Replace the placeholder caption with a concise explanation of the screen and
    a disclosure that the shown agency and projects are examples.
-4. Check the image and caption at desktop and mobile widths.
+4. Replace the homepage Tresanor flagship's clearly labeled text placeholder
+   with an appropriate crop of the same approved screenshot. Preserve the
+   example-data disclosure and equal media height across the three flagships.
+5. Check the image and caption at desktop and mobile widths. Refresh the
+   content-version query if an affected CSS or JavaScript file changes.
 
 ## Adding downloadable resources
 
@@ -55,7 +59,8 @@ The existing Google Form remains embedded at:
 `https://docs.google.com/forms/d/e/1FAIpQLScBwSeAIS_IXDrfAEbyWwCA46WY4fnMRp6IFMAESRqiq7lsaA/viewform?embedded=true`
 
 A direct link opens the same form without `?embedded=true`. Email remains an
-alternative when the embedded form cannot be displayed. The form title and
+alternative when the embedded form cannot be displayed. In Phase 2 both fallback
+links appear above the iframe, inside a centered form area. The form title and
 existing privacy-notice link are preserved. No replacement form service or new
 subscription is introduced.
 
