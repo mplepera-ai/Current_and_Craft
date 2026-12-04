@@ -76,10 +76,16 @@ as analytics parameters.
 
 4. Custom dimensions begin reporting after registration and processing, not retroactively. Realtime
 and DebugView may show events sooner.
-5. Check **Admin → Data streams → Web → Enhanced measurement**. Turn off automatic Outbound clicks
-unless you verify the actual outbound URLs/queries collected are compatible with the privacy notice.
-The standard Google 90% scroll event can coexist with the custom scroll_depth milestones, but do not
-combine them into the same totals.
+5. Select the **company website's web data stream**, then check **Admin → Data streams → Web → Enhanced measurement**.
+Turn off automatic **Outbound clicks** and **File downloads** for this stream unless their full URL,
+file-name, and link-text collection has been separately reviewed against the website notice. The site's
+custom product events already measure those actions with a limited set of parameters. Keep automatic
+**Form interactions** and **Site search** off when they are not needed; the company website does not
+have a search form and its Google quote form is on a separate origin. Review the stream's email/query
+data-redaction settings as an additional safeguard. These are account-side settings, not changes made
+by deploying this repository. Do not apply them indiscriminately to other product streams or change
+CommonSlate's separate privacy limits. The standard Google 90% scroll event can coexist with the custom
+scroll_depth milestones, but do not combine them into the same totals.
 6. Review property Data retention settings and regional privacy/consent requirements. A default-on
 opt-out implementation alone may not suffice in regions requiring prior consent.
 
@@ -146,5 +152,23 @@ Any app instrumentation requires its own disclosure and cross-domain preference 
 Do not install GA4 on authenticated CommonSlate/child accounts or engineering customer workspaces
 without separate privacy and data minimization review. Never transmit account data, family details,
 project data, engineering inputs, uploaded files, or arbitrary text as event parameters.
+
+## Page titles and Phase 4 verification
+
+Page views use each page's authored HTML title. The analytics script must not replace that title;
+otherwise search/browser metadata and accessibility context can be reduced to a generic page label.
+The source still accepts only the seven known public marketing page names. A missing-page response
+does not load the marketing tag, so an arbitrary mistyped URL is not collected by this implementation.
+
+The Phase 4 owner confirms existing GA4 reporting and limited CommonSlate tracking. That confirmation
+does not establish the current Enhanced Measurement settings, registered dimensions, Search Console
+verification, retention settings, or delivery of a particular test event to the Google reporting UI.
+Record those account-side checks separately from source/browser tests. Keep the current marketing
+website preference policy and each separately hosted application's own tracking boundary.
+
+Official references checked December 4, 2026:
+
+- [Enhanced measurement events and collected parameters](https://support.google.com/analytics/answer/9216061)
+- [GA4 data redaction](https://support.google.com/analytics/answer/13544947)
 
 Website source changes do not configure the GA4 property on Google's servers.

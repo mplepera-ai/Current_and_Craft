@@ -15,7 +15,37 @@
   <meta content="Explore StormRoute for South Florida hydraulic modeling, plus Reamwright, Copestone, Tiedown, and the SiteConnect, LiftWorks, and Mainline water and sewer suite." property="og:description"/>
   <meta content="website" property="og:type"/>
   <meta content="https://currentandcraft.net/engineering.html" property="og:url"/>
-</head>
+  <meta property="og:site_name" content="Current &amp; Craft"/>
+  <meta property="og:locale" content="en_US"/>
+  <meta property="og:image" content="https://currentandcraft.net/assets/current-and-craft-social-preview.png"/>
+  <meta property="og:image:type" content="image/png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="566"/>
+  <meta property="og:image:alt" content="Current &amp; Craft homepage header and introduction to its software portfolio"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Engineering Software | Current &amp; Craft"/>
+  <meta name="twitter:description" content="Explore StormRoute for South Florida hydraulic modeling, plus Reamwright, Copestone, Tiedown, and the SiteConnect, LiftWorks, and Mainline water and sewer suite."/>
+  <meta name="twitter:image" content="https://currentandcraft.net/assets/current-and-craft-social-preview.png"/>
+  <meta name="twitter:image:alt" content="Current &amp; Craft homepage header and introduction to its software portfolio"/>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://currentandcraft.net/engineering.html#webpage",
+      "url": "https://currentandcraft.net/engineering.html",
+      "name": "Engineering Software | Current & Craft",
+      "description": "Explore StormRoute for South Florida hydraulic modeling, plus Reamwright, Copestone, Tiedown, and the SiteConnect, LiftWorks, and Mainline water and sewer suite.",
+      "isPartOf": {
+        "@id": "https://currentandcraft.net/#website"
+      },
+      "inLanguage": "en-US"
+    }
+  ]
+}
+  </script>
+ </head>
  <body data-page="engineering">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="wrap">
@@ -75,7 +105,7 @@
         <p class="product-note">Please allow 30–60 seconds for the software to start up.</p>
        </div>
        <figure class="visual">
-        <img src="assets/stormroute-example-hydrographs.jpg" width="1348" height="926" alt="StormRoute flow and stage calculation charts" loading="lazy"/>
+        <img src="assets/stormroute-example-hydrographs.jpg" width="1348" height="926" alt="StormRoute flow and stage calculation charts" loading="lazy" decoding="async"/>
         <figcaption>Live StormRoute output · Built-in fictional Example Commercial Site.</figcaption>
        </figure>
       </article>
@@ -102,7 +132,7 @@
         </div>
        </div>
        <figure class="visual">
-        <img src="assets/copestone-product-preview.webp" width="1536" height="1024" alt="Pool design illustration for Copestone" loading="lazy"/>
+        <img src="assets/copestone-product-preview.webp" width="1536" height="1024" alt="Pool design illustration for Copestone" loading="lazy" decoding="async"/>
         <figcaption>Pool design illustration.</figcaption>
        </figure>
       </article>
@@ -130,7 +160,7 @@
         <p class="product-note">Development preview; features are still being refined.</p>
        </div>
        <figure class="visual">
-        <img src="assets/reamwright-product-preview.webp" width="980" height="1231" alt="Reamwright path and pull-load calculation screen" loading="lazy"/>
+        <img src="assets/reamwright-product-preview.webp" width="980" height="1231" alt="Reamwright path and pull-load calculation screen" loading="lazy" decoding="async"/>
         <figcaption>3D path and pull-load calculation screen.</figcaption>
        </figure>
       </article>
@@ -142,9 +172,14 @@
        <p>From a building connection to a pumping system and the mains beyond. Three applications address the connected disciplines of water and sewer infrastructure.</p>
       </div>
       <figure class="ws-illustration">
-       <button class="ws-art-button" type="button" aria-haspopup="dialog" aria-controls="ws-art-dialog" aria-label="Enlarge water and sewer suite concept artwork">
-        <img src="assets/water-sewer-suite.png" width="1536" height="1024" alt="Concept illustration of property connections, a wastewater lift station, and municipal underground utilities" loading="lazy"/>
+       <button class="ws-art-button" type="button" aria-haspopup="dialog" aria-controls="ws-art-dialog" aria-label="Enlarge water and sewer suite concept artwork" hidden>
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1536' height='1024'/%3E" data-ws-src="assets/water-sewer-suite.png" width="1536" height="1024" alt="Concept illustration of property connections, a wastewater lift station, and municipal underground utilities" decoding="async"/>
        </button>
+       <noscript>
+        <a class="ws-art-button" href="assets/water-sewer-suite.png" target="_blank" rel="noopener" aria-label="Open the full-size water and sewer suite concept artwork">
+         <img src="assets/water-sewer-suite.png" width="1536" height="1024" alt="Concept illustration of property connections, a wastewater lift station, and municipal underground utilities" loading="lazy" decoding="async"/>
+        </a>
+       </noscript>
        <figcaption>Illustrative concept artwork · Not a software screenshot or construction detail. Select to enlarge.</figcaption>
       </figure>
       <div class="ws-grid">
@@ -258,10 +293,47 @@
     </div>
    </footer>
   </div>
-  <script defer="True" src="assets/analytics.js?v=d46cf6bc415c">
+  <script defer src="assets/analytics.js?v=feaa38c9be8d">
   </script>
- <dialog class="ws-dialog" id="ws-art-dialog" aria-labelledby="ws-art-title"><div class="ws-dialog-header"><h2 id="ws-art-title">Water &amp; Sewer Engineering Suite</h2><button type="button" data-ws-close autofocus>Close ×</button></div><img src="assets/water-sewer-suite.png" width="1536" height="1024" alt="Water and sewer infrastructure concept illustration"></dialog>
-<script>(()=>{const dialog=document.getElementById('ws-art-dialog');document.querySelector('.ws-art-button').addEventListener('click',()=>dialog.showModal());dialog.querySelector('[data-ws-close]').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});})();</script>
+ <dialog class="ws-dialog" id="ws-art-dialog" aria-labelledby="ws-art-title"><div class="ws-dialog-header"><h2 id="ws-art-title">Water &amp; Sewer Engineering Suite</h2><button type="button" data-ws-close autofocus>Close ×</button></div><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1536' height='1024'/%3E" data-ws-src="assets/water-sewer-suite.png" width="1536" height="1024" alt="Water and sewer infrastructure concept illustration" decoding="async"></dialog>
+ <script>
+  (() => {
+   const dialog = document.getElementById('ws-art-dialog');
+   const trigger = document.querySelector('button.ws-art-button');
+   const preview = trigger.querySelector('img');
+   const artwork = dialog.querySelector('img');
+   const loadImage = image => {
+    if (!image.dataset.wsSrc) return;
+    image.src = image.dataset.wsSrc;
+    delete image.dataset.wsSrc;
+   };
+
+   trigger.hidden = false;
+   // This large illustration loads near its section, not at the browser's wider lazy-load threshold.
+   if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+     if (!entries.some(entry => entry.isIntersecting)) return;
+     loadImage(preview);
+     observer.disconnect();
+    }, { rootMargin: '400px 0px' });
+    observer.observe(trigger);
+   } else {
+    loadImage(preview);
+   }
+
+   trigger.addEventListener('click', () => {
+    loadImage(preview);
+    loadImage(artwork);
+    dialog.showModal();
+   });
+   dialog.querySelector('[data-ws-close]').addEventListener('click', () => dialog.close());
+   dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+   });
+  })();
+ </script>
  <script src="assets/site.js?v=e71392c97065" defer></script>
 </body>
 </html>
