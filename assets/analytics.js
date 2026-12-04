@@ -107,7 +107,9 @@
 
   function sendPage() {
     if (!titles[pageName]) return;
-    sendEvent("page_view", { page_title: titles[pageName] });
+    // Keep the authored, descriptive page title in both the browser and reports.
+    // Analytics must not replace SEO and accessibility metadata with a generic label.
+    sendEvent("page_view", { page_title: document.title || titles[pageName] });
   }
 
   function begin() {
@@ -267,7 +269,6 @@
   window.ccTrackPage = name => {
     if (!titles[name] || pageName === name) return;
     pageName = name;
-    document.title = titles[name];
     sendPage();
   };
 

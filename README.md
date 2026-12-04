@@ -11,6 +11,7 @@ Static company website for engineering software, project management, and games a
 - `games.html` — CommonSlate, Curious Cove, CODEBREAK, and Incident Lab.
 - `tresanor.html` — product information, captured public-demo imagery, public demo links, and the existing Google pricing form.
 - `privacy.html` — website privacy notice and analytics preferences.
+- `404.html` — branded missing-page recovery with root-relative links for nested invalid URLs.
 - `assets/styles.css` — shared Ink & Brass design tokens, layout, components, and responsive rules.
 - `assets/catalog.css` — engineering and games/everyday-app catalog layouts.
 - `assets/products.css` — project-management and Tresanor product-page layouts.
@@ -65,6 +66,18 @@ plans at `https://commonslate.net/#plans`. Link there instead of duplicating a
 CommonSlate landing page or copying prices into this repository. StormRoute is
 currently free to use; this is its present access model, not a permanent pricing
 commitment.
+
+Phase 4's technical changes and verification boundaries are documented in
+`docs/PHASE_4.md`: deferred diagram loading, authored page titles, social/search
+metadata, missing-page recovery, and the verified quote-form test. The actual
+homepage capture in `assets/current-and-craft-social-preview.png` is the general
+sharing image. Keep its declared image dimensions aligned with the file when it
+is replaced.
+
+The proposed StormRoute subdomain and its account checks are documented in
+`docs/PHASE_4_HOSTING.md`. It is not a working launch destination until Render/DNS/
+HTTPS validation is complete. Use `docs/STORMROUTE_ZIP_REPAIR_PROMPT.md` for the
+separate application export repair; no application server code is in this site.
 
 ## Existing integrations to preserve
 
