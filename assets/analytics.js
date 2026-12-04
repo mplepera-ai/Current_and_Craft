@@ -15,6 +15,7 @@
     games: "Current & Craft | Games & Everyday Apps",
     "project-management": "Current & Craft | Project Management",
     engineering: "Current & Craft | Engineering Software",
+    stormroute: "Current & Craft | StormRoute",
     tresanor: "Current & Craft | Tresanor",
     privacy: "Current & Craft | Website Privacy Notice"
   };
@@ -210,8 +211,10 @@
       if (productName && Object.prototype.hasOwnProperty.call(productCategories, productName)) {
         let destination = "";
         try { destination = new URL(link.href).hostname; } catch (_) { /* Ignore invalid URLs. */ }
-        const eventName = link.protocol === "mailto:" ? "product_inquiry_click" :
-          link.dataset.productAction === "details" ? "product_detail_click" : "product_launch_click";
+        const action = link.dataset.productAction;
+        const eventName = link.protocol === "mailto:" || action === "inquiry" ? "product_inquiry_click" :
+          action === "details" ? "product_detail_click" :
+          action === "resource" ? "product_resource_click" : "product_launch_click";
         trackProduct(productName, link.dataset.placement, eventName, destination);
         return;
       }
