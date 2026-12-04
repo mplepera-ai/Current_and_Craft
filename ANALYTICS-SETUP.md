@@ -15,7 +15,8 @@ a **launch attempt**, not proof that the application finished loading.
 | product_launch_click | A known software link is clicked | product_name, product_category, placement, destination_domain |
 | product_detail_click | A product information link is clicked | product_name, product_category, placement, destination_domain |
 | product_inquiry_click | A product email inquiry link is clicked | product_name, product_category, placement |
-| navigation_click | Main navigation link clicked | navigation_target |
+| navigation_click | Header or footer navigation link clicked | navigation_target |
+| section_navigation_click | Engineering-discipline or games/app-purpose jump link clicked | target_section |
 | category_click | Homepage product category card clicked | target_section |
 | cta_click | Explore-products CTA clicked | cta_name |
 | scroll_depth | Scroll milestone: 25%, 50%, 75%, 90% | scroll_milestone |
@@ -29,6 +30,12 @@ Tiedown, SiteConnect, LiftWorks, Mainline, Tresanor, Stagewick.
 Placements include homepage_flagship, games_listing, engineering_listing, water_sewer_suite,
 project_management_listing, project_management_demo, and the Tresanor hero, overview, demo,
 and resources links.
+
+Phase 2 gives StormRoute, Tresanor, and CommonSlate separate homepage flagship
+cards. Each card reports its own impression once per page load. Its primary
+product-information button sends `product_detail_click`; the launch or demo link
+sends `product_launch_click`. Discipline/purpose jump links send
+`section_navigation_click`, separately from header and footer navigation.
 
 As of December 4, 2026, Tresanor and Stagewick use the **Project Management** category.
 Engineering products retain **Engineering**. Games and everyday apps retain the existing
@@ -88,6 +95,7 @@ Other GA4 reports:
 - Most popular company pages: Event count for page_view, segmented by Site section.
 - Acquisitions: Reports → Acquisition → Traffic acquisition. Referral URLs are intentionally sanitized.
 - Navigation interest: navigation_click, segmented by Navigation target.
+- Interest within a catalog: section_navigation_click, segmented by Target section.
 - Scrolling: scroll_depth, segmented by Site section and Scroll milestone.
 - Basic site behavior: Active users, sessions, engagement rate, average engagement time, devices.
 
@@ -99,7 +107,9 @@ Other GA4 reports:
 - [ ] Product details and email inquiry links send their distinct events, not launch events.
 - [ ] Opening the button still goes to exactly the same app URL.
 - [ ] A product card entering the viewport sends one product_impression per page view.
+- [ ] All three homepage flagships report their own impression and correct detail/launch events.
 - [ ] Navigation, category clicks and scroll milestones send their expected events.
+- [ ] Discipline/purpose jump links send section_navigation_click with the intended target.
 - [ ] Website Privacy Notice → Turn analytics off stops further marketing-site tracking;
       refreshing does not load the Google tag.
 - [ ] Turn analytics on resumes sending page views.
