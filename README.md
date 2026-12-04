@@ -1,30 +1,46 @@
 # Current & Craft, LLC — company website
 
-Ready-to-upload static website, prepared October 16, 2026 from the approved Ink & Brass draft.
+Static company website for engineering software, project management, and games and everyday apps. The existing Ink & Brass visual identity uses shared HTML, CSS, and JavaScript; no package installation, compilation, database, or paid form service is required.
 
-## Files
+## Pages and assets
 
-- `public/index.html` — company homepage and flagship CommonSlate feature.
-- `public/games.html` — CommonSlate first, Curious Cove in development, Incident Lab public pilot.
-- `public/engineering.html` — StormRoute, Reamwright, Copestone, Tiedown, in that order.
-- `public/assets/` — shared CSS, GA4 tracking code, and the approved images.
-- `public/robots.txt`, `public/sitemap.xml` — search discovery.
-- `DEPLOYMENT-GUIDE.md` — upload, hosting, domain, analytics, and future updates.
+- `index.html` — company homepage, three-category software portfolio, and CommonSlate feature.
+- `engineering.html` — StormRoute, Reamwright, Copestone, SiteConnect, LiftWorks, Mainline, and Tiedown.
+- `project-management.html` — Tresanor and Stagewick.
+- `games.html` — CommonSlate, Curious Cove, CODEBREAK, and Incident Lab.
+- `tresanor.html` — product information, public demo links, screenshot placeholder, and the existing Google pricing form.
+- `privacy.html` — website privacy notice and analytics preferences.
+- `assets/` — shared styles, analytics, brand assets, and product imagery.
+- `codebreak/` — existing development build of CODEBREAK.
+- `employee/` — independent employee entry linking to Jarvis Hub.
+- `sitemap.xml`, `robots.txt`, `CNAME`, and `.nojekyll` — discovery and GitHub Pages configuration.
 
-No npm installation, compilation, database, API keys, or server process is required. Render publishes only `public/`. The source is intentionally straightforward HTML/CSS/JavaScript.
+## Preview and publishing
 
-The original review banner and noindex setting were removed. The three review views are now real pages. Artwork was extracted without alteration into reusable files. No personal name or photo was added. The contact email remains marked coming soon until its mailbox works.
+The website files are in the **repository root**. From this directory, run:
 
-GA4 measurement ID: `G-64ZL6JMETJ`. Tracking runs only on `currentandcraft.net` and `www.currentandcraft.net`. Local previews and the Render subdomain do not send events.
+```sh
+python -m http.server 8000
+```
 
-## Important scope
+Then open `http://localhost:8000/` in a browser. No build step is needed.
 
-This is the company marketing site, not an export of the apps themselves. Curious Cove and Incident Lab buttons retain their existing ChatGPT-hosted addresses. CommonSlate stays at commonslate.net. All engineering app URLs, including StormRoute's `?licensed=1`, are preserved. Keep the old site running so its hosted apps remain available.
+The repository publishes through GitHub Pages. Changes merged into `main` trigger the **pages build and deployment** workflow; check that it succeeds and then verify `https://currentandcraft.net/`. The root `CNAME` is `currentandcraft.net`. Routine website edits do not require domain or DNS changes at GoDaddy.
 
-## Editing
+## Editing and product facts
 
-Edit text in the corresponding HTML file. Edit colors and layout in `public/assets/styles.css`. Edit analytics in `public/assets/analytics.js`. Keep the common header/footer consistent across all three HTML files.
+Edit each page’s HTML and use `assets/styles.css` for shared styling. Keep the header and footer consistent across all six marketing pages. Contact links use `support@currentandcraft.net`.
 
-Open `public/index.html` locally for a quick visual review. Navigation and images work without a server. To preview with HTTP, run `python -m http.server 8000 --directory public` from the repository folder and open http://localhost:8000.
+The owner-confirmed product organization and release statuses are recorded in `docs/PHASE_1.md`. Use **Available**, **Beta**, **Prototype**, and **In development** consistently; keep pricing separate. A development preview remains labeled as in development even when a public build can be opened.
+
+Keep incomplete product descriptions concise and provide an honest next step. Tresanor’s screenshot placeholder is intentional until approved screenshots are ready. Publish downloadable resources only when the files exist; see `docs/TRESANOR_SECTION.md` for those updates.
+
+## Existing integrations to preserve
+
+This repository primarily contains the marketing website. Most applications are hosted separately. Preserve existing application URLs, including StormRoute’s `?licensed=1`, the ChatGPT-hosted Curious Cove and Incident Lab destinations, and CommonSlate at `commonslate.net`.
+
+Tresanor’s demo opens `https://tresanor.com/?demo`. The current Google pricing quote form remains embedded, with a direct-form link and support-email fallback. `employee/` continues to link to the independently hosted Jarvis Hub; do not copy private application code or data into this website.
+
+GA4 measurement ID: `G-64ZL6JMETJ`. Tracking runs only on `currentandcraft.net` and `www.currentandcraft.net`; local previews do not transmit events. Product categories include Project Management for Tresanor and Stagewick. Details and email inquiries have separate click events from application launches. Existing analytics preferences and data sanitization remain in place; see `ANALYTICS-SETUP.md`.
 
 Copyright © 2026 Current & Craft, LLC. All rights reserved.

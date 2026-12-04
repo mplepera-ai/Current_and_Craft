@@ -1,46 +1,94 @@
-# Tresanor section (tresanor.html)
+# Tresanor product page
 
-Added 2026-11-28. The page is safe to publish before everything is ready: every piece that isn't ready yet shows "coming soon".
+Updated December 4, 2026 for Phase 1 of the company website improvements.
 
-## Filling in the pieces
+## Confirmed product information
 
-All live settings sit in one block near the bottom of `tresanor.html` (`window.TRESANOR`).
+The owner confirmed that Tresanor is **Available**, its public demo is at
+`https://tresanor.com/?demo`, and screenshots will be supplied later. Tresanor
+belongs to the **Project Management** section alongside Stagewick.
 
-| Setting | What to put there | Status |
-|---|---|---|
-| `demoUrl` | The address that opens the read-only demo already signed in: `https://tresanor.com/?demo` | Set (Dec 1). Works once Tresanor's one-click demo is live and file 04 has run (see below) |
-| Pricing quote form | A Google Form embedded in the Pricing section (an `<iframe>` in `tresanor.html`), with an email fallback to support@currentandcraft.net | Live (Dec 1). Responses go to the Google Sheet "Tresanor pricing quote requests" and email the form owner. |
-| `pdfs.overview` | `assets/tresanor/<file>.pdf`, Tresanor at a glance (overview + quick wins) | Waits on the PDFs |
-| `pdfs.gettingStarted` | Step by step: entering SOPs and calendars | Waits on the PDFs |
-| `pdfs.reportMonthly`, `pdfs.reportProgram` | One or two example reports from the demo agency | Waits on the PDFs |
+| Item | Current implementation |
+|---|---|
+| Product page | `tresanor.html` |
+| Category page | `project-management.html` |
+| Product status | `Available`, using `.pill[data-status="available"]` |
+| Demo | Static links to `https://tresanor.com/?demo` |
+| Screenshot | One clearly labeled placeholder in `[data-slot="overview-screenshot"]` |
+| Guides and example reports | A single resources note until actual PDFs are supplied |
+| Pricing inquiries | Existing embedded Google Form, direct form link, and email fallback |
+| Contact | `support@currentandcraft.net` |
 
-Only `https://` addresses and PDFs inside `assets/tresanor/` are accepted; anything else is ignored and keeps "coming soon".
-The overview picture slot (`data-slot="overview-screenshot"`) takes `assets/tresanor-overview.webp` once a picture with invented project names exists.
-The shared contact block on every page and the privacy notice use support@currentandcraft.net.
+The demo links work without JavaScript. The previous `window.TRESANOR` settings
+and dynamic `data-fill` slots have been removed; future edits should update the
+HTML directly. Product links retain `data-product="Tresanor"` and individual
+`data-placement` attributes for the existing marketing analytics.
 
-## Pointing tresanor.com (owner does this at the registrar)
+## Adding screenshots
 
-Recommended layout:
-- `tresanor.com` and `www.tresanor.com` forward to `https://currentandcraft.net/tresanor.html` (the product page).
-- `app.tresanor.com` opens the Tresanor app itself (Firebase Hosting project `capitalpulse-78a4c`).
+Keep the placeholder until an actual screenshot is ready. Use the sample agency
+or another authorized example with fictional project details; do not publish
+private agency information.
 
-Steps:
-1. Firebase console, project `capitalpulse-78a4c`, Hosting, **Add custom domain**: enter `app.tresanor.com`. Firebase shows the DNS records to add (a TXT record to prove ownership, then A or CNAME records).
-2. GoDaddy, My Products, `tresanor.com`, **DNS**: add exactly the records Firebase showed. Remove any conflicting record for `app` if GoDaddy added a placeholder.
-3. Wait until Firebase shows the domain as Connected. The security certificate can take a few hours.
-4. Supabase, Authentication, **URL Configuration**: add `https://app.tresanor.com` (and `https://app.tresanor.com/**`) to the Redirect URLs so sign-in links and account confirmations return to the new address. Keep the existing address too.
-5. GoDaddy, `tresanor.com`, **Forwarding**: forward `tresanor.com` to `https://currentandcraft.net/tresanor.html`, type Permanent (301), "forward only" (no masking). Do the same for `www` if offered.
-6. `tresanor.com` now opens the app directly (Nov 30), so `demoUrl` is `https://tresanor.com/?demo`.
+1. Add the approved image to `assets/`, for example `assets/tresanor-overview.webp`.
+2. In the existing `<figure class="tr-shot" data-slot="overview-screenshot">`,
+   add an `<img>` with useful alt text and its real width and height.
+3. Replace the placeholder caption with a concise explanation of the screen and
+   a disclosure that the shown agency and projects are examples.
+4. Check the image and caption at desktop and mobile widths.
 
-If you'd rather have `tresanor.com` open the app directly, do steps 1 to 4 with `tresanor.com` instead and skip step 5.
+## Adding downloadable resources
 
-## Public demo (built)
+The overview guide, getting-started guide, monthly report sample, and program
+report sample have not been supplied for this update. The page does not show
+unavailable download buttons.
 
-Anyone can look around Tresanor without seeing or changing real data, with one click.
+As files become ready, place them under `assets/tresanor/` and replace the
+resources note with descriptive links to the files that actually exist. State
+the format and, when useful, file size. Verify each PDF opens, prints correctly,
+and contains only authorized example information before linking it publicly.
 
-1. **Separate demo agency.** "City of Harborview (sample agency)" holds its own invented example projects. Your agency and Fire Flow Project 1 are never touched or visible. Files: Tresanor repo, `supabase/sample_agency/`.
-2. **One shared demo sign-in, read-only, enforced in the database.** `demo@tresanor.com` is a viewer of the sample agency only, and the database refuses every change from it. Its password and email stay as they are whatever a visitor tries, and two-step sign-in is blocked.
-3. **One click.** The "Try the demo" buttons on this page open `https://tresanor.com/?demo`, which signs in to the demo by itself and shows a "Demo" strip on every screen. The Tresanor sign-in page has the same button. If someone signs the shared demo out everywhere, it opens again by itself for everyone else.
-4. **Reset.** Nothing can be changed, so there is nothing to clean up; re-run the sample agency files monthly to keep dates fresh.
+## Pricing form
 
-Note: the Tresanor sign-in page currently lets anyone create an account and their own empty agency. That stays separate from the demo and from real agencies, but you may want to switch it to invite-only before the pitch.
+The existing Google Form remains embedded at:
+
+`https://docs.google.com/forms/d/e/1FAIpQLScBwSeAIS_IXDrfAEbyWwCA46WY4fnMRp6IFMAESRqiq7lsaA/viewform?embedded=true`
+
+A direct link opens the same form without `?embedded=true`. Email remains an
+alternative when the embedded form cannot be displayed. The form title and
+existing privacy-notice link are preserved. No replacement form service or new
+subscription is introduced.
+
+Previously documented response delivery is the Google Sheet “Tresanor pricing
+quote requests” with a notification to the form owner. Phase 1 changes the
+marketing page only; form submissions, response delivery, and notification
+settings require their own verification. Do not submit test inquiries to the
+live form without authorization.
+
+## Domain and application boundary
+
+`https://tresanor.com/` is the application address supplied by the owner; the
+company's marketing page remains at `https://currentandcraft.net/tresanor.html`.
+Keep the `?demo` query on demo links. The older proposal to forward
+`tresanor.com` to the marketing page is no longer the intended setup.
+
+The existing application documentation identifies Firebase Hosting project
+`capitalpulse-78a4c` and a separate Supabase-backed sample agency. Those
+application and account settings are outside this website change.
+
+The existing demo description says it uses a fictional agency and projects,
+opens without visitors entering account information, and permits browsing rather
+than edits. Phase 1 preserves that description; changing marketing links does
+not independently verify database restrictions, account isolation, or demo data.
+
+## Validation when editing this page
+
+- Confirm the availability label, Project Management link, demo links, and
+  quote destination remain consistent with the owner-approved product facts.
+- Verify demo links are present and usable with JavaScript disabled.
+- Check desktop and mobile layout, keyboard focus, placeholder readability,
+  and the embedded form's fallback links.
+- Confirm the form iframe still uses the original URL and accessible title.
+- Independently exercise the public demo when access permits, without changing
+  application data. Report external access or form-delivery checks separately
+  from marketing-page validation.

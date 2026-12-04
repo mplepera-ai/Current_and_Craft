@@ -8,35 +8,29 @@
   </title>
   <link href="assets/styles.css" rel="stylesheet"/>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
-  <meta content="Independent Florida software company creating practical engineering tools, family apps, and interactive learning experiences." name="description"/>
+  <meta content="Explore engineering software, project management tools, and games and everyday apps from Current &amp; Craft, an independent Florida software company." name="description"/>
   <link href="https://currentandcraft.net/" rel="canonical"/>
   <meta content="Current &amp; Craft, LLC — Thoughtful software. Room to play." property="og:title"/>
-  <meta content="Independent Florida software company creating practical engineering tools, family apps, and interactive learning experiences." property="og:description"/>
+  <meta content="Explore engineering software, project management tools, and games and everyday apps from Current &amp; Craft, an independent Florida software company." property="og:description"/>
   <meta content="website" property="og:type"/>
   <meta content="https://currentandcraft.net/" property="og:url"/>
  </head>
  <body data-page="home">
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="wrap">
-   <header>
+   <header class="site-header">
     <a aria-label="Current and Craft home" href="index.html">
      <img alt="Current and Craft" class="logo" loading="eager" src="assets/current-and-craft.svg"/>
     </a>
-    <nav aria-label="Main navigation">
-     <a aria-current="page" data-page="home" href="index.html">
-      Company
-     </a>
-     <a data-page="games" href="games.html">
-      Games &amp; Apps
-     </a>
-     <a data-page="engineering" href="engineering.html">
-      Engineering
-     </a>
-     <a data-page="tresanor" href="tresanor.html">
-      Tresanor
-     </a>
+    <nav class="site-nav" aria-label="Main navigation">
+     <a data-page="home" href="index.html" aria-current="page">Company</a>
+     <a data-page="engineering" href="engineering.html">Engineering</a>
+     <a data-page="project-management" href="project-management.html">Project Management</a>
+     <a data-page="games" href="games.html">Games &amp; Everyday Apps</a>
+     <a data-page="contact" href="index.html#contact">Contact</a>
     </nav>
    </header>
-   <main>
+   <main id="main-content">
     <div data-view="home">
      <section class="hero">
       <div>
@@ -51,13 +45,13 @@
         </em>
        </h1>
        <p>
-        Practical tools for the work that matters. Everyday apps that bring people together. Games that make room for discovery.
+        Engineering tools for practical problems. Project management software for teams and agencies. Games and everyday apps that make room for discovery.
        </p>
        <p>
         We’re Current &amp; Craft, LLC. We build software with a clear purpose—and keep improving it through real use.
        </p>
        <a class="button" href="index.html#products">
-        Explore our products
+        Explore the software portfolio
        </a>
       </div>
       <div class="seal">
@@ -65,6 +59,46 @@
        <span>
         PRECISION. PURPOSE. POSSIBILITY.
        </span>
+      </div>
+     </section>
+     <section class="portfolio" id="products" aria-labelledby="portfolio-title">
+      <div class="section-intro">
+       <div class="eyebrow">The software portfolio</div>
+       <h2 id="portfolio-title">Find the right tool for what’s next.</h2>
+       <p>Explore three areas of our work. Each product is clearly labeled as available, beta, prototype, or in development.</p>
+      </div>
+      <div class="categories">
+       <a class="category" data-section="engineering" href="engineering.html">
+        <img alt="" loading="lazy" src="assets/stormroute-flow-and-stage-calculation-charts.webp"/>
+        <div class="copy">
+         <span class="eyebrow">01 / Technical tools</span>
+         <h3>Engineering</h3>
+         <p>Focused software for stormwater, underground infrastructure, pool design, and wind loads.</p>
+         <strong>Explore engineering software <span aria-hidden="true">→</span></strong>
+        </div>
+       </a>
+       <a class="category" data-section="project-management" href="project-management.html">
+        <div class="category-art" aria-hidden="true">
+         <span>Projects &amp; programs</span>
+         <b>Tresanor</b>
+         <b>Stagewick</b>
+        </div>
+        <div class="copy">
+         <span class="eyebrow">02 / Teams &amp; agencies</span>
+         <h3>Project Management</h3>
+         <p>Capital programs for public works agencies, and project workflows for engineering and design firms.</p>
+         <strong>Explore project management <span aria-hidden="true">→</span></strong>
+        </div>
+       </a>
+       <a class="category" data-section="games" href="games.html">
+        <img alt="" loading="lazy" src="assets/the-island-world-of-curious-cove.webp"/>
+        <div class="copy">
+         <span class="eyebrow">03 / Play &amp; everyday life</span>
+         <h3>Games &amp; Everyday Apps</h3>
+         <p>Family organization, learning adventures, coding mysteries, and professional scenario practice.</p>
+         <strong>Explore games &amp; everyday apps <span aria-hidden="true">→</span></strong>
+        </div>
+       </a>
       </div>
      </section>
      <section class="flagship">
@@ -83,8 +117,8 @@
        <p>
         Help kids see what comes next, make chores more rewarding, and give everyone a clearer view of the week.
        </p>
-       <span class="pill">
-        Preparing for public launch
+       <span class="pill" data-status="available">
+        Available
        </span>
        <div>
         <a class="button" data-placement="homepage_flagship" data-product="CommonSlate" href="https://commonslate.net/" rel="noopener" target="_blank">
@@ -99,46 +133,7 @@
        </figcaption>
       </figure>
      </section>
-     <section class="categories" id="products">
-      <a class="category" data-section="games" href="games.html">
-       <img alt="The island world of Curious Cove" class="" loading="lazy" src="assets/the-island-world-of-curious-cove.webp"/>
-       <div class="copy">
-        <span class="eyebrow">
-         01 / Play &amp; everyday life
-        </span>
-        <h2>
-         Games &amp;
-         <br/>
-         Everyday Apps
-        </h2>
-        <p>
-         Learning adventures, scenario practice, and a shared plan for busy families.
-        </p>
-        <strong>
-         Explore games &amp; apps
-        </strong>
-       </div>
-      </a>
-      <a class="category" data-section="engineering" href="engineering.html">
-       <img alt="StormRoute flow and stage calculation charts" class="" loading="lazy" src="assets/stormroute-flow-and-stage-calculation-charts.webp"/>
-       <div class="copy">
-        <span class="eyebrow">
-         02 / Engineering
-        </span>
-        <h2>
-         Engineering
-         <br/>
-         Software
-        </h2>
-        <p>
-         Focused tools for water, underground infrastructure, pools, and wind loads.
-        </p>
-        <strong>
-         Explore engineering tools
-        </strong>
-       </div>
-      </a>
-     </section>
+
      <section class="about">
       <div>
        <div class="eyebrow">
@@ -152,7 +147,7 @@
       </div>
       <div>
        <p>
-        Current &amp; Craft, LLC is an independent software company registered in Florida. We create practical engineering tools, family apps, and interactive learning experiences.
+        Current &amp; Craft, LLC is an independent software company registered in Florida. We create engineering software, project management tools, and games and everyday apps.
        </p>
        <p>
         Our work combines engineering experience, thoughtful design, and ongoing improvement through user feedback. Each product starts with a specific need and grows through careful iteration.
@@ -219,11 +214,11 @@
      </section>
     </div>
    </main>
-   <section class="contact">
+   <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="eyebrow">
      Company contact
     </div>
-    <h2>
+    <h2 id="contact-title">
      Let’s keep in touch.
     </h2>
     <p>
@@ -231,15 +226,11 @@
     </p>
    </section>
    <footer>
-    <strong>
-     © 2026 Current &amp; Craft, LLC
-    </strong>
-    <span>
-     A Florida limited liability company · currentandcraft.net
-    </span>
-     <a href="privacy.html">Website Privacy Notice</a>
-     <a href="employee/" rel="nofollow">Employee Login</a>
-  </footer>
+    <strong>© 2026 Current &amp; Craft, LLC</strong>
+    <span>A Florida limited liability company · currentandcraft.net</span>
+    <a href="privacy.html">Website Privacy Notice</a>
+    <a href="employee/" rel="nofollow">Employee Login</a>
+   </footer>
   </div>
   <script defer="True" src="assets/analytics.js">
   </script>

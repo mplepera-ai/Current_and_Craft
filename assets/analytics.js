@@ -12,7 +12,8 @@
   const live = HOSTS.includes(location.hostname);
   const titles = {
     home: "Current & Craft | Company",
-    games: "Current & Craft | Games & Apps",
+    games: "Current & Craft | Games & Everyday Apps",
+    "project-management": "Current & Craft | Project Management",
     engineering: "Current & Craft | Engineering Software",
     tresanor: "Current & Craft | Tresanor",
     privacy: "Current & Craft | Website Privacy Notice"
@@ -20,6 +21,7 @@
   const productCategories = {
     CommonSlate: "Entertainment",
     "Curious Cove": "Entertainment",
+    CODEBREAK: "Entertainment",
     "Incident Lab": "Entertainment",
     StormRoute: "Engineering",
     Reamwright: "Engineering",
@@ -28,7 +30,8 @@
     SiteConnect: "Engineering",
     LiftWorks: "Engineering",
     Mainline: "Engineering",
-    Tresanor: "Engineering"
+    Tresanor: "Project Management",
+    Stagewick: "Project Management"
   };
 
   let allowed = false;
@@ -207,7 +210,9 @@
       if (productName && Object.prototype.hasOwnProperty.call(productCategories, productName)) {
         let destination = "";
         try { destination = new URL(link.href).hostname; } catch (_) { /* Ignore invalid URLs. */ }
-        trackProduct(productName, link.dataset.placement, "product_launch_click", destination);
+        const eventName = link.protocol === "mailto:" ? "product_inquiry_click" :
+          link.dataset.productAction === "details" ? "product_detail_click" : "product_launch_click";
+        trackProduct(productName, link.dataset.placement, eventName, destination);
         return;
       }
       if (link.closest("nav")) {
