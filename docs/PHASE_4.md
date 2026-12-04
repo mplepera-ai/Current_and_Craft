@@ -89,8 +89,16 @@ StormRoute-page launch links now use the branded address. The original Render
 address remains enabled. See [hosting and domain reference](PHASE_4_HOSTING.md).
 
 Cloudflare's existing `www` CNAME points to `mplepera-ai.github.io` with DNS-only
-routing. The earlier browser HTTP/2 error does not establish a DNS fault, and
-`www` availability remains unconfirmed in this verification environment.
+routing; the apex and `www` DNS records were not changed. GitHub Pages'
+**Enforce HTTPS** setting is enabled and remained enabled after reloading its
+settings page. Opening the HTTP apex address resolved to `https://currentandcraft.net/`.
+An earlier direct-browser request to the HTTPS `www` address returned
+`ERR_HTTP2_PROTOCOL_ERROR`. A subsequent Google live test fetched content
+successfully, allowed crawling and indexing, and reported the apex homepage as
+the user-declared canonical. Google's live test follows redirects, so this does
+not establish the exact redirect chain or prove that the earlier direct-browser
+issue is resolved. See the [hosting and domain reference](PHASE_4_HOSTING.md#existing-apex-and-www-observations)
+and [Google's URL Inspection documentation](https://support.google.com/webmasters/answer/9012289?hl=en).
 
 Authenticated GA4 inspection confirmed that the Current & Craft web stream uses
 the website's measurement ID and is receiving data. All nine documented event-
@@ -103,9 +111,22 @@ URL-query-key redaction is unconfigured, while the site's custom tracking remove
 query strings in source. Retention settings were inspected and left unchanged.
 CommonSlate and the other application properties were not edited.
 
-GA4 identifies an existing Search Console domain property, but opening Search
-Console requires a fresh Google identity check. Direct verification of its sitemap
-and indexing state remains pending; no Search Console/Analytics link was created.
+Google sign-in and direct inspection of the `currentandcraft.net` Search Console
+domain property are complete; the property showed verified ownership. With the
+owner's approval, the existing HTTPS sitemap was resubmitted once on December 4,
+2026. Google confirmed
+**Sitemap submitted successfully**; its table then showed that date for submission
+and last read, **Success**, and **7 discovered pages**. Successful live tests of
+`engineering.html` and `stormroute.html` confirmed fetching, crawling, indexing
+permission, and matching self-canonicals. Each received one indexing request;
+Google confirmed **Indexing requested** and addition to its priority crawl queue.
+These confirmations establish sitemap discovery and accepted requests, not that
+the pages are indexed. Google's processing may take days to weeks and inclusion
+is not guaranteed. [Google's recrawl guidance](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl).
+
+The Manual Actions and Security Issues reports each showed **No issues detected**.
+No Search Console/Analytics link was created. The original quote-form test was
+not repeated during these account checks.
 See [analytics account notes](../ANALYTICS-SETUP.md#account-checks-during-phase-4).
 
 ## Separate StormRoute repair
@@ -130,14 +151,16 @@ diagram enlargement and keyboard behavior, and nested-path 404 recovery at
 1440, 390, and 320 pixels. Another 13 checks cover the no-JavaScript and unavailable-
 observer fallbacks, the direct section bookmark, and identical reserved image
 dimensions before/after loading. All pass. Three error-page and two dialog captures
-were visually inspected. Published-site results are recorded in the release pull
-request. No new test workflow is installed; the checks run on demand.
+were visually inspected. The technical-polish release and its published-site
+verification are recorded in [PR #30](https://github.com/mplepera-ai/Current_and_Craft/pull/30).
+No new test workflow is installed; the checks run on demand.
 
 CSS/JavaScript links use the actual first 12 SHA-256 characters of each asset.
 All seven analytics references now use `feaa38c9be8d`. Source syntax and whitespace
-checks pass. Publishing is complete only when the matching Pages deployment
-succeeds and the changed public routes/assets have been verified. Account setup
-remains separately pending until its authenticated checks pass.
+checks pass. The matching Pages deployment succeeded and the changed public
+routes/assets were verified. The authenticated hosting, analytics, and Search
+Console work is recorded above; accepted Google requests remain distinct from
+Google's subsequent indexing decisions.
 
 ## Branded-domain follow-up validation
 
@@ -147,6 +170,6 @@ query parameter and existing attributes are preserved, each click emits one
 and no script exception occurs. These local production-origin fixtures intercept
 all requests and stub the Google tag; no telemetry leaves the test. They establish
 source behavior, separately from the live HTTPS/application/PDF verification above.
-The follow-up release pull request records the matching deployment and public-link
-checks. The combined ZIP export and Search Console authentication remain separate
-outstanding items.
+[PR #31](https://github.com/mplepera-ai/Current_and_Craft/pull/31) records the completed
+follow-up publication, matching successful Pages deployment, and public-link
+checks. The combined ZIP export remains a separate application repair.

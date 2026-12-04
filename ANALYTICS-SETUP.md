@@ -185,9 +185,42 @@ These changes apply to the company website's stream. CommonSlate's separate prop
 limitations and the other application properties were not edited. No additional tag, cross-domain
 tracking, API secret, data-sharing integration, or paid service was introduced.
 
-GA4 identifies an existing Search Console domain property. Direct Search Console review is pending
-because Google requests a fresh identity check before opening that service. Sitemap processing and
-indexing state are not independently verified here, and no Search Console link was created.
+### Search Console completion — December 4, 2026
+
+Google sign-in is complete, and the selected `currentandcraft.net` domain property showed verified
+ownership. No Search Console/GA4 link was created.
+
+With the owner's approval, `https://currentandcraft.net/sitemap.xml` was resubmitted once. Google
+displayed **Sitemap submitted successfully**. The sitemap table then showed **Submitted: December 4,
+2026**, **Last read: December 4, 2026**, **Success**, **7 discovered pages**, and **0 discovered videos**.
+This confirms processing of the current seven-URL sitemap. Discovered pages are sitemap entries,
+not a count of indexed pages. [Google Sitemaps report](https://support.google.com/webmasters/answer/7451001?hl=en).
+
+Both of the following live URL tests reported successful fetching, crawling allowed, and indexing
+allowed. Each reported its exact inspected URL as the user-declared canonical:
+
+| Marketing page | Live test time, Eastern | Additional observed result |
+|---|---|---|
+| `https://currentandcraft.net/engineering.html` | December 4, 2026, 5:08:08 p.m. | Matching self-canonical |
+| `https://currentandcraft.net/stormroute.html` | December 4, 2026, 5:09:05 p.m. | Matching self-canonical and one valid breadcrumb item |
+
+After the successful live tests, **Request Indexing** was selected once for each page with the
+owner's approval. Each displayed **Indexing requested** and confirmation that the URL was added
+to Google's priority crawl queue. The **Indexing requested** label remained visible after each
+confirmation was dismissed. This verifies accepted requests; it does not establish that either
+page is indexed or that Google selected the declared canonical. A successful live test is an
+availability check, not an indexing guarantee. [Google URL Inspection tool](https://support.google.com/webmasters/answer/9012289?hl=en).
+
+The Manual Actions and Security Issues reports each showed **No issues detected**. These are the
+observed Search Console report results, not a separate security audit. The existing quote-form
+test was not repeated.
+
+Google advises that crawling can take days to weeks, that a request does not guarantee inclusion,
+and that repeating a request for the same URL does not make crawling faster. Allow processing
+time before assessing the outcome in URL Inspection and the indexing report.
+[Google recrawl guidance](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl).
+
+### Source checks and account boundaries
 
 The focused branded-domain source checks confirm all four StormRoute clicks emit
 `product_launch_click` with `destination_domain: stormroute.currentandcraft.net` while preserving

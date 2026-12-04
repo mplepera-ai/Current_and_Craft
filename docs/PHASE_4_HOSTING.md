@@ -18,7 +18,7 @@ The owner confirmed the product hosting below. Authenticated account inspection 
 
 GoDaddy lists the active nameservers as `clayton.ns.cloudflare.com` and `fatima.ns.cloudflare.com`. The DNS change therefore belongs in Cloudflare, not GoDaddy's DNS editor. Render showed **0 of 2 included custom domains used** on the existing Hobby workspace before this change; one hostname was then added within that allowance. No plan upgrade was needed.
 
-Render now reports `stormroute.currentandcraft.net` as **Verified**, with certificate status **Certificate Issued**. The initial certificate error cleared automatically after the first verification request; no additional verification request or configuration change was needed. The original Render address remains enabled. GA4 account inspection is complete for the company web stream: its measurement ID, nine existing custom dimensions, saved Enhanced Measurement changes, email redaction, and existing retention settings were checked. Direct Search Console inspection still requires a fresh Google identity check. See [analytics account notes](../ANALYTICS-SETUP.md#account-checks-during-phase-4).
+Render now reports `stormroute.currentandcraft.net` as **Verified**, with certificate status **Certificate Issued**. The initial certificate error cleared automatically after the first verification request; no additional verification request or configuration change was needed. The original Render address remains enabled. GA4 account inspection is complete for the company web stream: its measurement ID, nine existing custom dimensions, saved Enhanced Measurement changes, email redaction, and existing retention settings were checked. Search Console sign-in and inspection are complete. Google accepted one owner-approved sitemap resubmission and one indexing request each for the Engineering and StormRoute marketing pages; these requests do not establish indexing. See [analytics account notes](../ANALYTICS-SETUP.md#account-checks-during-phase-4).
 
 ## Verified hosting constraints
 
@@ -65,13 +65,15 @@ Completed account steps:
 
 Website publication:
 
-The verified launch destination for the four marketing-site links is `https://stormroute.currentandcraft.net/?licensed=1`. Record their publication and live-link checks in the release pull request when deploying the website change. Keep the original Render address available as a fallback. This focused application check establishes the observed startup, example-run, and standalone-PDF behavior; it is not a full application regression test or independent engineering validation.
+The verified launch destination for the four marketing-site links is `https://stormroute.currentandcraft.net/?licensed=1`. Their publication, successful Pages deployment, and live-link checks are recorded in [PR #31](https://github.com/mplepera-ai/Current_and_Craft/pull/31), following the technical-polish release in [PR #30](https://github.com/mplepera-ai/Current_and_Craft/pull/30). Keep the original Render address available as a fallback. This focused application check establishes the observed startup, example-run, and standalone-PDF behavior; it is not a full application regression test or independent engineering validation.
 
 Preserve the portfolio's apex/`www` setup, email records, and unrelated application records when completing this work. Preserve required query parameters in launch links until the application owner changes that contract. DNS itself cannot set query parameters or grant a license. [Render DNS configuration](https://render.com/docs/configure-other-dns), [Render custom-domain verification](https://render.com/docs/custom-domains).
 
 ## Existing apex and www observations
 
-Cloudflare shows the existing `www` CNAME targeting `mplepera-ai.github.io`, with DNS only and TTL Auto, and four GitHub Pages A records at the apex, also DNS only. These records were inspected without changing them. An earlier browser check of `www.currentandcraft.net` returned `ERR_HTTP2_PROTOCOL_ERROR`; a successful `www` HTTPS response has not been verified in this phase. The DNS observations do not establish the cause of that browser error.
+Cloudflare shows the existing `www` CNAME targeting `mplepera-ai.github.io`, with DNS only and TTL Auto, and four GitHub Pages A records at the apex, also DNS only. These records were inspected without changing them. GitHub Pages' **Enforce HTTPS** setting is enabled and remained enabled after reloading the settings page. Opening `http://currentandcraft.net/` was observed resolving to `https://currentandcraft.net/`.
+
+An earlier direct-browser check of `https://www.currentandcraft.net/` returned `ERR_HTTP2_PROTOCOL_ERROR`. A subsequent Search Console live test on December 4, 2026 reported **URL is available to Google**, a successful fetch, crawling and indexing allowed, and `https://currentandcraft.net/` as the user-declared canonical. Google's live test follows redirects and does not display the final URL tested. This confirms Google's successful fetch through the requested URL, but does not establish the exact redirect chain or prove the earlier direct-browser error is resolved. The DNS observations do not establish that error's cause. [Google URL Inspection tool](https://support.google.com/webmasters/answer/9012289?hl=en).
 
 ## Future subscriptions and portability
 
