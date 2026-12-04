@@ -18,7 +18,7 @@
 .tr-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px}
 .tr-actions .button.alt{background:transparent;color:#26344c;border:1px solid #26344c}
 .tr-actions .button.alt:hover{background:#eeeae1}
-.tr-soon{display:inline-block;padding:12px 22px;border:1px dashed #b8b3a5;border-radius:5px;color:#6b6f76;font-size:14px;font-weight:650}
+.pagehead .tr-breadcrumb{font-size:14px;margin:0 0 20px}
 .tr-section{padding:45px 0;border-top:1px solid #d8d5ce}
 .tr-section>.eyebrow{margin-bottom:6px}
 .tr-section>h2{margin:6px 0 12px}
@@ -28,24 +28,18 @@
 .tr-card h3{font-size:24px;margin:0 0 10px}
 .tr-card p{color:#536075;font-size:15px;margin:0}
 .tr-num{display:block;font:700 12px/1.5 system-ui,sans-serif;letter-spacing:.12em;color:#806a3d;margin-bottom:8px}
-.tr-shot{margin:0;background:#eeeae1;border:1px solid #d8d5ce;border-radius:8px;min-height:320px;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;color:#536075}
+.tr-shot{margin:0;background:#eeeae1;border:1px solid #d8d5ce;border-radius:8px;min-height:320px;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;text-align:center;padding:28px;color:#536075}
 .tr-shot img{display:block;width:100%;height:auto;border-radius:5px}
-.tr-shot figcaption{font-size:12px;margin-top:9px}
+.tr-shot figcaption{font-size:14px;max-width:44ch}
+.tr-shot strong{display:block;font-size:18px;color:#26344c}
 .tr-demo{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:start}
 .tr-demo ul{padding-left:20px;color:#536075;margin:0 0 6px}
 .tr-note{font-size:14px;color:#536075;margin:14px 0 0}
-.tr-docs{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.tr-docs li{background:#fdfcf9;border:1px solid #d8d5ce;border-radius:8px;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}
-.tr-docs b{display:block;font-size:16px}
-.tr-docs span.d{display:block;color:#536075;font-size:14px}
-.tr-docs a{white-space:nowrap;font-weight:700;font-size:14px;color:#26344c}
-.tr-docs .tr-soon{padding:6px 12px;font-size:13px;white-space:nowrap}
 .tr-quote{background:#26344c;color:#f7f5ef;border-radius:10px;padding:36px;margin:45px 0 0;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:start}
 .tr-quote h2{color:#fff;margin:6px 0 12px}
 .tr-quote p{color:#d9dde5;margin:0}
 .tr-quote .button{background:#b69a62;color:#1c2639}
 .tr-quote .button:hover{background:#c9ae79}
-.tr-quote .tr-soon{color:#d9dde5;border-color:#6b7891}
 .tr-quote .tr-actions{margin-top:0;justify-content:flex-end}
 .tr-form{min-width:0}
 .tr-form-frame{background:#fff;border-radius:8px;overflow:hidden}
@@ -53,33 +47,28 @@
 .tr-quote .tr-note{color:#d9dde5;margin:12px 0 0}
 .tr-quote .tr-note a{color:#fff;text-decoration:underline}
 a:focus-visible,.button:focus-visible{outline:3px solid #b69a62;outline-offset:4px}
-@media(max-width:850px){.tr-grid,.tr-docs,.tr-demo,.tr-quote{grid-template-columns:1fr}.tr-quote{padding:26px}.tr-quote .tr-actions{justify-content:flex-start}.tr-shot{min-height:200px}.tr-form-frame iframe{height:1000px}}
+@media(max-width:850px){.tr-grid,.tr-demo,.tr-quote{grid-template-columns:1fr}.tr-quote{padding:26px}.tr-quote .tr-actions{justify-content:flex-start}.tr-shot{min-height:200px}.tr-form-frame iframe{height:1000px}}
 </style>
 </head>
  <body data-page="tresanor">
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="wrap">
-   <header>
+   <header class="site-header">
     <a aria-label="Current and Craft home" href="index.html">
      <img alt="Current and Craft" class="logo" loading="eager" src="assets/current-and-craft.svg"/>
     </a>
-    <nav aria-label="Main navigation">
-     <a data-page="home" href="index.html">
-      Company
-     </a>
-     <a data-page="games" href="games.html">
-      Games &amp; Apps
-     </a>
-     <a data-page="engineering" href="engineering.html">
-      Engineering
-     </a>
-     <a aria-current="page" data-page="tresanor" href="tresanor.html">
-      Tresanor
-     </a>
+    <nav class="site-nav" aria-label="Main navigation">
+     <a data-page="home" href="index.html">Company</a>
+     <a data-page="engineering" href="engineering.html">Engineering</a>
+     <a data-page="project-management" href="project-management.html" aria-current="location">Project Management</a>
+     <a data-page="games" href="games.html">Games &amp; Everyday Apps</a>
+     <a data-page="contact" href="index.html#contact">Contact</a>
     </nav>
    </header>
-   <main>
+   <main id="main-content">
     <div data-view="tresanor">
      <section class="pagehead">
+      <p class="tr-breadcrumb"><a href="project-management.html">Project Management software</a> / Tresanor</p>
       <div class="eyebrow">
        Tresanor · For public works agencies
       </div>
@@ -88,12 +77,12 @@ a:focus-visible,.button:focus-visible{outline:3px solid #b69a62;outline-offset:4
        <br/>
        One clear picture.
       </h1>
+      <span class="pill" data-status="available">Available</span>
       <p>
        Tresanor brings an agency’s capital program into one place: the ten-year plan and its funding, contracts and invoices, schedules, monthly status reports, and an overview that shows where the whole program stands at a glance.
       </p>
       <div class="tr-actions">
-       <!-- The demo button is filled in by the TRESANOR settings at the bottom of this page. Until then it shows "coming soon". -->
-       <span data-fill="demo" data-label="Try the demo" data-placement="tresanor_hero"><span class="tr-soon">Demo opening soon</span></span>
+       <a class="button" href="https://tresanor.com/?demo" target="_blank" rel="noopener" data-product="Tresanor" data-placement="tresanor_hero">Try the demo</a>
        <a class="button alt" href="#pricing">Request a pricing quote</a>
       </div>
      </section>
@@ -108,14 +97,11 @@ a:focus-visible,.button:focus-visible{outline:3px solid #b69a62;outline-offset:4
       <p class="lead">
        The opening screen shows the whole program: budget and spending by phase, projects that are late, over budget or overdue for an update, upcoming milestones, and the invoices waiting on someone.
       </p>
-      <!-- Screenshot slot: replace the text below with <img src="assets/tresanor-overview.webp" alt="..."> once a picture with invented project names is ready. -->
       <figure class="tr-shot" data-slot="overview-screenshot">
-       <div>
-        <strong>Overview picture coming soon.</strong>
-        <figcaption>
-         Shown with an invented sample agency and example projects.
-        </figcaption>
-       </div>
+       <figcaption>
+        <strong>Screenshots coming soon.</strong>
+        <p class="tr-note">You can explore the software now in the <a href="https://tresanor.com/?demo" target="_blank" rel="noopener" data-product="Tresanor" data-placement="tresanor_screenshot">live demo</a>, using a sample agency and example projects.</p>
+       </figcaption>
       </figure>
      </section>
 
@@ -182,7 +168,7 @@ a:focus-visible,.button:focus-visible{outline:3px solid #b69a62;outline-offset:4
       </div>
       <div>
        <div class="tr-actions" style="margin-top:0">
-        <span data-fill="demo" data-label="Try the demo" data-placement="tresanor_demo"><span class="tr-soon">Demo opening soon</span></span>
+        <a class="button" href="https://tresanor.com/?demo" target="_blank" rel="noopener" data-product="Tresanor" data-placement="tresanor_demo">Try the demo</a>
        </div>
        <p class="tr-note">
         One click opens the sample agency, already signed in. No account, nothing to type, nothing to download.
@@ -192,20 +178,14 @@ a:focus-visible,.button:focus-visible{outline:3px solid #b69a62;outline-offset:4
 
      <section class="tr-section" aria-labelledby="tr-docs-title">
       <div class="eyebrow">
-       Downloads
+       Resources
       </div>
       <h2 id="tr-docs-title">
-       Short guides you can share.
+       Guides and example reports.
       </h2>
       <p class="lead">
-       PDFs to pass along to your team.
+       Product guides and sample reports are being prepared. In the meantime, <a href="https://tresanor.com/?demo" target="_blank" rel="noopener" data-product="Tresanor" data-placement="tresanor_resources">explore the demo</a> or <a href="mailto:support@currentandcraft.net?subject=Tresanor%20resources">contact us</a> with questions about Tresanor.
       </p>
-      <ul class="tr-docs">
-       <li><div><b>Tresanor at a glance</b><span class="d">The program overview and quick wins.</span></div><span data-fill="pdf" data-key="overview"><span class="tr-soon">Coming soon</span></span></li>
-       <li><div><b>Getting started</b><span class="d">Step by step: entering your SOPs and calendars.</span></div><span data-fill="pdf" data-key="gettingStarted"><span class="tr-soon">Coming soon</span></span></li>
-       <li><div><b>Example monthly status report</b><span class="d">A sample report from the demo agency.</span></div><span data-fill="pdf" data-key="reportMonthly"><span class="tr-soon">Coming soon</span></span></li>
-       <li><div><b>Example program report</b><span class="d">A second sample report from the demo agency.</span></div><span data-fill="pdf" data-key="reportProgram"><span class="tr-soon">Coming soon</span></span></li>
-      </ul>
      </section>
 
      <section class="tr-quote" aria-labelledby="tr-quote-title" id="pricing">
@@ -225,17 +205,17 @@ a:focus-visible,.button:focus-visible{outline:3px solid #b69a62;outline-offset:4
         <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScBwSeAIS_IXDrfAEbyWwCA46WY4fnMRp6IFMAESRqiq7lsaA/viewform?embedded=true" title="Request a pricing quote" loading="lazy">Loading the quote request form…</iframe>
        </div>
        <p class="tr-note">
-        Can’t see the form? Email <a href="mailto:support@currentandcraft.net?subject=Tresanor%20pricing%20quote">support@currentandcraft.net</a> instead. See our <a href="privacy.html">Website Privacy Notice</a>.
+        Can’t see the form? <a href="https://docs.google.com/forms/d/e/1FAIpQLScBwSeAIS_IXDrfAEbyWwCA46WY4fnMRp6IFMAESRqiq7lsaA/viewform" target="_blank" rel="noopener">Open the quote form in a new tab</a> or email <a href="mailto:support@currentandcraft.net?subject=Tresanor%20pricing%20quote">support@currentandcraft.net</a>. See our <a href="privacy.html">Website Privacy Notice</a>.
        </p>
       </div>
      </section>
     </div>
    </main>
-   <section class="contact">
+   <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="eyebrow">
      Company contact
     </div>
-    <h2>
+    <h2 id="contact-title">
      Let’s keep in touch.
     </h2>
     <p>
@@ -243,46 +223,12 @@ a:focus-visible,.button:focus-visible{outline:3px solid #b69a62;outline-offset:4
     </p>
    </section>
    <footer>
-    <strong>
-     © 2026 Current &amp; Craft, LLC
-    </strong>
-    <span>
-     A Florida limited liability company · currentandcraft.net
-    </span>
-     <a href="privacy.html">Website Privacy Notice</a>
-     <a href="employee/" rel="nofollow">Employee Login</a>
-  </footer>
+    <strong>© 2026 Current &amp; Craft, LLC</strong>
+    <span>A Florida limited liability company · currentandcraft.net</span>
+    <a href="privacy.html">Website Privacy Notice</a>
+    <a href="employee/" rel="nofollow">Employee Login</a>
+   </footer>
   </div>
-  <script>
-  /* TRESANOR settings. Fill these in when each piece is ready; anything left empty keeps showing "coming soon".
-     demoUrl:    the address that opens the read-only demo already signed in (one click, nothing to type).
-     pdfs:       paths to the PDFs, kept in assets/tresanor/ (for example "assets/tresanor/tresanor-at-a-glance.pdf").
-     Pricing quotes use the Google Form embedded in the Pricing section above. */
-  window.TRESANOR = {
-    demoUrl: "https://tresanor.com/?demo",
-    pdfs: { overview: "", gettingStarted: "", reportMonthly: "", reportProgram: "" }
-  };
-  (() => {
-    const cfg = window.TRESANOR;
-    const safe = u => /^(https:\/\/|assets\/tresanor\/[\w.-]+\.pdf$)/.test(u || "");
-    const link = (href, text, cls, attrs) => {
-      const a = document.createElement("a");
-      a.href = href; a.textContent = text; if (cls) a.className = cls;
-      Object.entries(attrs || {}).forEach(([k, v]) => a.setAttribute(k, v));
-      return a;
-    };
-    document.querySelectorAll("[data-fill]").forEach(slot => {
-      const kind = slot.dataset.fill;
-      let a = null;
-      if (kind === "demo" && safe(cfg.demoUrl)) {
-        a = link(cfg.demoUrl, slot.dataset.label, "button", { target: "_blank", rel: "noopener", "data-product": "Tresanor", "data-placement": slot.dataset.placement || "tresanor" });
-      } else if (kind === "pdf" && safe(cfg.pdfs[slot.dataset.key])) {
-        a = link(cfg.pdfs[slot.dataset.key], "Download PDF", "", { download: "" });
-      }
-      if (a) slot.replaceChildren(a);
-    });
-  })();
-  </script>
   <script defer="True" src="assets/analytics.js">
   </script>
  </body>

@@ -13,6 +13,8 @@ a **launch attempt**, not proof that the application finished loading.
 | page_view | Public page loaded | site_section, page_title |
 | product_impression | A product card is at least 20% visible in the viewport | product_name, product_category, placement |
 | product_launch_click | A known software link is clicked | product_name, product_category, placement, destination_domain |
+| product_detail_click | A product information link is clicked | product_name, product_category, placement, destination_domain |
+| product_inquiry_click | A product email inquiry link is clicked | product_name, product_category, placement |
 | navigation_click | Main navigation link clicked | navigation_target |
 | category_click | Homepage product category card clicked | target_section |
 | cta_click | Explore-products CTA clicked | cta_name |
@@ -21,10 +23,21 @@ a **launch attempt**, not proof that the application finished loading.
 All site events include site_section and page_location without query strings, and page_referrer
 reduced to the source origin only. The destination_domain contains no URL path or query.
 
-Products: CommonSlate, Curious Cove, Incident Lab, StormRoute, Reamwright, Copestone, Tiedown,
-SiteConnect, LiftWorks, Mainline.
+Products: CommonSlate, Curious Cove, CODEBREAK, Incident Lab, StormRoute, Reamwright, Copestone,
+Tiedown, SiteConnect, LiftWorks, Mainline, Tresanor, Stagewick.
 
-Placements: homepage_flagship, games_listing, engineering_listing, water_sewer_suite.
+Placements include homepage_flagship, games_listing, engineering_listing, water_sewer_suite,
+project_management_listing, project_management_demo, and the Tresanor hero, overview, demo,
+and resources links.
+
+As of December 4, 2026, Tresanor and Stagewick use the **Project Management** category.
+Engineering products retain **Engineering**. Games and everyday apps retain the existing
+**Entertainment** analytics category for reporting continuity; their public category name
+is **Games & Everyday Apps**. New events do not recategorize historical GA4 records.
+
+Links with `data-product-action="details"` send product_detail_click. Product mailto links
+send product_inquiry_click; these events contain no email address, subject, or message body.
+Neither event counts as a software launch or a completed inquiry.
 
 ## One-time GA4 configuration
 
@@ -83,6 +96,7 @@ Other GA4 reports:
 - [ ] Main pages and privacy page load with no JavaScript errors.
 - [ ] One page_view is sent per full page load to the intended GA4 property.
 - [ ] Opening a product button sends product_launch_click with the proper name and placement.
+- [ ] Product details and email inquiry links send their distinct events, not launch events.
 - [ ] Opening the button still goes to exactly the same app URL.
 - [ ] A product card entering the viewport sends one product_impression per page view.
 - [ ] Navigation, category clicks and scroll milestones send their expected events.
@@ -107,4 +121,4 @@ Do not install GA4 on authenticated CommonSlate/child accounts or engineering cu
 without separate privacy and data minimization review. Never transmit account data, family details,
 project data, engineering inputs, uploaded files, or arbitrary text as event parameters.
 
-This PR updates GitHub source only and does not configure the GA4 property on Google's servers.
+Website source changes do not configure the GA4 property on Google's servers.

@@ -1,2 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://currentandcraft.net/</loc></url><url><loc>https://currentandcraft.net/games.html</loc></url><url><loc>https://currentandcraft.net/engineering.html</loc></url><url><loc>https://currentandcraft.net/tresanor.html</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+ <url><loc>https://currentandcraft.net/</loc></url>
+ <url><loc>https://currentandcraft.net/engineering.html</loc></url>
+ <url><loc>https://currentandcraft.net/project-management.html</loc></url>
+ <url><loc>https://currentandcraft.net/games.html</loc></url>
+ <url><loc>https://currentandcraft.net/tresanor.html</loc></url>
+ <url><loc>https://currentandcraft.net/privacy.html</loc></url>
+</urlset>

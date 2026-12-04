@@ -8,35 +8,29 @@
   </title>
   <link href="assets/styles.css" rel="stylesheet"/>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
-  <meta content="Discover CommonSlate, Curious Cove, CODEBREAK, and Incident Lab from Current & Craft." name="description"/>
+  <meta content="Explore CommonSlate for everyday family planning, Curious Cove and CODEBREAK games, and Incident Lab for professional scenario practice." name="description"/>
   <link href="https://currentandcraft.net/games.html" rel="canonical"/>
   <meta content="Games &amp; Everyday Apps | Current &amp; Craft" property="og:title"/>
-  <meta content="Discover CommonSlate, our flagship family organization app, plus Curious Cove and Incident Lab." property="og:description"/>
+  <meta content="Explore CommonSlate for everyday family planning, Curious Cove and CODEBREAK games, and Incident Lab for professional scenario practice." property="og:description"/>
   <meta content="website" property="og:type"/>
   <meta content="https://currentandcraft.net/games.html" property="og:url"/>
  </head>
  <body data-page="games">
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="wrap">
-   <header>
+   <header class="site-header">
     <a aria-label="Current and Craft home" href="index.html">
      <img alt="Current and Craft" class="logo" loading="eager" src="assets/current-and-craft.svg"/>
     </a>
-    <nav aria-label="Main navigation">
-     <a data-page="home" href="index.html">
-      Company
-     </a>
-     <a aria-current="page" data-page="games" href="games.html">
-      Games &amp; Apps
-     </a>
-     <a data-page="engineering" href="engineering.html">
-      Engineering
-     </a>
-     <a data-page="tresanor" href="tresanor.html">
-      Tresanor
-     </a>
+    <nav class="site-nav" aria-label="Main navigation">
+     <a data-page="home" href="index.html">Company</a>
+     <a data-page="engineering" href="engineering.html">Engineering</a>
+     <a data-page="project-management" href="project-management.html">Project Management</a>
+     <a data-page="games" href="games.html" aria-current="page">Games &amp; Everyday Apps</a>
+     <a data-page="contact" href="index.html#contact">Contact</a>
     </nav>
    </header>
-   <main>
+   <main id="main-content">
     <div data-view="games">
      <section class="pagehead">
       <div class="eyebrow">
@@ -48,20 +42,18 @@
        A little less everyday friction.
       </h1>
       <p>
-       Explore a learning adventure, practice the decisions behind command, or bring your family’s plans together.
+       Bring your family’s plans together, explore a learning adventure, investigate a coding mystery, or practice professional command scenarios.
       </p>
      </section>
-     <article class="product">
+     <article class="product" id="commonslate">
       <div>
        <div class="eyebrow">
         Family organization
        </div>
-       <h3>
+       <h2>
         CommonSlate
-       </h3>
-       <span class="pill">
-        Flagship · Preparing for public launch
-       </span>
+       </h2>
+       <span class="pill" data-status="available">Available</span>
        <p>
         Our flagship app brings school, sports, chores, and meals into one shared place. Pictures and personal avatars help children follow along while parents organize the family’s plans.
        </p>
@@ -87,17 +79,15 @@
        </figcaption>
       </figure>
      </article>
-     <article class="product">
+     <article class="product" id="curious-cove">
       <div>
        <div class="eyebrow">
         Learning through exploration
        </div>
-       <h3>
+       <h2>
         Curious Cove
-       </h3>
-       <span class="pill">
-        In development
-       </span>
+       </h2>
+       <span class="pill" data-status="prototype">Prototype</span>
        <p>
         A welcoming island adventure for curious minds, with residents to help and playful challenges to discover.
        </p>
@@ -113,7 +103,7 @@
         </li>
        </ul>
        <a class="button" data-product="Curious Cove" data-placement="games_listing" href="https://matthew-apps.mplepera.chatgpt.site/curious-cove/" rel="noopener" target="_blank">
-        Play Curious Cove
+        Try Curious Cove prototype
        </a>
       </div>
       <figure class="visual">
@@ -123,18 +113,20 @@
        </figcaption>
       </figure>
      </article>
-     <article class="product">
+     <article class="product" id="codebreak">
       <div>
        <div class="eyebrow">Interactive coding mystery</div>
-       <h3>CODEBREAK: The Last Transmission</h3>
-       <span class="pill">Playable Python prototype · Free</span>
+       <h2>CODEBREAK: The Last Transmission</h2>
+       <span class="pill" data-status="development">In development</span>
+       <span class="product-price">Free preview</span>
        <p>Investigate a researcher's mysterious death by writing real Python in an interactive computer terminal. Recover evidence, inspect access records, and reconstruct the final events.</p>
        <ul>
         <li>Five story-driven programming missions</li>
         <li>Write and execute Python directly in your browser</li>
         <li>Hints, evidence files, and saved progress</li>
        </ul>
-       <a class="button" data-product="CODEBREAK" data-placement="games_listing" href="codebreak/">Play CODEBREAK</a>
+       <a class="button" data-product="CODEBREAK" data-placement="games_listing" href="codebreak/">Preview CODEBREAK</a>
+       <p class="load">Development preview; features and story content are still being refined.</p>
       </div>
       <figure class="visual">
        <div style="background:linear-gradient(135deg,#101b27,#163b42);color:#85e6df;aspect-ratio:16/9;border-radius:9px;display:grid;place-content:center;text-align:center;padding:20px;font-family:Consolas,monospace">
@@ -142,22 +134,20 @@
         <span style="color:#dce7eb;margin-top:12px">CASE 001 // THE LAST TRANSMISSION</span>
         <span style="color:#f8c27d;margin-top:12px;font-size:12px">&gt; Investigate. Code. Uncover.</span>
        </div>
-       <figcaption>Play in your browser. Python runtime loads on first launch.</figcaption>
+       <figcaption>Development preview in your browser. Python runtime loads on first launch.</figcaption>
       </figure>
      </article>
-     <article class="product">
+     <article class="product" id="incident-lab">
       <div>
        <div class="eyebrow">
-        Fire officer scenario practice
+        Professional training &amp; simulation
        </div>
-       <h3>
+       <h2>
         Incident Lab
-       </h3>
-       <span class="pill">
-        Public pilot
-       </span>
+       </h2>
+       <span class="pill" data-status="prototype">Prototype</span>
        <p>
-        Practice command decisions in a fictional residential-fire scenario. Assign crews, reassess conditions, and review how your decisions shaped the response.
+        A scenario-practice prototype for fire officers and facilitators. Practice command decisions in a fictional residential fire, assign crews, reassess conditions, and review how your decisions shaped the response.
        </p>
        <ul>
         <li>
@@ -171,23 +161,23 @@
         </li>
        </ul>
        <a class="button" data-product="Incident Lab" data-placement="games_listing" href="https://matthew-apps.mplepera.chatgpt.site/incident-lab/" rel="noopener" target="_blank">
-        Explore Incident Lab
+        Try Incident Lab prototype
        </a>
       </div>
       <figure class="visual">
-       <img alt="Incident Lab product preview" class="" loading="lazy" src="assets/incident-lab-product-preview.png"/>
+       <img alt="Incident Lab promotional scenario artwork" class="" loading="lazy" src="assets/incident-lab-product-preview.png"/>
        <figcaption>
-        Promotional scenario artwork.
+        Promotional scenario artwork. Current product status: Prototype.
        </figcaption>
       </figure>
      </article>
     </div>
    </main>
-   <section class="contact">
+   <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="eyebrow">
      Company contact
     </div>
-    <h2>
+    <h2 id="contact-title">
      Let’s keep in touch.
     </h2>
     <p>
@@ -195,15 +185,11 @@
     </p>
    </section>
    <footer>
-    <strong>
-     © 2026 Current &amp; Craft, LLC
-    </strong>
-    <span>
-     A Florida limited liability company · currentandcraft.net
-    </span>
-     <a href="privacy.html">Website Privacy Notice</a>
-     <a href="employee/" rel="nofollow">Employee Login</a>
-  </footer>
+    <strong>© 2026 Current &amp; Craft, LLC</strong>
+    <span>A Florida limited liability company · currentandcraft.net</span>
+    <a href="privacy.html">Website Privacy Notice</a>
+    <a href="employee/" rel="nofollow">Employee Login</a>
+   </footer>
   </div>
   <script defer="True" src="assets/analytics.js">
   </script>
