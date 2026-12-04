@@ -31,6 +31,12 @@ The repository publishes through GitHub Pages. Changes merged into `main` trigge
 
 Edit each page’s HTML and use `assets/styles.css` for shared styling. Keep the header and footer consistent across all six marketing pages. Contact links use `support@currentandcraft.net`.
 
+The six marketing pages version shared CSS and analytics URLs with a `?v=` query
+containing the first 12 characters of the file’s SHA-256 hash. After changing
+either asset, update its version on all six pages so returning visitors receive
+the matching release instead of a cached copy. The query does not change the
+asset filename on disk.
+
 The owner-confirmed product organization and release statuses are recorded in `docs/PHASE_1.md`. Use **Available**, **Beta**, **Prototype**, and **In development** consistently; keep pricing separate. A development preview remains labeled as in development even when a public build can be opened.
 
 Keep incomplete product descriptions concise and provide an honest next step. Tresanor’s screenshot placeholder is intentional until approved screenshots are ready. Publish downloadable resources only when the files exist; see `docs/TRESANOR_SECTION.md` for those updates.

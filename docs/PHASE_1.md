@@ -103,6 +103,10 @@ visible demo/read-only banner and viewer role. These are read-only interface
 checks, not independent database-permission or tenant-isolation tests. No inquiry
 was submitted; form-response delivery and mailbox delivery were not tested.
 
+The post-deployment browser review found new HTML paired with a cached shared
+stylesheet. Shared CSS and analytics URLs now use content-version queries on all
+six marketing pages to make each page load the matching assets.
+
 GitHub Pages publication is tracked by the pull request and deployment run for
 this change. Verify the deployed homepage and category routes after that run
 succeeds; external-service behavior remains a separate check.
