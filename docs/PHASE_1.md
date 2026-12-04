@@ -95,11 +95,13 @@ external telemetry blocked to verify the new Project Management page view and
 detail, inquiry, and launch event categories. Queries and email contents did not
 appear in the event payloads; localhost previews did not send analytics.
 
-The local runtime could not reach the public company domain, Tresanor demo, or
-embedded Google Form: external requests returned `ERR_EMPTY_RESPONSE`.
-That is an environment limitation, not evidence that those services are broken.
-The configured destinations were verified; live demo behavior, form submission
-delivery, and mailbox delivery were not tested. No inquiry was submitted.
+The local runtime could not reach the public domains, so external-service checks
+used the supported cloud browser. The live company homepage and Tresanor page
+loaded; the existing Google quote form rendered all five fields and its Submit
+button. The demo URL opened Tresanor's City of Harborview sample agency with a
+visible demo/read-only banner and viewer role. These are read-only interface
+checks, not independent database-permission or tenant-isolation tests. No inquiry
+was submitted; form-response delivery and mailbox delivery were not tested.
 
 GitHub Pages publication is tracked by the pull request and deployment run for
 this change. Verify the deployed homepage and category routes after that run
