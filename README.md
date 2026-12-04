@@ -86,6 +86,12 @@ Discovery and accepted requests do not establish indexing; see
 [the account notes](ANALYTICS-SETUP.md#search-console-completion--december-4-2026)
 for the observed results and Google's processing guidance.
 
+Phase 5's final marketing-site audit and its explicit limits are recorded in
+`docs/PHASE_5.md`. Run `python scripts/check_marketing_site.py` before publishing
+HTML, CSS, or JavaScript edits. This offline, standard-library check validates
+public routes, internal destinations, metadata, sitemap, and asset fingerprints;
+it does not replace live-browser accessibility or performance measurements.
+
 The StormRoute subdomain configuration and its verification status are documented
 in `docs/PHASE_4_HOSTING.md`. The verified launch destination is
 `https://stormroute.currentandcraft.net/?licensed=1`; Render reports **Verified**
