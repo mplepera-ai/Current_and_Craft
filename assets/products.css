@@ -220,3 +220,11 @@
   .tr-shot.tr-shot--captured { min-height: 0; padding: 8px; }
   .tr-shot--captured figcaption { padding: 8px; }
 }
+
+/* The direct pricing form is the reliable mobile path; the desktop iframe remains optional. */
+.tr-form-options { display: grid; justify-items: start; gap: 8px; }
+.tr-form-options p { margin: 0; font-size: 14px; }
+@media (max-width: 640px) {
+  .tr-form-options .button { width: 100%; }
+  .tr-form-frame { display: none; }
+}

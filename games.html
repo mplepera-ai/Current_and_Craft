@@ -6,7 +6,7 @@
   <title>
    Games &amp; Everyday Apps | Current &amp; Craft
   </title>
-  <link href="assets/styles.css?v=164e6bd55ea2" rel="stylesheet"/>
+  <link href="assets/styles.css?v=f331d591b0ca" rel="stylesheet"/>
   <link href="assets/catalog.css?v=3633d7a7fe1d" rel="stylesheet"/>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
   <meta content="Explore CommonSlate for everyday family planning, Curious Cove and CODEBREAK games, and Incident Lab for professional scenario practice." name="description"/>
@@ -59,7 +59,7 @@
      <a data-page="engineering" href="engineering.html">Engineering</a>
      <a data-page="project-management" href="project-management.html">Project Management</a>
      <a data-page="games" href="games.html" aria-current="page">Games &amp; Everyday Apps</a>
-     <a data-page="contact" href="index.html#contact">Contact</a>
+     <a data-page="contact" href="contact.html">Contact</a>
     </nav>
    </header>
    <main id="main-content" tabindex="-1">
@@ -70,7 +70,7 @@
       <p>Bring your family’s plans together, explore a learning adventure, investigate a coding mystery, or practice professional command scenarios.</p>
      </section>
 
-     <nav class="discipline-nav" aria-label="Games and everyday app purposes">
+     <nav class="discipline-nav" id="games-disciplines" aria-label="Games and everyday app purposes">
       <a href="#everyday-family" data-section="everyday-family">Everyday family life</a>
       <a href="#learning-adventure" data-section="learning-adventure">Learning adventures</a>
       <a href="#coding-mystery" data-section="coding-mystery">Coding mysteries</a>
@@ -93,9 +93,9 @@
          <li>Meal planning</li>
         </ul>
         <div class="product-actions">
-         <a class="button" href="https://commonslate.net/" target="_blank" rel="noopener" data-product="CommonSlate" data-product-action="details" data-placement="games_listing">Explore CommonSlate</a>
-         <a class="text-link" href="https://commonslate.net/#plans" target="_blank" rel="noopener" data-product="CommonSlate" data-product-action="details" data-placement="games_listing">View plans &amp; pricing</a>
-         <a class="text-link" href="mailto:support@currentandcraft.net?subject=CommonSlate%20inquiry&amp;body=I%20would%20like%20to%20learn%20more%20about%20CommonSlate.%0A%0AQuestions%3A%0A" data-product="CommonSlate" data-product-action="inquiry" data-placement="games_listing">Ask about CommonSlate</a>
+         <a class="button" href="https://commonslate.net/" target="_blank" rel="noopener" data-product="CommonSlate" data-product-action="details" data-placement="games_listing">Explore CommonSlate <span class="external-link-mark" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+         <a class="text-link" href="https://commonslate.net/#plans" target="_blank" rel="noopener" data-product="CommonSlate" data-product-action="details" data-placement="games_listing">View plans &amp; pricing <span class="external-link-mark" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+         <a class="text-link" href="contact.html?product=CommonSlate" data-product="CommonSlate" data-product-action="inquiry" data-placement="games_listing">Ask about CommonSlate</a>
         </div>
         <p class="product-note">See CommonSlate’s website for product details and current pricing.</p>
        </div>
@@ -105,6 +105,8 @@
        </figure>
       </article>
      </section>
+
+     <p class="section-return"><a href="#games-disciplines">Back to app categories <span aria-hidden="true">↑</span></a></p>
 
      <section class="discipline-section" id="learning-adventure" aria-labelledby="learning-adventure-title">
       <div class="section-heading">
@@ -122,7 +124,7 @@
          <li>Practice counting, patterns, and problem-solving</li>
         </ul>
         <div class="product-actions">
-         <a class="button" href="https://matthew-apps.mplepera.chatgpt.site/curious-cove/" target="_blank" rel="noopener" data-product="Curious Cove" data-placement="games_listing">Try Curious Cove prototype</a>
+         <a class="button" href="https://matthew-apps.mplepera.chatgpt.site/curious-cove/" target="_blank" rel="noopener" data-product="Curious Cove" data-placement="games_listing">Try Curious Cove prototype <span class="external-link-mark" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
         </div>
         <p class="product-note">An early prototype; the experience is still being developed.</p>
        </div>
@@ -132,6 +134,8 @@
        </figure>
       </article>
      </section>
+
+     <p class="section-return"><a href="#games-disciplines">Back to app categories <span aria-hidden="true">↑</span></a></p>
 
      <section class="discipline-section" id="coding-mystery" aria-labelledby="coding-mystery-title">
       <div class="section-heading">
@@ -165,6 +169,8 @@
       </article>
      </section>
 
+     <p class="section-return"><a href="#games-disciplines">Back to app categories <span aria-hidden="true">↑</span></a></p>
+
      <section class="discipline-section" id="professional-training" aria-labelledby="professional-training-title">
       <div class="section-heading">
        <h2 id="professional-training-title">Professional training &amp; simulation</h2>
@@ -181,7 +187,7 @@
          <li>Review decisions with a facilitator</li>
         </ul>
         <div class="product-actions">
-         <a class="button" href="https://matthew-apps.mplepera.chatgpt.site/incident-lab/" target="_blank" rel="noopener" data-product="Incident Lab" data-placement="games_listing">Try Incident Lab prototype</a>
+         <a class="button" href="https://matthew-apps.mplepera.chatgpt.site/incident-lab/" target="_blank" rel="noopener" data-product="Incident Lab" data-placement="games_listing">Try Incident Lab prototype <span class="external-link-mark" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
         </div>
         <p class="product-note">An early prototype for scenario practice; features are still being developed.</p>
        </div>
@@ -199,7 +205,7 @@
      <h2 id="contact-title">Let’s keep in touch.</h2>
      <p>For product questions, support, and pricing inquiries.</p>
     </div>
-    <a class="contact-email" href="mailto:support@currentandcraft.net">support@currentandcraft.net</a>
+    <div class="contact-actions"><a class="button button--secondary" href="contact.html">Write an inquiry</a><a class="contact-email" href="mailto:support@currentandcraft.net">support@currentandcraft.net</a></div>
    </section>
    <footer class="site-footer">
     <div class="footer-main">
@@ -217,7 +223,7 @@
      <nav class="footer-nav" aria-label="Company links">
       <h2 class="footer-heading">The company</h2>
       <a href="index.html#about" data-page="about">About Current &amp; Craft</a>
-      <a href="index.html#contact" data-page="contact">Contact &amp; support</a>
+      <a href="contact.html" data-page="contact">Contact &amp; support</a>
       <a href="privacy.html" data-page="privacy">Website Privacy Notice</a>
      </nav>
     </div>
@@ -227,7 +233,7 @@
     </div>
    </footer>
   </div>
-  <script defer src="assets/analytics.js?v=feaa38c9be8d">
+  <script defer src="assets/analytics.js?v=59f4f02aef21">
   </script>
   <script src="assets/site.js?v=e71392c97065" defer></script>
 </body>
