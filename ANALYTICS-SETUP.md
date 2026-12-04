@@ -157,7 +157,7 @@ project data, engineering inputs, uploaded files, or arbitrary text as event par
 
 Page views use each page's authored HTML title. The analytics script must not replace that title;
 otherwise search/browser metadata and accessibility context can be reduced to a generic page label.
-The source still accepts only the seven known public marketing page names. A missing-page response
+The source now accepts eight public marketing page names, including the contact page added after the Phase 4 account checks. A missing-page response
 does not load the marketing tag, so an arbitrary mistyped URL is not collected by this implementation.
 
 ## Account checks during Phase 4
@@ -234,3 +234,20 @@ Official references checked December 4, 2026:
 - [GA4 data redaction](https://support.google.com/analytics/answer/13544947)
 
 Website source changes do not configure the GA4 property on Google's servers.
+
+### Follow-up contact flow — December 4, 2026
+
+The marketing site now includes `contact.html`. `site_section=contact` is a new allowed page name in
+its existing GA4 source; no new tracking identity, tag, event definition, or account setting was created.
+Tracked product inquiry links now point to the local draft composer with a product-only query
+parameter. These `product_inquiry_click` events represent **interest in contacting the company**,
+not successful email transmission or a completed quote request. The contact page's name,
+email, and message field contents are never read by the marketing analytics script or included
+in custom event parameters. The composer does not send a message until the visitor chooses
+and sends from their own mail application. The Tresanor quote request uses the original
+Google Form URL and existing tracking attributes.
+
+The originally confirmed seven-page Search Console sitemap result above is historical. The
+published source sitemap now includes the new eighth canonical marketing page; Google has
+not yet been independently observed processing that new entry. Do not claim eight indexed
+pages or resubmit the earlier indexing requests merely because source changed.

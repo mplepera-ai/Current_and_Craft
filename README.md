@@ -10,6 +10,7 @@ Static company website for engineering software, project management, and games a
 - `project-management.html` — Tresanor and Stagewick.
 - `games.html` — CommonSlate, Curious Cove, CODEBREAK, and Incident Lab.
 - `tresanor.html` — product information, captured public-demo imagery, public demo links, and the existing Google pricing form.
+- `contact.html` — accessible, product-prefilled email draft with an independent copy fallback; the website does not send messages.
 - `privacy.html` — website privacy notice and analytics preferences.
 - `404.html` — branded missing-page recovery with root-relative links for nested invalid URLs.
 - `assets/styles.css` — shared Ink & Brass design tokens, layout, components, and responsive rules.
@@ -17,6 +18,7 @@ Static company website for engineering software, project management, and games a
 - `assets/products.css` — project-management and Tresanor product-page layouts.
 - `assets/stormroute.css` — StormRoute product-page layout.
 - `assets/site.js` — progressively enhanced mobile navigation.
+- `assets/contact.js` — local inquiry composer; no storage or submission endpoint.
 - `assets/analytics.js` — public-site analytics and visitor preferences.
 - Other files in `assets/` — existing vector brand assets and product imagery.
 - `codebreak/` — existing development build of CODEBREAK.
@@ -25,7 +27,9 @@ Static company website for engineering software, project management, and games a
 
 ## Preview and publishing
 
-The website files are in the **repository root**. From this directory, run:
+The website files are in the **repository root**. For a safe, no-submission contact test, open `contact.html?product=StormRoute`: the page prepares an email, but **the visitor must send it from an email app**, or copy and paste the message. It does not have a general-purpose form backend.
+
+From this directory, run:
 
 ```sh
 python -m http.server 8000
@@ -42,11 +46,11 @@ earlier direct-browser error are recorded in
 
 ## Editing and product facts
 
-Edit each page’s HTML and use the appropriate stylesheet listed above. Keep the header and footer consistent across all seven marketing pages. Contact links use `support@currentandcraft.net`. The mobile menu is a JavaScript enhancement; navigation links remain visible when JavaScript is unavailable.
+Edit each page’s HTML and use the appropriate stylesheet listed above. Keep the header and footer consistent across all eight marketing pages. Contact links use `support@currentandcraft.net`. The mobile menu is a JavaScript enhancement; navigation links remain visible when JavaScript is unavailable.
 
-The seven marketing pages version their CSS and JavaScript URLs with a `?v=` query
+The eight marketing pages version their CSS and JavaScript URLs with a `?v=` query
 containing the first 12 characters of the file’s SHA-256 hash. After changing
-`styles.css`, `catalog.css`, `products.css`, `stormroute.css`, `site.js`, or `analytics.js`, update
+`styles.css`, `catalog.css`, `products.css`, `stormroute.css`, `site.js`, `contact.js`, or `analytics.js`, update
 that asset’s version everywhere it is referenced. This makes returning visitors
 receive the matching release instead of a cached copy. The query does not change
 the asset filename on disk.
@@ -87,7 +91,7 @@ Discovery and accepted requests do not establish indexing; see
 for the observed results and Google's processing guidance.
 
 Phase 5's final marketing-site audit and its explicit limits are recorded in
-`docs/PHASE_5.md`. Run `python scripts/check_marketing_site.py` before publishing
+`docs/PHASE_5.md`. The follow-up usability changes, contact flow, and validation are recorded in `docs/UX_REMEDIATION.md`. Run `python scripts/check_marketing_site.py` before publishing
 HTML, CSS, or JavaScript edits. This offline, standard-library check validates
 public routes, internal destinations, metadata, sitemap, and asset fingerprints;
 it does not replace live-browser accessibility or performance measurements.
@@ -104,7 +108,7 @@ separate application export repair; no application server code is in this site.
 
 This repository primarily contains the marketing website. Most applications are hosted separately. Preserve existing application URLs, including StormRoute’s `?licensed=1`, the ChatGPT-hosted Curious Cove and Incident Lab destinations, and CommonSlate at `commonslate.net`.
 
-Tresanor’s demo opens `https://tresanor.com/?demo`. The current Google pricing quote form remains embedded, with a direct-form link and support-email fallback. `employee/` continues to link to the independently hosted Jarvis Hub; do not copy private application code or data into this website.
+Tresanor’s demo opens `https://tresanor.com/?demo`. The existing Google pricing quote form remains embedded on desktop, with a prominent direct-form link instead of the iframe on mobile; a contact/email-draft fallback is provided. `employee/` continues to link to the independently hosted Jarvis Hub; do not copy private application code or data into this website.
 
 GA4 measurement ID: `G-64ZL6JMETJ`. Tracking runs only on `currentandcraft.net` and `www.currentandcraft.net`; local previews do not transmit events. Product categories include Project Management for Tresanor and Stagewick. Details, inquiries, and example-resource clicks have separate events from application launches. Existing analytics preferences and data sanitization remain in place; see `ANALYTICS-SETUP.md`.
 
