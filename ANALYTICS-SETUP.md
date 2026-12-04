@@ -160,11 +160,40 @@ otherwise search/browser metadata and accessibility context can be reduced to a 
 The source still accepts only the seven known public marketing page names. A missing-page response
 does not load the marketing tag, so an arbitrary mistyped URL is not collected by this implementation.
 
-The Phase 4 owner confirms existing GA4 reporting and limited CommonSlate tracking. That confirmation
-does not establish the current Enhanced Measurement settings, registered dimensions, Search Console
-verification, retention settings, or delivery of a particular test event to the Google reporting UI.
-Record those account-side checks separately from source/browser tests. Keep the current marketing
-website preference policy and each separately hosted application's own tracking boundary.
+## Account checks during Phase 4
+
+Authenticated inspection of the **Current And Craft** property and **Current & Craft** web stream
+confirmed the stream URL `https://currentandcraft.net` and measurement ID `G-64ZL6JMETJ`.
+Google reports data collection active during the past 48 hours. All nine event-scoped custom
+dimensions listed above were already registered; no duplicate definitions were created.
+
+| Setting | Observed result / action |
+|---|---|
+| Automatic outbound clicks | Already off; retained |
+| Automatic site search | Turned off and saved |
+| Automatic form interactions | Turned off and saved |
+| Automatic file downloads | Turned off and saved |
+| Page views from browser-history changes | Turned off and saved; the static site's custom page views remain the intended measurement |
+| Standard page-load measurement | Existing setting retained; source configuration suppresses automatic page views before sending its sanitized custom view |
+| Automatic scrolls and video engagement | Existing enabled settings retained |
+| Email redaction | Active; retained |
+| URL-query-key redaction | Unconfigured; retained. Custom source events remove query strings independently |
+| Event data retention | Existing 2 months; retained |
+| User data retention | Existing 14 months, reset on new activity enabled; retained |
+
+These changes apply to the company website's stream. CommonSlate's separate property/privacy
+limitations and the other application properties were not edited. No additional tag, cross-domain
+tracking, API secret, data-sharing integration, or paid service was introduced.
+
+GA4 identifies an existing Search Console domain property. Direct Search Console review is pending
+because Google requests a fresh identity check before opening that service. Sitemap processing and
+indexing state are not independently verified here, and no Search Console link was created.
+
+The focused branded-domain source checks confirm all four StormRoute clicks emit
+`product_launch_click` with `destination_domain: stormroute.currentandcraft.net` while preserving
+`?licensed=1` in navigation. Their Google tag was stubbed and all network requests intercepted;
+they do not establish delivery of a particular event into Google's reporting UI. Keep account-side
+observations distinct from local tests and live application availability checks.
 
 Official references checked December 4, 2026:
 

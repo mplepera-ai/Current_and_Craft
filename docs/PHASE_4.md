@@ -75,18 +75,38 @@ The repository is public, and the recent observed workflow runs are GitHub Pages
 managed deployments. The existing publication workflow remains enabled. This phase
 adds no custom or scheduled Actions job, keep-alive task, paid service, or dependency.
 
-The requested subdomain is **prepared but not activated**. Render, GoDaddy, GA4,
-and Search Console presented sign-in screens in the available browser. Therefore
-the remaining included-domain allowance, active DNS records, Google account
-configuration, and Search Console state could not be inspected. The working
-application URL remains in public links until the new hostname passes DNS, HTTPS,
-and real-application checks. See [hosting and domain reference](PHASE_4_HOSTING.md)
-for the exact proposed record and validation sequence.
+The branded hostname `stormroute.currentandcraft.net` is configured and verified.
+GoDaddy is the registrar; Cloudflare is the active DNS provider. A DNS-only CNAME
+with TTL Auto points `stormroute` to `hydraulic-modeling.onrender.com`. The Render
+workspace had two included custom-domain slots available before this one was added;
+the existing Free web service and Hobby workspace remain in use.
 
-The owner confirms GA4 use. That is distinct from this phase independently
-verifying account-side custom dimensions, Enhanced Measurement, data redaction,
-or Search Console verification. Continue those checks in the existing accounts
-after sign-in; keep product properties and their separate privacy choices intact.
+Render reports **Verified** and **Certificate Issued**. The branded HTTPS launch
+URL preserves `?licensed=1`. A live check observed the normal free-service wake-up,
+the working application, six completed built-in example scenarios, and a successful
+standalone permit PDF download. The homepage, Engineering listing, and both
+StormRoute-page launch links now use the branded address. The original Render
+address remains enabled. See [hosting and domain reference](PHASE_4_HOSTING.md).
+
+Cloudflare's existing `www` CNAME points to `mplepera-ai.github.io` with DNS-only
+routing. The earlier browser HTTP/2 error does not establish a DNS fault, and
+`www` availability remains unconfirmed in this verification environment.
+
+Authenticated GA4 inspection confirmed that the Current & Craft web stream uses
+the website's measurement ID and is receiving data. All nine documented event-
+scoped custom dimensions already exist. Automatic outbound clicks were already
+off. Automatic site search, form interactions, file downloads, and browser-history
+page views were turned off and saved for this company stream, consistent with its
+limited custom events and static-page navigation. Standard page loads, scrolls,
+and video engagement retain their existing settings. Email redaction is active;
+URL-query-key redaction is unconfigured, while the site's custom tracking removes
+query strings in source. Retention settings were inspected and left unchanged.
+CommonSlate and the other application properties were not edited.
+
+GA4 identifies an existing Search Console domain property, but opening Search
+Console requires a fresh Google identity check. Direct verification of its sitemap
+and indexing state remains pending; no Search Console/Analytics link was created.
+See [analytics account notes](../ANALYTICS-SETUP.md#account-checks-during-phase-4).
 
 ## Separate StormRoute repair
 
@@ -118,3 +138,15 @@ All seven analytics references now use `feaa38c9be8d`. Source syntax and whitesp
 checks pass. Publishing is complete only when the matching Pages deployment
 succeeds and the changed public routes/assets have been verified. Account setup
 remains separately pending until its authenticated checks pass.
+
+## Branded-domain follow-up validation
+
+Twelve focused Chromium checks passed for the four updated launch links: the
+query parameter and existing attributes are preserved, each click emits one
+`product_launch_click` with the correct placement and branded destination domain,
+and no script exception occurs. These local production-origin fixtures intercept
+all requests and stub the Google tag; no telemetry leaves the test. They establish
+source behavior, separately from the live HTTPS/application/PDF verification above.
+The follow-up release pull request records the matching deployment and public-link
+checks. The combined ZIP export and Search Console authentication remain separate
+outstanding items.
