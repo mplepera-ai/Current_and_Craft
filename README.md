@@ -33,7 +33,7 @@ python -m http.server 8000
 
 Then open `http://localhost:8000/` in a browser. No build step is needed.
 
-The repository publishes through GitHub Pages. Changes merged into `main` trigger the **pages build and deployment** workflow; check that it succeeds and then verify `https://currentandcraft.net/`. The root `CNAME` is `currentandcraft.net`. Routine website edits do not require domain or DNS changes at GoDaddy.
+The repository publishes through GitHub Pages. Changes merged into `main` trigger the **pages build and deployment** workflow; check that it succeeds and then verify `https://currentandcraft.net/`. The root `CNAME` is `currentandcraft.net`. GoDaddy is the registrar; Cloudflare operates the active DNS zone. Routine website edits do not require domain or DNS changes.
 
 ## Editing and product facts
 
@@ -74,9 +74,12 @@ homepage capture in `assets/current-and-craft-social-preview.png` is the general
 sharing image. Keep its declared image dimensions aligned with the file when it
 is replaced.
 
-The proposed StormRoute subdomain and its account checks are documented in
-`docs/PHASE_4_HOSTING.md`. It is not a working launch destination until Render/DNS/
-HTTPS validation is complete. Use `docs/STORMROUTE_ZIP_REPAIR_PROMPT.md` for the
+The StormRoute subdomain configuration and its verification status are documented
+in `docs/PHASE_4_HOSTING.md`. The verified launch destination is
+`https://stormroute.currentandcraft.net/?licensed=1`; Render reports **Verified**
+and **Certificate Issued**. A live HTTPS check loaded the app, ran the built-in
+six-scenario example, and downloaded its standalone permit PDF. Preserve the
+query parameter in launch links. Use `docs/STORMROUTE_ZIP_REPAIR_PROMPT.md` for the
 separate application export repair; no application server code is in this site.
 
 ## Existing integrations to preserve

@@ -18,11 +18,17 @@ During an authorized public-app review on December 4, 2026:
 - The published permit-report sample is 15 pages; its native **Engineer signature/seal block** option was unchecked. The combined-export failure's full option state was not recorded, so do not assume these two requests used identical options.
 - The successful CSV contains 3,846 data rows, 12 columns, and six scenarios: `EX-5Y-1D`, `EX-25Y-3D`, `EX-100Y-3D`, `PR-5Y-1D`, `PR-25Y-3D`, and `PR-100Y-3D`.
 
-The HTTP method, endpoint, request payload, response body, server traceback, deployed revision, and underlying cause were **not captured**. The separate **Storage/water-quality PDF** was not independently verified. Successful PDF and CSV downloads narrow the investigation; they do not prove that ZIP assembly itself is the failing component.
+The HTTP method, endpoint, request payload, response body, server traceback, deployed revision at the time of failure, and underlying cause were **not captured**. The separate **Storage/water-quality PDF** was not independently verified. Successful PDF and CSV downloads narrow the investigation; they do not prove that ZIP assembly itself is the failing component.
+
+### Application repository confirmed later
+
+Subsequent authenticated inspection of the existing Render service identified its source as [mplepera-ai/StormRoute](https://github.com/mplepera-ai/StormRoute), branch `main`, with Render root directory `app_server`. At that later inspection, Render showed `299ffd5e2950146ae39738252e9b0944adfbb693` as its last successfully deployed commit. This identifies the inspected deployment; it does **not** establish which revision produced the originally observed ZIP failure. Confirm the current source and deployed revision when reproducing the defect.
+
+The branded entry `https://stormroute.currentandcraft.net/?licensed=1` was subsequently activated and verified over HTTPS. A check through that address loaded the built-in example, completed all six scenarios, and downloaded the standalone permit report as `example-commercial-site.pdf`. The original observation URL above is preserved as provenance. The combined ZIP failure remains unresolved and is still the subject of this repair prompt.
 
 ### Reproduce and locate the failure
 
-1. Confirm that you have the actual StormRoute application repository and its development instructions. `mplepera-ai/Current_and_Craft` is the marketing website, not the server implementation for this export. Do not edit that website as a substitute for fixing the application.
+1. Open `mplepera-ai/StormRoute` and read its development instructions; the inspected Render service runs from `app_server`. Confirm the repository and current deployment before tracing the export. `mplepera-ai/Current_and_Craft` is the marketing website, not the server implementation for this export. Do not edit that website as a substitute for fixing the application.
 2. Identify the Reports UI, selected-output payload, download client, backend handler, individual report generators, and ZIP response path. Use the repository's existing environment and dependency versions.
 3. Load the built-in example, run all six scenarios, then request the three selected outputs together. Record the current UI labels, request method/path, relevant payload fields, response status, and deployed/local revision. Keep project data, credentials, session tokens, and secrets out of logs and screenshots.
 4. Correlate the failed request with the first server exception and full relevant traceback. Use existing runtime logs when available. If production logs are inaccessible, reproduce locally using the same supported runtime and report options. State any remaining environment gap instead of inventing a trace.
