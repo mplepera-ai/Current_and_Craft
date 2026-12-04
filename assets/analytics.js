@@ -17,7 +17,8 @@
     engineering: "Current & Craft | Engineering Software",
     stormroute: "Current & Craft | StormRoute",
     tresanor: "Current & Craft | Tresanor",
-    privacy: "Current & Craft | Website Privacy Notice"
+    privacy: "Current & Craft | Website Privacy Notice",
+    contact: "Current & Craft | Contact & Support"
   };
   const productCategories = {
     CommonSlate: "Entertainment",

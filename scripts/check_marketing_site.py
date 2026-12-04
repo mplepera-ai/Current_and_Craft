@@ -2,7 +2,7 @@
 """Offline, dependency-free marketing-site integrity check.
 
 Usage: python scripts/check_marketing_site.py
-Scope: the seven public marketing pages and the branded 404 page.
+Scope: the eight public marketing pages and the branded 404 page.
 No requests, analytics, app access, or quote submissions are made.
 """
 from __future__ import annotations
@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGES = (
     'index.html', 'engineering.html', 'stormroute.html',
     'project-management.html', 'games.html', 'tresanor.html',
-    'privacy.html', '404.html',
+    'privacy.html', 'contact.html', '404.html',
 )
 CANONICAL = 'https://currentandcraft.net/'
 
@@ -42,6 +42,9 @@ class Document(HTMLParser):
         self.skip = False
         self.has_nav = False
         self.has_title = False
+        self.page_current_count = 0
+        self.external_links = []
+        self.active_external = None
         self.feed(source)
 
     def handle_starttag(self, tag, attrs):
@@ -60,6 +63,11 @@ class Document(HTMLParser):
             self.ids.append(a['id'])
         if tag == 'a':
             self.links.append(a)
+            if a.get('aria-current') == 'page':
+                self.page_current_count += 1
+            if a.get('target') == '_blank':
+                self.active_external = {'href': a.get('href', ''),
+                                        'accessible_text': a.get('aria-label', '')}
             if a.get('class') and 'skip-link' in a['class'].split():
                 self.skip = True
         if tag == 'img':
@@ -84,10 +92,15 @@ class Document(HTMLParser):
     def handle_data(self, data):
         if self.in_jsonld:
             self.jsonld[-1] += data
+        if self.active_external is not None:
+            self.active_external['accessible_text'] += data
 
     def handle_endtag(self, tag):
         if tag == 'script':
             self.in_jsonld = False
+        if tag == 'a' and self.active_external is not None:
+            self.external_links.append(self.active_external)
+            self.active_external = None
 
 
 def canonical_for(page: str) -> str:
@@ -121,6 +134,10 @@ def check():
         if not d.has_nav: fail('missing navigation landmark')
         if not d.skip: fail('missing skip-to-content link')
         if len(d.ids) != len(set(d.ids)): fail('duplicate element IDs')
+        if d.page_current_count > 1: fail('more than one aria-current=page navigation item')
+        for link in d.external_links:
+            if not any(hint in link['accessible_text'].lower() for hint in ('new tab', 'new window')):
+                fail(f'new-tab link lacks accessible destination hint: {link["href"]}')
         if not d.meta.get('description'): fail('missing meta description')
         if page == '404.html':
             if 'noindex' not in d.meta.get('robots', '').lower(): fail('404 must be noindex')
@@ -182,13 +199,13 @@ def check():
                 expected = hashlib.sha256(target.read_bytes()).hexdigest()[:12]
                 if given != 'v=' + expected:
                     fail(f'asset fingerprint for {url} must be v={expected}')
-    # Site discovery is explicit: all seven public marketing pages, no error page.
+    # Site discovery is explicit: all eight public marketing pages, no error page.
     try:
         tree = ET.parse(ROOT / 'sitemap.xml')
         urls = [x.text for x in tree.findall('.//{*}loc')]
         expected = {canonical_for(p) for p in PAGES if p != '404.html'}
         if len(urls) != len(set(urls)) or set(urls) != expected:
-            issues.append(f'sitemap URLs differ from the seven canonical pages: {urls}')
+            issues.append(f'sitemap URLs differ from the eight canonical pages: {urls}')
     except (OSError, ET.ParseError):
         issues.append('sitemap missing or invalid XML')
     if 'Sitemap: ' + CANONICAL + 'sitemap.xml' not in (ROOT / 'robots.txt').read_text():
