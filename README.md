@@ -35,6 +35,11 @@ Then open `http://localhost:8000/` in a browser. No build step is needed.
 
 The repository publishes through GitHub Pages. Changes merged into `main` trigger the **pages build and deployment** workflow; check that it succeeds and then verify `https://currentandcraft.net/`. The root `CNAME` is `currentandcraft.net`. GoDaddy is the registrar; Cloudflare operates the active DNS zone. Routine website edits do not require domain or DNS changes.
 
+GitHub Pages' **Enforce HTTPS** setting is enabled. Opening the HTTP apex address
+was observed resolving to HTTPS. The qualified `www` live-test result and the
+earlier direct-browser error are recorded in
+[the hosting reference](docs/PHASE_4_HOSTING.md#existing-apex-and-www-observations).
+
 ## Editing and product facts
 
 Edit each page’s HTML and use the appropriate stylesheet listed above. Keep the header and footer consistent across all seven marketing pages. Contact links use `support@currentandcraft.net`. The mobile menu is a JavaScript enhancement; navigation links remain visible when JavaScript is unavailable.
@@ -73,6 +78,13 @@ metadata, missing-page recovery, and the verified quote-form test. The actual
 homepage capture in `assets/current-and-craft-social-preview.png` is the general
 sharing image. Keep its declared image dimensions aligned with the file when it
 is replaced.
+
+Search Console sign-in and inspection are complete. On December 4, 2026, Google
+successfully processed the resubmitted seven-page sitemap and accepted one
+indexing request each for the Engineering and StormRoute marketing pages.
+Discovery and accepted requests do not establish indexing; see
+[the account notes](ANALYTICS-SETUP.md#search-console-completion--december-4-2026)
+for the observed results and Google's processing guidance.
 
 The StormRoute subdomain configuration and its verification status are documented
 in `docs/PHASE_4_HOSTING.md`. The verified launch destination is
