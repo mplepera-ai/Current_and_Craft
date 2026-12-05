@@ -50,18 +50,25 @@ It does not cover separately hosted applications, such as CommonSlate, which hav
 IP address, browser details and request times) to serve the website, maintain security and troubleshoot errors.
 We do not request account sign-in or collect family data through these public marketing pages.</p>
 <h2>Website usage analytics</h2>
-<p>We use Google Analytics 4 (Google LLC) for aggregate traffic and product-interest reports when
-you allow it. Analytics is off until you choose “Allow analytics.” After you allow it, Google may
-process browser and device information, approximate location, and pseudonymous first-party cookie
-identifiers such as <code>_ga</code>. Your browser stores the analytics choice for this website.</p>
+<p>We use Google Analytics 4 (Google LLC) for aggregate traffic and product-interest reports.
+Analytics starts automatically when our country check identifies a U.S. visit. For other visits,
+analytics starts after you choose “Allow analytics.” When analytics runs, Google may process
+browser and device information, approximate location, and first-party cookie identifiers such as
+<code>_ga</code>. Your browser stores your analytics choice for this website.</p>
+<p>For visitors who have yet to set a choice, Cloudflare uses the network connection’s
+approximate country to return the analytics default. The endpoint returns a setting and uses
+no analytics cookies. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s Privacy Policy</a>.</p>
 <p>We measure marketing-page views, which software cards are visible as visitors scroll,
 clicks on software details and launch links, example images or reports, and email or quote inquiry links, which section or placement those links appeared in,
-menu/category navigation, and broad page-scroll milestones (25%, 50%, 75%, 90%).
+menu/category navigation, which named sections are reached, and broad page-scroll milestones
+(25%, 50%, 75%, 90%). We also measure clicks to open an email draft or successful copies of a draft
+from this website’s contact tool. These actions do not measure whether an email was sent.
 A launch-button click means a visitor tried to open a product, not that the
 separately hosted application loaded or was used.</p>
 <p>Events use product names/categories, page paths without query strings, referring website
 origins without referral paths or query strings, and destination website domains without
-destination paths or query strings. We do not send personal names, account credentials,
+destination paths or query strings. We accept only predefined marketing campaign labels.
+We do not send personal names, account credentials,
 family or children's data, engineering inputs, uploaded files, form contents, email addresses,
 or purchase records as custom analytics event data. The company website does not
 instrument the products themselves.</p>
@@ -71,15 +78,17 @@ to understand website visits, product interest, and navigation. Google Analytics
 process identifiers and other personal data; see
 <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
 <h2 id="analytics-controls">Website analytics preferences</h2>
-<p>Choose whether to allow optional analytics. You can use the website either way and return here
+<p>You can use the website with analytics on or off and return here
 from any marketing page’s Analytics preferences link. Choosing “Turn analytics off” stops
 future analytics collection in this browser and attempts to remove this website’s analytics
-cookies. Google may retain data it already processed.</p>
+cookies. Global Privacy Control in your browser also turns off analytics. Google may retain data it
+already processed.</p>
 <noscript>
 <p>Website analytics is off while JavaScript is disabled.</p>
 </noscript>
 <div id="cc-analytics-controls" role="group" aria-label="Website traffic analytics preference" hidden>
 <p id="cc-analytics-status" role="status" aria-atomic="false">Website usage analytics: off</p>
+<p id="cc-analytics-browser-preference" hidden>Your browser’s Global Privacy Control is keeping analytics off.</p>
 <button type="button" id="cc-analytics-reject">Turn analytics off</button>
 <button type="button" id="cc-analytics-accept">Allow analytics</button>
 </div>
@@ -135,5 +144,5 @@ We will update this notice if our data practices materially change.</p>
     </div>
    </footer>
 </div>
-<script src="assets/analytics.js?v=7b89d027cd27" defer></script>
+<script src="assets/analytics.js?v=f9e829e9965d" defer></script>
 </body></html>

@@ -3,10 +3,15 @@
 
 Tracking code: assets/analytics.js. Measurement ID: G-64ZL6JMETJ.
 
-The company site uses basic consent mode. New visits begin with analytics off. Selecting
-**Allow analytics** in the privacy notice enables GA4 for that browser. **Analytics preferences**
-in the marketing-page footer leads to both choices. Earlier opt-out-era settings do not grant
-consent under this policy.
+The site uses a country check for new visits with no saved choice. U.S. visits start GA4
+automatically. Other visits wait for **Allow analytics**. A failed check leaves GA4 off.
+**Analytics preferences** in the footer leads to both choices. A previous opt-out and the
+browser’s Global Privacy Control both take precedence.
+
+The eligibility endpoint runs separately from GitHub Pages. Deploy
+[the Cloudflare Worker](deploy/analytics-region/wrangler.toml) on the Workers Free plan
+and verify the new subdomain before publishing this site update. It returns the default
+for the current request without writing cookies, identifiers, or visitor logs in the Worker.
 
 ## What is measured
 This tracks activity ONLY on the public company website (currentandcraft.net or www.currentandcraft.net).
@@ -26,9 +31,15 @@ a **launch attempt**, not proof that the application finished loading.
 | category_click | Homepage product category card clicked | target_section |
 | cta_click | Explore-products CTA clicked | cta_name |
 | scroll_depth | Scroll milestone: 25%, 50%, 75%, 90% | scroll_milestone |
+| page_section_view | A named marketing section's heading entered the viewport | target_section |
+| inquiry_draft_open | A valid contact draft was handed to the visitor's mail app | site_section |
+| inquiry_draft_copy | A valid contact draft was copied locally | site_section |
 
 All site events include site_section and page_location without query strings, and page_referrer
 reduced to the source origin only. The destination_domain contains no URL path or query.
+When campaign links use the predefined source, medium, or campaign names in
+`assets/analytics.js`, the tag passes those labels to GA4 for acquisition reporting.
+Other query values, including campaign content and search terms, are excluded.
 
 Products: CommonSlate, Curious Cove, CODEBREAK, Incident Lab, StormRoute, Reamwright, Copestone,
 Tiedown, SiteConnect, LiftWorks, Mainline, Tresanor, Stagewick.
@@ -129,8 +140,9 @@ Other GA4 reports:
 ## Test before deployment
 
 - [ ] Main pages and privacy page load with no JavaScript errors.
-- [ ] A clean visit and a declined choice send zero requests to the Google tag or Analytics.
-- [ ] After opt-in, one page_view is sent per full page load to the intended GA4 property.
+- [ ] A confirmed U.S. visit starts GA4. Other locations and lookup failures wait for a choice.
+- [ ] Opt-outs and Global Privacy Control prevent Google tag and Analytics requests.
+- [ ] With measurement on, one page_view is sent per full page load to the intended GA4 property.
 - [ ] Opening a product button sends product_launch_click with the proper name and placement.
 - [ ] Product details and email inquiry links send their distinct events, not launch events.
 - [ ] Opening the button still goes to exactly the same app URL.
@@ -145,9 +157,9 @@ Other GA4 reports:
 - [ ] Test production on currentandcraft.net and www.currentandcraft.net.
 - [ ] Verify Enhanced Measurement settings, including outbound link URL handling.
 
-The consent preference uses first-party browser storage on the website origin. The public www
-address redirects to the canonical hostname. Both hosts start off by default, and consent changes
-apply to other open tabs on the same origin. Visits with JavaScript disabled have analytics off.
+The preference uses first-party browser storage. The public www address redirects to the canonical
+hostname. Consent changes apply to other open tabs on the same origin. Visits with JavaScript
+disabled have analytics off.
 
 ## Future phase: confirmed app opens / usage
 

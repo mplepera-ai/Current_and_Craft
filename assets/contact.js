@@ -39,6 +39,7 @@
     const href = "mailto:" + address + "?subject=" + encodeURIComponent(subject()) +
       "&body=" + encodeURIComponent(body());
     status.textContent = "Your browser was asked to open an email app. This page has not sent your message. If nothing opens, use Copy complete message.";
+    document.dispatchEvent(new Event("cc-inquiry-draft-open"));
     // Trigger only in direct response to the user action. Never treat opening an app as delivery.
     window.location.href = href;
   });
@@ -57,5 +58,6 @@
     status.textContent = copied ?
       "Message copied. Paste it into your email app, address it to support@currentandcraft.net, and send it yourself." :
       "Automatic copying was not available. The prepared message is selected; copy it manually, then send it from your email app.";
+    if (copied) document.dispatchEvent(new Event("cc-inquiry-draft-copy"));
   });
 })();

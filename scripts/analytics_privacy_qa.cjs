@@ -4,6 +4,7 @@ const fs = require("node:fs");
 const { chromium } = require("playwright-core");
 
 const root = "https://currentandcraft.net/";
+const eligibility = "https://analytics-region.currentandcraft.net/eligibility";
 const choiceKey = "cc-analytics-consent-v3";
 const synthetic = "current-craft-qa-private";
 const report = {};
@@ -13,9 +14,9 @@ function analyticsHost(url) {
     (url.hostname === "www.google.com" && /^\/(g|pagead|ccm)\//.test(url.pathname));
 }
 
-async function auditContext(browser, options) {
+async function auditContext(browser, options, country = "DE") {
   const context = await browser.newContext(options);
-  const traffic = { tags: 0, measurement: [] };
+  const traffic = { tags: 0, measurement: [], regionChecks: 0 };
   if (process.env.QA_CONSENT_PREVIEW === "true") {
     // Keep the browser on the real HTTPS origin while serving the checkout.
     await context.route(url => url.origin === new URL(root).origin, async route => {
@@ -26,6 +27,17 @@ async function auditContext(browser, options) {
       await route.fulfill({ response: await context.request.get(preview.href) });
     });
   }
+  const { default: regionWorker } = await import("../deploy/analytics-region/worker.mjs");
+  await context.route(eligibility, async route => {
+    traffic.regionChecks += 1;
+    if (country === "offline") return route.abort();
+    const request = new Request(eligibility, { headers: route.request().headers() });
+    Object.defineProperty(request, "cf", { value: { country } });
+    const reply = regionWorker.fetch(request);
+    await route.fulfill({
+      status: reply.status, headers: Object.fromEntries(reply.headers), body: await reply.text()
+    });
+  });
   await context.route(analyticsHost, async route => {
     const request = route.request();
     const url = new URL(request.url());
@@ -63,6 +75,7 @@ async function verifyChoices(browser) {
   assert.equal(await status(page), "Website usage analytics: off");
   assert.deepEqual(await commands(page), []);
   assert.equal(await page.evaluate(key => localStorage.getItem(key), choiceKey), null);
+  assert.ok(traffic.regionChecks > 0);
   report.beforeChoice = counts(traffic);
   assert.deepEqual(report.beforeChoice, { tagRequests: 0, measurementAttempts: 0 });
 
@@ -105,11 +118,18 @@ async function verifyChoices(browser) {
   await page.locator("#inquiry-email").fill(synthetic + "@example.invalid");
   await page.locator("#inquiry-message").fill(synthetic + " message for a local draft.");
   await page.locator("#inquiry-preview").focus();
+  await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: new URL(root).origin });
+  await page.getByRole("button", { name: "Copy complete message" }).click();
+  await page.waitForFunction(() => window.dataLayer.some(entry =>
+    entry[0] === "event" && entry[1] === "inquiry_draft_copy"));
   report.syntheticInput = {
     customPayloadContainsMarker: JSON.stringify(await commands(page)).includes(synthetic),
-    outboundAttemptContainsMarker: traffic.measurement.some(payload => payload.includes(synthetic))
+    outboundAttemptContainsMarker: traffic.measurement.some(payload => payload.includes(synthetic)),
+    copyActionRecorded: true
   };
-  assert.deepEqual(report.syntheticInput, { customPayloadContainsMarker: false, outboundAttemptContainsMarker: false });
+  assert.deepEqual(report.syntheticInput, {
+    customPayloadContainsMarker: false, outboundAttemptContainsMarker: false, copyActionRecorded: true
+  });
 
   const choices = await context.newPage();
   await choices.goto(root + "privacy.html#analytics-controls", { waitUntil: "networkidle" });
@@ -179,6 +199,77 @@ async function verifyOtherVisits(browser) {
   await noJs.context.close();
 }
 
+async function verifyRegionalDefaults(browser) {
+  const us = await auditContext(browser, undefined, "US");
+  const page = await us.context.newPage();
+  await page.goto(root + "?utm_source=linkedin&utm_medium=social&utm_campaign=tresanor&utm_content=" +
+    synthetic, { waitUntil: "networkidle" });
+  await page.locator("#portfolio-title").scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => window.dataLayer.some(entry =>
+    entry[0] === "event" && entry[1] === "page_section_view" && entry[2].target_section === "portfolio"));
+  const queue = await commands(page);
+  const initial = queue.find(command => command[0] === "consent" && command[1] === "default")[2];
+  const config = queue.find(command => command[0] === "config")[2];
+  const explicitGrant = queue.some(command => command[0] === "consent" && command[1] === "update");
+  report.usDefault = {
+    tagStarted: us.traffic.tags > 0, measurementAttempted: us.traffic.measurement.length > 0,
+    storageDefault: initial.analytics_storage,
+    savedAsConsent: await page.evaluate(key => localStorage.getItem(key), choiceKey),
+    explicitGrant, sectionView: true, source: config.campaign_source, medium: config.campaign_medium,
+    campaign: config.campaign_name, markerIncluded: JSON.stringify(queue).includes(synthetic) ||
+      us.traffic.measurement.some(payload => payload.includes(synthetic))
+  };
+  assert.deepEqual(report.usDefault, {
+    tagStarted: true, measurementAttempted: true, storageDefault: "granted", savedAsConsent: null,
+    explicitGrant: false, sectionView: true, source: "linkedin", medium: "social", campaign: "tresanor",
+    markerIncluded: false
+  });
+  await page.getByRole("link", { name: "Analytics preferences", exact: true }).click();
+  await page.waitForURL(root + "privacy.html#analytics-controls");
+  await page.waitForLoadState("networkidle");
+  assert.equal(await status(page), "Website usage analytics: on");
+  await page.getByRole("button", { name: "Turn analytics off", exact: true }).click();
+  const blocked = counts(us.traffic);
+  await page.goto(root, { waitUntil: "networkidle" });
+  report.usOptOutPersists = JSON.stringify(counts(us.traffic)) === JSON.stringify(blocked) &&
+    !await page.evaluate(() => window.ccAnalyticsAllowed);
+  assert.ok(report.usOptOutPersists);
+  await us.context.close();
+
+  const former = await auditContext(browser, undefined, "US");
+  await former.context.addCookies([{ name: "cc_analytics_preference", value: "no", url: root, secure: true }]);
+  const formerPage = await former.context.newPage();
+  await formerPage.goto(root + "privacy.html", { waitUntil: "networkidle" });
+  report.previousOptOut = { ...counts(former.traffic), regionChecks: former.traffic.regionChecks };
+  assert.deepEqual(report.previousOptOut, { tagRequests: 0, measurementAttempts: 0, regionChecks: 0 });
+  await former.context.close();
+
+  const signal = await auditContext(browser, undefined, "US");
+  await signal.context.addInitScript(() => {
+    Object.defineProperty(Navigator.prototype, "globalPrivacyControl", { get: () => true });
+  });
+  const signalPage = await signal.context.newPage();
+  await signalPage.goto(root + "privacy.html", { waitUntil: "networkidle" });
+  report.browserOptOut = {
+    ...counts(signal.traffic), regionChecks: signal.traffic.regionChecks,
+    status: await status(signalPage), grantDisabled: !await signalPage.locator("#cc-analytics-accept").isEnabled()
+  };
+  assert.deepEqual(report.browserOptOut, {
+    tagRequests: 0, measurementAttempts: 0, regionChecks: 0,
+    status: "Website usage analytics: off", grantDisabled: true
+  });
+  await signal.context.close();
+
+  const unavailable = await auditContext(browser, undefined, "offline");
+  const unavailablePage = await unavailable.context.newPage();
+  await unavailablePage.goto(root + "privacy.html", { waitUntil: "networkidle" });
+  report.regionUnavailable = { ...counts(unavailable.traffic), status: await status(unavailablePage) };
+  assert.deepEqual(report.regionUnavailable, {
+    tagRequests: 0, measurementAttempts: 0, status: "Website usage analytics: off"
+  });
+  await unavailable.context.close();
+}
+
 async function main() {
   const browser = await chromium.launch({
     executablePath: process.env.CHROME_PATH || "/usr/bin/google-chrome",
@@ -187,6 +278,7 @@ async function main() {
   try {
     await verifyChoices(browser);
     await verifyOtherVisits(browser);
+    await verifyRegionalDefaults(browser);
   } finally {
     await browser.close();
   }

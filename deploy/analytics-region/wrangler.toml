@@ -1,0 +1,12 @@
+name = "current-craft-analytics-region"
+main = "worker.mjs"
+compatibility_date = "2026-12-05"
+workers_dev = false
+preview_urls = false
+
+[[routes]]
+pattern = "analytics-region.currentandcraft.net"
+custom_domain = true
+
+[observability]
+enabled = false
