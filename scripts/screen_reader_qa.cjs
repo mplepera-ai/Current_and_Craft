@@ -105,7 +105,10 @@ async function main() {
       /your question or request/);
     await hear("Prepared message label", () => page.locator("#inquiry-preview").focus(), /prepared message/);
 
-    await visit("privacy.html");
+    const preferences = page.getByRole("link", { name: "Analytics preferences", exact: true });
+    await hear("Footer analytics preferences link", () => preferences.focus(), /analytics preferences link/);
+    press("Return");
+    await page.waitForURL(root + "privacy.html#analytics-controls");
     await hear("Analytics opt-out button", () => page.locator("#cc-analytics-reject").focus(),
       /turn analytics off/);
     await hear("Analytics opt-out status is announced", () => press("Return"), /website usage analytics off/);
