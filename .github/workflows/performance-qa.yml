@@ -9,9 +9,11 @@ on:
       - 'scripts/prepare_optimized_art.py'
       - 'assets/site.js'
       - 'assets/styles.css'
+      - 'assets/products.css'
       - 'assets/analytics.js'
       - 'engineering.html'
       - 'games.html'
+      - 'tresanor.html'
       - 'assets/*preview.webp'
   push:
     branches: [main]
@@ -23,9 +25,11 @@ on:
       - 'scripts/prepare_optimized_art.py'
       - 'assets/site.js'
       - 'assets/styles.css'
+      - 'assets/products.css'
       - 'assets/analytics.js'
       - 'engineering.html'
       - 'games.html'
+      - 'tresanor.html'
       - 'assets/*preview.webp'
   workflow_dispatch:
 permissions:
@@ -128,12 +132,13 @@ jobs:
           QA_ROOT: ${{ github.ref == 'refs/heads/main' && 'https://currentandcraft.net/' || 'http://127.0.0.1:8765/' }}
         run: |
           mkdir -p audit-output
+          google-chrome --version
           export ORCA_LOG="$RUNNER_TEMP/current-craft-orca.log"
           xvfb-run -a -s '-screen 0 1280x920x24' dbus-run-session -- bash -eu -c '
             openbox --sm-disable > /tmp/current-craft-openbox.log 2>&1 &
             gsettings set org.gnome.desktop.interface toolkit-accessibility true
             pulseaudio --start --exit-idle-time=-1
-            speech-dispatcher --daemon
+            speech-dispatcher -d
             orca --enable speech --disable braille --debug --debug-file "$ORCA_LOG" > audit-output/orca-startup.log 2>&1 &
             orca_pid=$!
             trap "kill $orca_pid 2>/dev/null || true" EXIT
