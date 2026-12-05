@@ -166,9 +166,11 @@ async function verifyOtherVisits(browser) {
   const noJs = await auditContext(browser, { javaScriptEnabled: false });
   const noJsPage = await noJs.context.newPage();
   await noJsPage.goto(root + "privacy.html", { waitUntil: "networkidle" });
+  const notice = noJsPage.locator("noscript p");
   report.noJavaScript = {
     ...counts(noJs.traffic),
-    notice: await noJsPage.getByText("Website analytics is off while JavaScript is disabled.").isVisible(),
+    notice: await notice.isVisible() &&
+      await notice.textContent() === "Website analytics is off while JavaScript is disabled.",
     controlsHidden: !await noJsPage.locator("#cc-analytics-controls").isVisible()
   };
   assert.deepEqual(report.noJavaScript, {
