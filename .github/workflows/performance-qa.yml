@@ -1,0 +1,160 @@
+name: Performance and interaction QA
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/performance-qa.yml'
+      - 'scripts/performance_qa.cjs'
+      - 'scripts/analytics_privacy_qa.cjs'
+      - 'scripts/screen_reader_qa.cjs'
+      - 'scripts/prepare_optimized_art.py'
+      - 'assets/site.js'
+      - 'assets/styles.css'
+      - 'assets/products.css'
+      - 'assets/analytics.js'
+      - 'engineering.html'
+      - 'games.html'
+      - 'tresanor.html'
+      - 'assets/*preview.webp'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/performance-qa.yml'
+      - 'scripts/performance_qa.cjs'
+      - 'scripts/analytics_privacy_qa.cjs'
+      - 'scripts/screen_reader_qa.cjs'
+      - 'scripts/prepare_optimized_art.py'
+      - 'assets/site.js'
+      - 'assets/styles.css'
+      - 'assets/products.css'
+      - 'assets/analytics.js'
+      - 'engineering.html'
+      - 'games.html'
+      - 'tresanor.html'
+      - 'assets/*preview.webp'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  art:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare and verify artwork
+        run: |
+          python -m pip install --quiet 'Pillow==11.3.0'
+          python scripts/prepare_optimized_art.py
+      - name: Upload artwork evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: optimized-artwork
+          path: audit-output/
+          retention-days: 14
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [production, preview]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check repository integrity
+        run: python scripts/check_marketing_site.py
+      - name: Install audit dependencies
+        run: npm install --no-save --no-package-lock --no-audit --no-fund playwright-core@1 lighthouse@12 axe-core@4
+      - name: Serve the candidate
+        if: matrix.target == 'preview'
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 > /tmp/current-craft-preview.log 2>&1 &
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8765/ -o /dev/null
+      - name: Wait for the Pages release
+        if: matrix.target == 'production' && github.ref == 'refs/heads/main'
+        run: |
+          for attempt in {1..30}; do
+            if curl --max-time 10 -fsS "https://currentandcraft.net/engineering.html?qa=${GITHUB_SHA:0:12}" -o /tmp/current-craft-live.html &&
+                cmp -s engineering.html /tmp/current-craft-live.html; then
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
+      - name: Run Lighthouse and keyboard and accessibility-tree checks
+        env:
+          QA_ROOT: ${{ matrix.target == 'preview' && 'http://127.0.0.1:8765/' || 'https://currentandcraft.net/' }}
+          QA_EXPECT_RELEASE: ${{ matrix.target == 'preview' || github.ref == 'refs/heads/main' }}
+        run: node scripts/performance_qa.cjs
+      - name: Verify browser-side analytics privacy
+        if: matrix.target == 'production' && !cancelled()
+        run: node scripts/analytics_privacy_qa.cjs
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: performance-accessibility-${{ matrix.target }}
+          path: audit-output/
+          retention-days: 14
+  screen-reader:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Orca and browser test dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends orca xvfb xauth xdotool openbox dbus-x11 pulseaudio speech-dispatcher-espeak-ng
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright-core@1
+      - name: Serve the candidate when auditing a pull request
+        if: github.ref != 'refs/heads/main'
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 > /tmp/current-craft-preview.log 2>&1 &
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8765/ -o /dev/null
+      - name: Wait for the Pages release
+        if: github.ref == 'refs/heads/main'
+        run: |
+          for attempt in {1..30}; do
+            if curl --max-time 10 -fsS "https://currentandcraft.net/engineering.html?qa=${GITHUB_SHA:0:12}" -o /tmp/current-craft-live.html &&
+                cmp -s engineering.html /tmp/current-craft-live.html; then
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
+      - name: Exercise the website with Orca speech enabled
+        env:
+          QA_ROOT: ${{ github.ref == 'refs/heads/main' && 'https://currentandcraft.net/' || 'http://127.0.0.1:8765/' }}
+        run: |
+          mkdir -p audit-output
+          google-chrome --version
+          export ORCA_LOG="$RUNNER_TEMP/current-craft-orca.log"
+          xvfb-run -a -s '-screen 0 1280x920x24' dbus-run-session -- bash -eu -c '
+            openbox --sm-disable > /tmp/current-craft-openbox.log 2>&1 &
+            gsettings set org.gnome.desktop.interface toolkit-accessibility true
+            pulseaudio --start --exit-idle-time=-1
+            speech-dispatcher -d
+            script --quiet --flush --return --command "orca --enable speech --disable braille --debug --debug-file /dev/tty" "$ORCA_LOG" > /dev/null 2> audit-output/orca-startup.log &
+            orca_pid=$!
+            trap "kill $orca_pid 2>/dev/null || true" EXIT
+            node scripts/screen_reader_qa.cjs
+          '
+      - name: Preserve Orca diagnostics if a case fails
+        if: failure()
+        run: |
+          if [ -f "$RUNNER_TEMP/current-craft-orca.log" ]; then
+            mkdir -p audit-output
+            cp "$RUNNER_TEMP/current-craft-orca.log" audit-output/orca-debug.log
+          fi
+      - name: Upload spoken test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orca-speech-evidence
+          path: audit-output/
+          retention-days: 14
