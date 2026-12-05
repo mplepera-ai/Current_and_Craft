@@ -1,15 +1,16 @@
 /* Current & Craft public marketing-site analytics.
  * Non-advertising GA4: sanitized page views, product discovery/launch clicks,
  * navigation, and coarse scroll milestones. No form contents or app data.
- * Visitors can opt out at /privacy.html. The separate apps are NOT instrumented here.
+ * Visitors can allow or decline measurement at /privacy.html#analytics-controls.
  */
 (() => {
   "use strict";
 
   const ID = "G-64ZL6JMETJ";
-  const KEY = "cc-analytics-optout-v2";
+  const CONSENT_KEY = "cc-analytics-consent-v3";
+  const DISABLE_FLAG = "ga-disable-" + ID;
   const HOSTS = ["currentandcraft.net", "www.currentandcraft.net"];
-  const live = HOSTS.includes(location.hostname);
+  const live = location.protocol === "https:" && HOSTS.includes(location.hostname);
   const titles = {
     home: "Current & Craft | Independent Software Studio",
     games: "Current & Craft | Games & Everyday Apps",
@@ -42,39 +43,16 @@
   let allowed = false;
   let loaded = false;
   let pageName = "";
+  let reportedPage = "";
+  window[DISABLE_FLAG] = true;
   window.ccAnalyticsAllowed = false;
 
-  // A first-party functional preference cookie shares opt-out across www and apex.
-  // An older per-host localStorage opt-out always takes precedence.
-  function sharedPreference() {
+  function hasSavedConsent() {
     try {
-      const entry = document.cookie.split(";").map(v => v.trim())
-        .find(v => v.startsWith("cc_analytics_preference="));
-      return entry ? entry.split("=")[1] : null;
+      // Start a new preference when the policy changes from opt-out to opt-in.
+      return localStorage.getItem(CONSENT_KEY) === "granted";
     } catch (_) {
-      return null;
-    }
-  }
-
-  function savedOptOut() {
-    let preference = null;
-    let legacy = null;
-    try {
-      preference = localStorage.getItem(KEY);
-      legacy = localStorage.getItem("cc-marketing-consent-v1");
-    } catch (_) { /* Cross-subdomain preference cookie still applies. */ }
-    if (preference === "no" || sharedPreference() === "no") return true;
-    if (preference === "yes" || sharedPreference() === "yes") return false;
-    return legacy === "no";
-  }
-
-  function store(value) {
-    try { localStorage.setItem(KEY, value); } catch (_) { /* Storage may be blocked. */ }
-    if (live) {
-      try {
-        document.cookie = "cc_analytics_preference=" + value +
-          "; Max-Age=31536000; Path=/; SameSite=Lax; Secure; Domain=currentandcraft.net";
-      } catch (_) { /* Cookie use may be blocked. */ }
+      return false;
     }
   }
 
@@ -97,7 +75,7 @@
   }
 
   function canTrack() {
-    return live && allowed && loaded && !savedOptOut();
+    return allowed && loaded;
   }
 
   function sendEvent(name, parameters) {
@@ -110,18 +88,19 @@
   }
 
   function sendPage() {
-    if (!titles[pageName]) return;
+    if (!pageName || !canTrack() || pageName === reportedPage) return;
+    reportedPage = pageName;
     // Keep the authored, descriptive page title in both the browser and reports.
     // Analytics must not replace SEO and accessibility metadata with a generic label.
     sendEvent("page_view", { page_title: document.title || titles[pageName] });
   }
 
   function begin() {
-    if (!live || savedOptOut() || allowed) return;
+    if (!live || allowed || !pageName) return;
 
     allowed = true;
     window.ccAnalyticsAllowed = true;
-    window["ga-disable-" + ID] = false;
+    window[DISABLE_FLAG] = false;
 
     if (loaded) {
       gtag("consent", "update", { analytics_storage: "granted" });
@@ -134,11 +113,12 @@
     window.gtag = gtag;
 
     gtag("consent", "default", {
-      analytics_storage: "granted",
+      analytics_storage: "denied",
       ad_storage: "denied",
       ad_user_data: "denied",
       ad_personalization: "denied"
     });
+    gtag("consent", "update", { analytics_storage: "granted" });
     gtag("js", new Date());
     gtag("config", ID, {
       send_page_view: false,
@@ -153,47 +133,56 @@
     script.async = true;
     script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ID);
     document.head.appendChild(script);
+    attachClickTracking();
+    attachImpressionTracking();
+    attachScrollTracking();
     sendPage();
   }
 
   function clearCookies() {
-    document.cookie.split(";").forEach(pair => {
-      const name = pair.trim().split("=")[0];
-      if (name !== "_ga" && !/^_ga_[A-Za-z0-9_]+$/.test(name)) return;
-      [null, location.hostname, "." + location.hostname, ".currentandcraft.net"].forEach(domain => {
-        document.cookie = name + "=; Max-Age=0; path=/; SameSite=Lax" +
-          (domain ? "; domain=" + domain : "");
+    try {
+      const cookieNames = ["_ga", "_ga_" + ID.slice(2)];
+      document.cookie.split(";").forEach(pair => {
+        const name = pair.trim().split("=")[0];
+        if (!cookieNames.includes(name)) return;
+        const expired = name + "=; Max-Age=0; Path=/; SameSite=Lax; Secure";
+        document.cookie = expired;
+        document.cookie = expired + "; Domain=currentandcraft.net";
       });
-    });
+    } catch (_) { /* Cookie access can be blocked by the browser. */ }
   }
 
-  function updateStatus() {
+  function updateStatus(consented) {
     const status = document.getElementById("cc-analytics-status");
-    if (status) {
-      status.textContent = "Website usage analytics: " + (savedOptOut() ? "off" : "on");
-    }
+    const text = "Website usage analytics: " + (consented ? "on" : "off");
+    if (status && status.textContent !== text) status.textContent = text;
   }
 
-  function optOut() {
-    store("no");
+  function stop() {
+    const wasAllowed = allowed;
     allowed = false;
     window.ccAnalyticsAllowed = false;
-    window["ga-disable-" + ID] = true;
-    if (loaded) {
+    window[DISABLE_FLAG] = true;
+    if (wasAllowed && loaded) {
       gtag("consent", "update", { analytics_storage: "denied" });
     }
-    clearCookies();
-    updateStatus();
+    if (live) clearCookies();
   }
 
-  function choose(value) {
-    if (value === "no") {
-      optOut();
-    } else {
-      store("yes");
+  function applyPreference(consented) {
+    if (consented) {
       begin();
-      updateStatus();
+    } else {
+      stop();
     }
+    updateStatus(consented);
+  }
+
+  function choose(consented) {
+    try {
+      localStorage.setItem(CONSENT_KEY, consented ? "granted" : "denied");
+    } catch (_) { /* A choice can still apply to this page. */ }
+    applyPreference(consented);
   }
 
   function trackProduct(name, placement, eventName, linkDomain) {
@@ -277,23 +266,23 @@
   };
 
   function initializePage() {
-    attachClickTracking();
-    attachImpressionTracking();
-    attachScrollTracking();
+    window.ccTrackPage(document.body.dataset.page);
 
-    const accept = document.getElementById("cc-analytics-accept");
-    const reject = document.getElementById("cc-analytics-reject");
-    if (accept) accept.addEventListener("click", () => choose("yes"));
-    if (reject) reject.addEventListener("click", () => choose("no"));
-    updateStatus();
-
-    if (document.body) window.ccTrackPage(document.body.dataset.page);
+    const controls = document.getElementById("cc-analytics-controls");
+    if (controls) {
+      document.getElementById("cc-analytics-accept").addEventListener("click", () => choose(true));
+      document.getElementById("cc-analytics-reject").addEventListener("click", () => choose(false));
+      controls.hidden = false;
+    }
+    applyPreference(hasSavedConsent());
+    window.addEventListener("storage", event => {
+      if (event.key === CONSENT_KEY || event.key === null) applyPreference(hasSavedConsent());
+    });
+    window.addEventListener("pageshow", event => {
+      if (event.persisted) applyPreference(hasSavedConsent());
+    });
   }
 
-  // Keep the existing default-on / opt-out policy; regional prior-consent
-  // requirements must be handled separately if the site is offered there.
-  if (savedOptOut()) window["ga-disable-" + ID] = true;
-  if (live && !savedOptOut()) begin();
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initializePage, { once: true });
   } else {

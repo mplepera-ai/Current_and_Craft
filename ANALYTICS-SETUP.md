@@ -3,6 +3,11 @@
 
 Tracking code: assets/analytics.js. Measurement ID: G-64ZL6JMETJ.
 
+The company site uses basic consent mode. New visits begin with analytics off. Selecting
+**Allow analytics** in the privacy notice enables GA4 for that browser. **Analytics preferences**
+in the marketing-page footer leads to both choices. Earlier opt-out-era settings do not grant
+consent under this policy.
+
 ## What is measured
 This tracks activity ONLY on the public company website (currentandcraft.net or www.currentandcraft.net).
 It does not instrument the separately hosted apps or count direct app visits. A click on an app link is
@@ -86,8 +91,8 @@ data-redaction settings as an additional safeguard. These are account-side setti
 by deploying this repository. Do not apply them indiscriminately to other product streams or change
 CommonSlate's separate privacy limits. The standard Google 90% scroll event can coexist with the custom
 scroll_depth milestones, but do not combine them into the same totals.
-6. Review property Data retention settings and regional privacy/consent requirements. A default-on
-opt-out implementation alone may not suffice in regions requiring prior consent.
+6. Review property Data retention settings and the website's privacy disclosures when the
+tracking scope or provider changes.
 
 ## Report: which products are most popular?
 
@@ -124,7 +129,8 @@ Other GA4 reports:
 ## Test before deployment
 
 - [ ] Main pages and privacy page load with no JavaScript errors.
-- [ ] One page_view is sent per full page load to the intended GA4 property.
+- [ ] A clean visit and a declined choice send zero requests to the Google tag or Analytics.
+- [ ] After opt-in, one page_view is sent per full page load to the intended GA4 property.
 - [ ] Opening a product button sends product_launch_click with the proper name and placement.
 - [ ] Product details and email inquiry links send their distinct events, not launch events.
 - [ ] Opening the button still goes to exactly the same app URL.
@@ -134,15 +140,14 @@ Other GA4 reports:
 - [ ] Discipline/purpose jump links send section_navigation_click with the intended target.
 - [ ] Website Privacy Notice → Turn analytics off stops further marketing-site tracking;
       refreshing does not load the Google tag.
-- [ ] Turn analytics on resumes sending page views.
+- [ ] Allow analytics resumes measurement, including after switching the preference off.
 - [ ] Localhost or non-company-host preview does not send events.
 - [ ] Test production on currentandcraft.net and www.currentandcraft.net.
 - [ ] Verify Enhanced Measurement settings, including outbound link URL handling.
 
-The functional cookie cc_analytics_preference shares the website analytics preference
-between the bare and www hostnames, subject to browser cookie/storage restrictions.
-Old localStorage opt-outs remain respected. For simpler deployment, www may also
-redirect to the canonical host. Test both hosts.
+The consent preference uses first-party browser storage on the website origin. The public www
+address redirects to the canonical hostname. Both hosts start off by default, and consent changes
+apply to other open tabs on the same origin. Visits with JavaScript disabled have analytics off.
 
 ## Future phase: confirmed app opens / usage
 
