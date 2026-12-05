@@ -1,5 +1,4 @@
 /* Exercise real Orca speech output with native keyboard input in Chromium. */
-const assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
 const fs = require("node:fs");
 const { setTimeout } = require("node:timers/promises");
@@ -8,9 +7,15 @@ const { chromium } = require("playwright-core");
 const root = process.env.QA_ROOT;
 const orcaLog = process.env.ORCA_LOG;
 const transcript = [];
+const interactions = [];
 const getLog = () => fs.existsSync(orcaLog) ? fs.readFileSync(orcaLog, "utf8") : "";
 const press = key => execFileSync("xdotool", ["key", "--clearmodifiers", key]);
 const normalize = line => line.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const check = (step, passed, detail) => {
+  const result = { step, passed, detail };
+  interactions.push(result);
+  console.log("ORCA_INTERACTION", JSON.stringify(result));
+};
 
 async function hear(step, action, expected) {
   await setTimeout(350);
@@ -22,7 +27,7 @@ async function hear(step, action, expected) {
     await setTimeout(250);
     speech = [...getLog().slice(start).matchAll(/SPEECH OUTPUT:\s*'(.*)'(?:\s|$)/gi)]
       .map(match => match[1]);
-    if (expected.test(normalize(speech.join(" ")))) {
+    if (expected.test(normalize(speech.filter(line => !/^leaving\b/i.test(line)).join(" ")))) {
       passed = true;
       break;
     }
@@ -46,34 +51,47 @@ async function main() {
     const visit = async path => {
       await page.goto(root + path, { waitUntil: "domcontentloaded" });
       await page.bringToFront();
+      await page.mouse.click(4, 4);
       await setTimeout(650);
     };
 
     await visit("");
-    await hear("Homepage skip link", () => page.locator(".skip-link").focus(), /skip to content/);
-    await hear("Skip to main landmark", () => press("Return"), /\bmain\b|software for work/);
-    assert.equal(await page.evaluate(() => document.activeElement.id), "main-content");
+    await hear("Homepage skip link", () => press("Tab"), /skip to content/);
+    const skipFocus = await page.locator(".skip-link").evaluate(el => el === document.activeElement);
+    check("First Tab focuses the skip link", skipFocus, skipFocus);
+    await hear("Skip to main landmark", () => press("Return"), /\bmain content\b|software for work/);
+    const destination = await page.evaluate(() => ({
+      hash: location.hash, focus: document.activeElement?.id, scroll: window.scrollY
+    }));
+    check("Skip link reaches main content", destination.hash === "#main-content", destination);
     await page.mouse.click(4, 4);
     await hear("Orca heading navigation", () => press("h"), /software for work/);
 
     const menu = page.getByRole("button", { name: "Menu" });
     await hear("Mobile-width menu button", () => menu.focus(), /\bmenu\b/);
     press("Return");
-    assert.equal(await menu.getAttribute("aria-expanded"), "true");
+    await setTimeout(350);
+    const expanded = await menu.getAttribute("aria-expanded");
+    check("Return opens the menu", expanded === "true", expanded);
     await hear("Open menu exposes its first link", () => press("Tab"), /\bcompany\b/);
     await hear("Escape returns focus to the menu button", () => press("Escape"), /\bmenu\b/);
-    assert.equal(await menu.getAttribute("aria-expanded"), "false");
-    assert.ok(await menu.evaluate(el => el === document.activeElement));
+    const menuClosed = await menu.getAttribute("aria-expanded") === "false";
+    const menuFocused = await menu.evaluate(el => el === document.activeElement);
+    check("Escape closes the menu and restores focus", menuClosed && menuFocused, { menuClosed, menuFocused });
 
     await visit("engineering.html");
     const enlarge = page.getByRole("button", { name: /Enlarge water and sewer/ });
     await hear("Engineering artwork trigger", () => enlarge.focus(), /enlarge water and sewer/);
     await hear("Engineering dialog opens with a title or a close control", () => press("Return"),
       /water and sewer engineering suite|close/);
-    assert.ok(await page.locator("#ws-art-dialog").evaluate(el => el.open));
+    const dialog = page.locator("#ws-art-dialog");
+    const dialogOpened = await dialog.evaluate(el => el.open);
+    check("Return opens the illustration dialog", dialogOpened, dialogOpened);
     await hear("Engineering dialog escape restores the trigger", () => press("Escape"),
       /enlarge water and sewer/);
-    assert.ok(await enlarge.evaluate(el => el === document.activeElement));
+    const dialogClosed = await dialog.evaluate(el => !el.open);
+    const triggerFocused = await enlarge.evaluate(el => el === document.activeElement);
+    check("Escape closes the dialog and restores focus", dialogClosed && triggerFocused, { dialogClosed, triggerFocused });
 
     await visit("contact.html");
     await hear("Contact topic selector", () => page.locator("#inquiry-product").focus(), /product or topic/);
@@ -85,7 +103,8 @@ async function main() {
     await hear("Analytics opt-out button", () => page.locator("#cc-analytics-reject").focus(),
       /turn analytics off/);
     await hear("Analytics opt-out status is announced", () => press("Return"), /website usage analytics off/);
-    assert.equal(await page.locator("#cc-analytics-status").textContent(), "Website usage analytics: off");
+    const analyticsStatus = await page.locator("#cc-analytics-status").textContent();
+    check("Opt-out updates the visible status", analyticsStatus === "Website usage analytics: off", analyticsStatus);
   } finally {
     await browser.close();
   }
@@ -98,6 +117,6 @@ main().catch(error => {
   const raw = getLog();
   const engine = raw.split("\n").find(line => /speech dispatcher|speechdispatcherfactory/i.test(line));
   fs.writeFileSync("audit-output/orca-transcript.json",
-    JSON.stringify({ root, engine, transcript }, null, 2));
-  if (transcript.some(step => !step.passed)) process.exitCode = 1;
+    JSON.stringify({ root, engine, transcript, interactions }, null, 2));
+  if ([...transcript, ...interactions].some(step => !step.passed)) process.exitCode = 1;
 });

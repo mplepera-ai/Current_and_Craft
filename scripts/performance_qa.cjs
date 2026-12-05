@@ -147,6 +147,14 @@ async function main(){
  const noJsArtwork=await fallback.locator("noscript a.ws-art-button").getAttribute("href");
  record("mobile navigation and artwork without JavaScript",noJsMenu&&!noJsToggle&&
    noJsArtwork==="assets/water-sewer-suite.png",{noJsMenu,noJsToggle,noJsArtwork});
+ if(expectRelease){
+  await fallback.setViewportSize({width:1440,height:900});
+  await fallback.goto(root+"tresanor.html",{waitUntil:"domcontentloaded"});
+  const quoteFallback=fallback.locator(".tr-form-frame noscript iframe");
+  const quoteSource=await quoteFallback.getAttribute("src");
+  record("Tresanor desktop quote fallback without JavaScript",await quoteFallback.isVisible()&&
+    quoteSource?.startsWith("https://docs.google.com/forms/"),quoteSource);
+ }
  await noJs.close();
  await browser.close();
  // Public PageSpeed field data if available without account credentials; not guaranteed.
