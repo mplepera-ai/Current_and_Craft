@@ -2,7 +2,7 @@
 """Offline, dependency-free marketing-site integrity check.
 
 Usage: python scripts/check_marketing_site.py
-Scope: the eight public marketing pages and the branded 404 page.
+Scope: the eleven public marketing pages and the branded 404 page.
 No requests, analytics, app access, or quote submissions are made.
 """
 from __future__ import annotations
@@ -17,8 +17,8 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = (
-    'index.html', 'engineering.html', 'stormroute.html',
-    'project-management.html', 'games.html', 'tresanor.html',
+    'index.html', 'engineering.html', 'stormroute.html', 'copestone.html', 'reamwright.html',
+    'project-management.html', 'games.html', 'tresanor.html', 'stagewick.html',
     'privacy.html', 'contact.html', '404.html',
 )
 CANONICAL = 'https://currentandcraft.net/'
@@ -199,13 +199,13 @@ def check():
                 expected = hashlib.sha256(target.read_bytes()).hexdigest()[:12]
                 if given != 'v=' + expected:
                     fail(f'asset fingerprint for {url} must be v={expected}')
-    # Site discovery is explicit: all eight public marketing pages, no error page.
+    # Site discovery is explicit: all eleven public marketing pages, no error page.
     try:
         tree = ET.parse(ROOT / 'sitemap.xml')
         urls = [x.text for x in tree.findall('.//{*}loc')]
         expected = {canonical_for(p) for p in PAGES if p != '404.html'}
         if len(urls) != len(set(urls)) or set(urls) != expected:
-            issues.append(f'sitemap URLs differ from the eight canonical pages: {urls}')
+            issues.append(f'sitemap URLs differ from the eleven canonical pages: {urls}')
     except (OSError, ET.ParseError):
         issues.append('sitemap missing or invalid XML')
     if 'Sitemap: ' + CANONICAL + 'sitemap.xml' not in (ROOT / 'robots.txt').read_text():

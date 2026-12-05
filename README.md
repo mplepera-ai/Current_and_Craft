@@ -17,6 +17,7 @@ Static company website for engineering software, project management, and games a
 - `assets/catalog.css` — engineering and games/everyday-app catalog layouts.
 - `assets/products.css` — project-management and Tresanor product-page layouts.
 - `assets/stormroute.css` — StormRoute product-page layout.
+- `assets/product-detail.css` — Copestone, Reamwright, and Stagewick product-detail layouts.
 - `assets/site.js` — progressively enhanced mobile navigation.
 - `assets/contact.js` — local inquiry composer; no storage or submission endpoint.
 - `assets/analytics.js` — public-site analytics and visitor preferences.
@@ -46,11 +47,11 @@ earlier direct-browser error are recorded in
 
 ## Editing and product facts
 
-Edit each page’s HTML and use the appropriate stylesheet listed above. Keep the header and footer consistent across all eight marketing pages. Contact links use `support@currentandcraft.net`. The mobile menu is a JavaScript enhancement; navigation links remain visible when JavaScript is unavailable.
+Edit each page’s HTML and use the appropriate stylesheet listed above. Keep the header and footer consistent across all eleven marketing pages. Contact links use `support@currentandcraft.net`. The mobile menu is a JavaScript enhancement; navigation links remain visible when JavaScript is unavailable.
 
-The eight marketing pages version their CSS and JavaScript URLs with a `?v=` query
+The eleven marketing pages version their CSS and JavaScript URLs with a `?v=` query
 containing the first 12 characters of the file’s SHA-256 hash. After changing
-`styles.css`, `catalog.css`, `products.css`, `stormroute.css`, `site.js`, `contact.js`, or `analytics.js`, update
+`styles.css`, `catalog.css`, `products.css`, `stormroute.css`, `product-detail.css`, `site.js`, `contact.js`, or `analytics.js`, update
 that asset’s version everywhere it is referenced. This makes returning visitors
 receive the matching release instead of a cached copy. The query does not change
 the asset filename on disk.
@@ -113,3 +114,16 @@ Tresanor’s demo opens `https://tresanor.com/?demo`. The existing Google pricin
 GA4 measurement ID: `G-64ZL6JMETJ`. Tracking runs only on `currentandcraft.net` and `www.currentandcraft.net`; local previews do not transmit events. Product categories include Project Management for Tresanor and Stagewick. Details, inquiries, and example-resource clicks have separate events from application launches. Existing analytics preferences and data sanitization remain in place; see `ANALYTICS-SETUP.md`.
 
 Copyright © 2026 Current & Craft, LLC. All rights reserved.
+
+## Engineering and project product detail pages
+
+Copestone, Reamwright, and Stagewick now have dedicated, clearly labeled product pages
+(`copestone.html`, `reamwright.html`, and `stagewick.html`). Their wording is based
+on previously published catalog descriptions; the Stagewick page explicitly says
+that it is not publicly available. Screenshots and illustrative artwork are
+labeled as such. These pages use no new hosting or tracking services.
+
+Before publishing related content or links, run
+`python scripts/check_marketing_site.py` and visually inspect the marketing pages
+in a browser, including keyboard focus, forced colors, and the mobile menu.
+Details and verification boundaries are in `docs/PRODUCT_PAGE_COMPLETION.md`.
