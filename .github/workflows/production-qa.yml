@@ -1,0 +1,32 @@
+name: Production website QA (read-only)
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/production-qa.yml'
+      - 'scripts/production_http_audit.py'
+      - 'scripts/production_browser_audit.cjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate-live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate static links and metadata
+        run: python scripts/check_marketing_site.py
+      - name: Verify live HTTPS and external links
+        run: python scripts/production_http_audit.py
+      - name: Install browser audit dependencies
+        run: npm install --no-save --no-package-lock --no-audit --no-fund playwright-core@1 axe-core@4
+      - name: Render live pages and run WCAG-tagged automated checks
+        run: node scripts/production_browser_audit.cjs
+      - name: Upload QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: current-and-craft-production-qa
+          path: audit-output/
+          retention-days: 14
