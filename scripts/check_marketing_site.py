@@ -83,7 +83,7 @@ class Document(HTMLParser):
         if tag == 'script' and a.get('type') == 'application/ld+json':
             self.in_jsonld = True
             self.jsonld.append('')
-        for attr in ('src', 'data-src'):
+        for attr in ('src', 'data-src', 'data-ws-src'):
             if tag in ('img', 'script', 'iframe', 'source') and a.get(attr):
                 self.assets.append(a[attr])
         if tag == 'link' and a.get('href') and any(x in a.get('rel', '').split() for x in ('stylesheet', 'icon', 'preload')):

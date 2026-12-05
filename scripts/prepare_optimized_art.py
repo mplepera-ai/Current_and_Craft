@@ -1,6 +1,6 @@
 """Generate high-quality preview derivatives without altering original PNGs."""
 from pathlib import Path
-import base64, hashlib, json, math
+import hashlib, json, math
 from PIL import Image, ImageChops
 
 assets=Path("assets")
@@ -29,10 +29,4 @@ for stem in ("water-sewer-suite","incident-lab-product-preview"):
     assert score>=35, "preview fidelity below conservative threshold"
     assert len(blob)<src.stat().st_size*0.30, "preview too large"
     rows.append(row)
-    # Emit only these existing public-artwork derivatives for exact binary publication
-    # via the owner-approved GitHub connector; no credentials or customer data.
-    if not target.exists():
-        b64=base64.b64encode(blob).decode("ascii")
-        for i in range(0,len(b64),20000):
-            print("ART_B64 "+stem+" "+str(i//20000).zfill(3)+" "+b64[i:i+20000],flush=True)
 (out/"art.json").write_text(json.dumps(rows,indent=2))
