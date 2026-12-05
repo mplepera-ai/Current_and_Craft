@@ -18,7 +18,10 @@
     stormroute: "Current & Craft | StormRoute",
     tresanor: "Current & Craft | Tresanor",
     privacy: "Current & Craft | Website Privacy Notice",
-    contact: "Current & Craft | Contact & Support"
+    contact: "Current & Craft | Contact & Support",
+    copestone: "Current & Craft | Copestone",
+    reamwright: "Current & Craft | Reamwright",
+    stagewick: "Current & Craft | Stagewick"
   };
   const productCategories = {
     CommonSlate: "Entertainment",

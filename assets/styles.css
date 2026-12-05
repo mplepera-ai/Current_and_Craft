@@ -276,3 +276,23 @@ ul, ol { padding-left: 21px; color: var(--color-muted); }
 .inquiry-noscript { padding: 12px 16px; background: var(--color-soft); border-left: 3px solid var(--color-brass); }
 @media (max-width: 860px) { .contact-page-grid { grid-template-columns: 1fr; gap: 24px; } .contact-page-intro { padding-block: 40px 20px; } }
 @media (max-width: 540px) { .contact-page-grid { padding-bottom: 40px; } .inquiry-panel, .contact-option { padding: 20px; } .inquiry-actions { flex-direction: column; align-items: stretch; } .contact-actions .button { width: 100%; } }
+
+/* Keep controls and active navigation perceivable in OS high-contrast themes. */
+@media (forced-colors: active) {
+  :root { --color-focus: Highlight; }
+  a:focus-visible, button:focus-visible, summary:focus-visible,
+  input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 3px;
+  }
+  .site-nav a[aria-current],
+  .site-header[data-nav-enhanced] .site-nav a[aria-current] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+    border-color: Highlight;
+  }
+  .category, .flagship-card, .flagship-media, .visual img,
+  .contact-option, .inquiry-panel, .management-purpose, .ws-card,
+  .button, .nav-toggle, .pill { border: 1px solid CanvasText; }
+  .catalog-license, .product-detail-info { border-left-color: Highlight; }
+}

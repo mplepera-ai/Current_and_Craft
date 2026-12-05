@@ -251,3 +251,16 @@ The originally confirmed seven-page Search Console sitemap result above is histo
 published source sitemap now includes the new eighth canonical marketing page; Google has
 not yet been independently observed processing that new entry. Do not claim eight indexed
 pages or resubmit the earlier indexing requests merely because source changed.
+
+### Product page expansion — December 4, 2026
+
+Three additional canonical marketing pages have been added: `copestone.html`,
+`reamwright.html`, and `stagewick.html`. The `titles` allowlist in
+`assets/analytics.js` includes their site_section values. Existing product
+classification and event types are reused; no free-text user input, application
+calculations, or form content is transmitted through these metadata changes.
+
+The source sitemap now lists **11 canonical marketing pages**. This supersedes
+the prior eight-page source inventory, but does **not** revise the historical
+Google Search Console result of seven discovered pages reported on December 4.
+Indexing of the new routes has not been independently confirmed.
