@@ -56,9 +56,14 @@ async function main() {
     };
 
     await visit("");
-    await page.locator(".brand-link").focus();
-    await hear("Homepage skip link", () => press("Shift+Tab"), /skip to content link/);
-    const skipFocus = await page.locator(".skip-link").evaluate(el => el === document.activeElement);
+    const brand = page.locator(".brand-link");
+    const skip = page.locator(".skip-link");
+    await brand.focus();
+    await hear("Homepage skip link is named", () => skip.focus(), /skip to content link/);
+    await brand.focus();
+    press("Shift+Tab");
+    await setTimeout(350);
+    const skipFocus = await skip.evaluate(el => el === document.activeElement);
     check("Keyboard focus reaches the skip link", skipFocus, skipFocus);
     await hear("Skip to main landmark", () => press("Return"), /\bmain content\b|software for work.*heading/);
     const destination = await page.evaluate(() => ({
@@ -69,7 +74,7 @@ async function main() {
     await hear("Orca heading navigation", () => press("h"), /software for work.*heading level 1/);
 
     const menu = page.getByRole("button", { name: "Menu" });
-    await page.locator(".brand-link").focus();
+    await brand.focus();
     await hear("Mobile-width menu button", () => press("Tab"), /\bmenu collapsed push button\b/);
     await hear("Menu expansion is announced", () => press("Return"), /\bexpanded\b/);
     const expanded = await menu.getAttribute("aria-expanded");
