@@ -139,7 +139,7 @@ jobs:
             gsettings set org.gnome.desktop.interface toolkit-accessibility true
             pulseaudio --start --exit-idle-time=-1
             speech-dispatcher -d
-            orca --enable speech --disable braille --debug --debug-file "$ORCA_LOG" > audit-output/orca-startup.log 2>&1 &
+            script --quiet --flush --return --command "orca --enable speech --disable braille --debug --debug-file /dev/tty" "$ORCA_LOG" > /dev/null 2> audit-output/orca-startup.log &
             orca_pid=$!
             trap "kill $orca_pid 2>/dev/null || true" EXIT
             node scripts/screen_reader_qa.cjs

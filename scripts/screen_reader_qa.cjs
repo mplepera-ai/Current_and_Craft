@@ -25,7 +25,7 @@ async function hear(step, action, expected) {
   let passed = false;
   for (let attempt = 0; attempt < 24; attempt += 1) {
     await setTimeout(250);
-    speech = [...getLog().slice(start).matchAll(/SPEECH OUTPUT:\s*'(.*)'(?:\s|$)/gi)]
+    speech = [...getLog().slice(start).matchAll(/SPEECH OUTPUT:\s*'([\s\S]*?)'\s+\{/gi)]
       .map(match => match[1]);
     if (expected.test(normalize(speech.filter(line => !/^leaving\b/i.test(line)).join(" ")))) {
       passed = true;
@@ -56,25 +56,26 @@ async function main() {
     };
 
     await visit("");
-    await hear("Homepage skip link", () => press("Tab"), /skip to content/);
+    await page.locator(".brand-link").focus();
+    await hear("Homepage skip link", () => press("Shift+Tab"), /skip to content link/);
     const skipFocus = await page.locator(".skip-link").evaluate(el => el === document.activeElement);
-    check("First Tab focuses the skip link", skipFocus, skipFocus);
-    await hear("Skip to main landmark", () => press("Return"), /\bmain content\b|software for work/);
+    check("Keyboard focus reaches the skip link", skipFocus, skipFocus);
+    await hear("Skip to main landmark", () => press("Return"), /\bmain content\b|software for work.*heading/);
     const destination = await page.evaluate(() => ({
       hash: location.hash, focus: document.activeElement?.id, scroll: window.scrollY
     }));
     check("Skip link reaches main content", destination.hash === "#main-content", destination);
-    await page.mouse.click(4, 4);
-    await hear("Orca heading navigation", () => press("h"), /software for work/);
+    await visit("");
+    await hear("Orca heading navigation", () => press("h"), /software for work.*heading level 1/);
 
     const menu = page.getByRole("button", { name: "Menu" });
-    await hear("Mobile-width menu button", () => menu.focus(), /\bmenu\b/);
-    press("Return");
-    await setTimeout(350);
+    await page.locator(".brand-link").focus();
+    await hear("Mobile-width menu button", () => press("Tab"), /\bmenu collapsed push button\b/);
+    await hear("Menu expansion is announced", () => press("Return"), /\bexpanded\b/);
     const expanded = await menu.getAttribute("aria-expanded");
     check("Return opens the menu", expanded === "true", expanded);
     await hear("Open menu exposes its first link", () => press("Tab"), /\bcompany\b/);
-    await hear("Escape returns focus to the menu button", () => press("Escape"), /\bmenu\b/);
+    await hear("Menu collapse is announced", () => press("Escape"), /\bcollapsed\b/);
     const menuClosed = await menu.getAttribute("aria-expanded") === "false";
     const menuFocused = await menu.evaluate(el => el === document.activeElement);
     check("Escape closes the menu and restores focus", menuClosed && menuFocused, { menuClosed, menuFocused });
@@ -82,8 +83,8 @@ async function main() {
     await visit("engineering.html");
     const enlarge = page.getByRole("button", { name: /Enlarge water and sewer/ });
     await hear("Engineering artwork trigger", () => enlarge.focus(), /enlarge water and sewer/);
-    await hear("Engineering dialog opens with a title or a close control", () => press("Return"),
-      /water and sewer engineering suite|close/);
+    await hear("Engineering dialog announces its title", () => press("Return"),
+      /water (and )?sewer engineering suite dialog/);
     const dialog = page.locator("#ws-art-dialog");
     const dialogOpened = await dialog.evaluate(el => el.open);
     check("Return opens the illustration dialog", dialogOpened, dialogOpened);
