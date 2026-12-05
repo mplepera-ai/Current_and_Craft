@@ -109,6 +109,11 @@ async function main() {
     await hear("Footer analytics preferences link", () => preferences.focus(), /analytics preferences link/);
     press("Return");
     await page.waitForURL(root + "privacy.html#analytics-controls");
+    await hear("Analytics opt-in button", () => page.locator("#cc-analytics-accept").focus(),
+      /allow analytics/);
+    await hear("Analytics opt-in status is announced", () => press("Return"), /website usage analytics on/);
+    const enabledStatus = await page.locator("#cc-analytics-status").textContent();
+    check("Opt-in updates the visible status", enabledStatus === "Website usage analytics: on", enabledStatus);
     await hear("Analytics opt-out button", () => page.locator("#cc-analytics-reject").focus(),
       /turn analytics off/);
     await hear("Analytics opt-out status is announced", () => press("Return"), /website usage analytics off/);

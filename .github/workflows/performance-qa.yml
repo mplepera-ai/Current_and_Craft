@@ -7,12 +7,14 @@ on:
       - 'scripts/analytics_privacy_qa.cjs'
       - 'scripts/screen_reader_qa.cjs'
       - 'scripts/prepare_optimized_art.py'
+      - 'deploy/analytics-region/**'
       - 'assets/site.js'
       - 'assets/styles.css'
       - 'assets/products.css'
       - 'assets/analytics.js'
       - 'engineering.html'
       - 'games.html'
+      - 'privacy.html'
       - 'tresanor.html'
       - 'assets/*preview.webp'
   push:
@@ -23,12 +25,14 @@ on:
       - 'scripts/analytics_privacy_qa.cjs'
       - 'scripts/screen_reader_qa.cjs'
       - 'scripts/prepare_optimized_art.py'
+      - 'deploy/analytics-region/**'
       - 'assets/site.js'
       - 'assets/styles.css'
       - 'assets/products.css'
       - 'assets/analytics.js'
       - 'engineering.html'
       - 'games.html'
+      - 'privacy.html'
       - 'tresanor.html'
       - 'assets/*preview.webp'
   workflow_dispatch:
@@ -89,7 +93,9 @@ jobs:
           QA_EXPECT_RELEASE: ${{ matrix.target == 'preview' || github.ref == 'refs/heads/main' }}
         run: node scripts/performance_qa.cjs
       - name: Verify browser-side analytics privacy
-        if: matrix.target == 'production' && !cancelled()
+        if: "!cancelled() && (matrix.target == 'preview' || github.ref == 'refs/heads/main')"
+        env:
+          QA_CONSENT_PREVIEW: ${{ matrix.target == 'preview' }}
         run: node scripts/analytics_privacy_qa.cjs
       - name: Upload evidence
         if: always()
