@@ -1,0 +1,48 @@
+name: Performance and interaction QA
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/performance-qa.yml'
+      - 'scripts/performance_qa.cjs'
+      - 'scripts/prepare_optimized_art.py'
+      - 'engineering.html'
+      - 'games.html'
+      - 'assets/*preview.webp'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/performance-qa.yml'
+      - 'scripts/performance_qa.cjs'
+      - 'scripts/prepare_optimized_art.py'
+      - 'engineering.html'
+      - 'games.html'
+      - 'assets/*preview.webp'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check repository integrity
+        run: python scripts/check_marketing_site.py
+      - name: Prepare candidate previews (only when absent)
+        run: |
+          python -m pip install --quiet 'Pillow==12.3.0'
+          python scripts/prepare_optimized_art.py
+      - name: Install audit dependencies
+        run: npm install --no-save --no-package-lock --no-audit --no-fund playwright-core@1 lighthouse@12 axe-core@4
+      - name: Run live Lighthouse and keyboard/accessible-tree audits
+        run: node scripts/performance_qa.cjs
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: performance-accessibility-evidence
+          path: audit-output/
+          retention-days: 14
