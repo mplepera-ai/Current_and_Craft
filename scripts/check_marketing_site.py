@@ -2,7 +2,8 @@
 """Offline, dependency-free marketing-site integrity check.
 
 Usage: python scripts/check_marketing_site.py
-Scope: the eleven public marketing pages and the branded 404 page.
+Scope: the eleven public marketing pages, the branded 404 page and the app/game
+privacy policies listed in APP_POLICIES.
 No requests, analytics, app access, or quote submissions are made.
 """
 from __future__ import annotations
@@ -22,6 +23,12 @@ PAGES = (
     'privacy.html', 'contact.html', '404.html',
 )
 CANONICAL = 'https://currentandcraft.net/'
+# App and game privacy policies: one folder per app, page <app>/privacy.html, served by
+# GitHub Pages at the extensionless address /<app>/privacy. Add each new app here.
+APP_POLICIES = {
+    'plowline/privacy.html': CANONICAL + 'plowline/privacy',
+}
+CHECKED = PAGES + tuple(APP_POLICIES)
 
 
 class Document(HTMLParser):
@@ -104,6 +111,8 @@ class Document(HTMLParser):
 
 
 def canonical_for(page: str) -> str:
+    if page in APP_POLICIES:
+        return APP_POLICIES[page]
     return CANONICAL if page == 'index.html' else CANONICAL + page
 
 
@@ -122,9 +131,9 @@ def internal_path(url: str):
 
 def check():
     issues = []
-    stats = {'pages_checked': len(PAGES), 'local_resources_checked': 0,
+    stats = {'pages_checked': len(CHECKED), 'local_resources_checked': 0,
              'internal_links_checked': 0, 'jsonld_documents_checked': 0}
-    parsed = {page: Document((ROOT / page).read_text(encoding='utf-8')) for page in PAGES}
+    parsed = {page: Document((ROOT / page).read_text(encoding='utf-8')) for page in CHECKED}
     for page, d in parsed.items():
         def fail(msg): issues.append(f'{page}: {msg}')
         if d.lang != 'en': fail('missing or unexpected html language')
@@ -148,7 +157,8 @@ def check():
             for field in ('og:title', 'og:description', 'og:image', 'twitter:card'):
                 if not d.meta.get(field): fail(f'missing social field {field}')
             if d.meta.get('og:url') != canonical_for(page): fail('og:url disagrees with canonical')
-            if page != 'privacy.html' and not d.jsonld: fail('missing structured data')
+            if page != 'privacy.html' and page not in APP_POLICIES and not d.jsonld:
+                fail('missing structured data')
         for record in d.jsonld:
             try:
                 obj = json.loads(record)
@@ -180,8 +190,9 @@ def check():
                     continue
                 stats['internal_links_checked'] += 1
                 if p.fragment:
-                    if target in [ROOT / x for x in PAGES]:
-                        td = parsed[target.name]
+                    key = target.relative_to(ROOT).as_posix()
+                    if key in parsed:
+                        td = parsed[key]
                     else:
                         td = Document(target.read_text(encoding='utf-8'))
                     if unquote(p.fragment) not in td.ids:
@@ -203,9 +214,9 @@ def check():
     try:
         tree = ET.parse(ROOT / 'sitemap.xml')
         urls = [x.text for x in tree.findall('.//{*}loc')]
-        expected = {canonical_for(p) for p in PAGES if p != '404.html'}
+        expected = {canonical_for(p) for p in CHECKED if p != '404.html'}
         if len(urls) != len(set(urls)) or set(urls) != expected:
-            issues.append(f'sitemap URLs differ from the eleven canonical pages: {urls}')
+            issues.append(f'sitemap URLs differ from the canonical pages and app policies: {urls}')
     except (OSError, ET.ParseError):
         issues.append('sitemap missing or invalid XML')
     if 'Sitemap: ' + CANONICAL + 'sitemap.xml' not in (ROOT / 'robots.txt').read_text():
