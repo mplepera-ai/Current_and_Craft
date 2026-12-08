@@ -1,13 +1,12 @@
 # Current & Craft employee portal
 
-`/employee/` is a static entry page. Its only action is **Open Jarvis Hub and sign in**, which opens the hosted Hub at
-`https://jarvis-hub-4ae58.web.app/` (Firebase Hosting, released from `mplepera-ai/Jarvis_Hub` with
-`scripts/release-standalone.ps1`). Sign-in, the owner check and all business data live in the Hub and its server
-gateway at `https://api.currentandcraft.net`; this website holds no Hub code, credentials or analytics on that route.
+The **Employee Login** footer link opens the hosted Hub directly at `https://jarvis-hub-4ae58.web.app/`.
+Firebase handles Google sign-in on that host. An authorized session opens the dashboard. The Hub and its
+server gateway at `https://api.currentandcraft.net` enforce the owner and business checks.
+The Hub is released from `mplepera-ai/Jarvis_Hub` with `scripts/release-standalone.ps1`.
 
-- `employee/index.html`: the entry page (no scripts; `noindex`, no referrer).
-- `employee/portal.css`: its styling.
-- An **Employee Login** footer link on the public pages.
+The static `/employee/` page remains available for existing bookmarks and links to the same Firebase Hub.
+It uses `employee/index.html` and `employee/portal.css`, with indexing and referrer sharing disabled.
 
 The earlier same-origin copy of the Hub under `/employee/hub/` and its sign-in script were retired: the hosted Hub is
 the single frontend, so Hub releases never require copying files into this website. Access to private records is

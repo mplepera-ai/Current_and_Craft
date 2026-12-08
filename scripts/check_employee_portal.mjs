@@ -10,8 +10,22 @@ assert.doesNotMatch(html,/<script|<iframe|http-equiv="refresh"|[?&](token|jwt|cr
 assert.doesNotMatch(html,/id="sign-in"|id="sign-out"|src="portal\.js"/);
 const csp=html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/)?.[1];
 assert.ok(csp);
-for(const policy of ["default-src 'none'", "script-src 'none'", "connect-src 'none'", "frame-src 'none'"]) assert.ok(csp.includes(policy));
-for(const file of ['index.html','games.html','engineering.html']){
- assert.match(readFileSync(resolve(root,file),'utf8'),/href="employee\/"[^>]*>Employee Login/);
+const policies = new Map(csp.split(';').map(directive => {
+  const [name, ...value] = directive.trim().split(/\s+/);
+  return [name, value.join(' ')];
+}));
+assert.equal(policies.get('default-src'), "'none'");
+for (const name of ['script-src', 'connect-src', 'child-src', 'frame-src']) {
+  assert.equal(policies.get(name) ?? policies.get('default-src'), "'none'", name);
 }
-console.log('PASS: independent Hub link, no duplicated sign-in, token transfer or external page scripts');
+const employeeLinkPages = ['404.html', 'contact.html', 'copestone.html', 'engineering.html', 'games.html',
+  'index.html', 'privacy.html', 'project-management.html', 'reamwright.html', 'stagewick.html',
+  'stormroute.html', 'tresanor.html'];
+for (const file of employeeLinkPages) {
+  const page = readFileSync(resolve(root, file), 'utf8');
+  const entry = page.match(/<a\b(?=[^>]*>Employee Login<\/a>)[^>]+>/)?.[0];
+  assert.ok(entry, `Employee Login is missing from ${file}`);
+  assert.match(entry, /\bhref="https:\/\/jarvis-hub-4ae58\.web\.app\/"/);
+  assert.match(entry, /\breferrerpolicy="no-referrer"/);
+}
+console.log('PASS: Employee Login links directly to Firebase Hub and the legacy entry uses the same Hub');
