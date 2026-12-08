@@ -1,0 +1,7 @@
+{
+  "_readme": "Values every game's privacy policy uses unless its games/<slug>.json sets its own under \"fields\". The text is HTML.",
+  "saved_settings": "sound and ambient volume, vibration, reduced motion, and your answers to in-game questions.",
+  "ad_content_rating": "G",
+  "remove_ads_name": "Remove ads",
+  "audience": "Its target audience on Google Play is ages 13 and over, and it is not directed at children under 13."
+}

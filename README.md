@@ -12,7 +12,7 @@ Static company website for engineering software, project management, and games a
 - `tresanor.html` — product information, captured public-demo imagery, public demo links, and the existing Google pricing form.
 - `contact.html` — accessible, product-prefilled email draft with an independent copy fallback; the website does not send messages.
 - `privacy.html` — website privacy notice and analytics preferences.
-- `plowline/privacy.html` — Plowline (Android game) privacy policy, served at `https://currentandcraft.net/plowline/privacy`. See "App and game privacy policies" below.
+- `plowline/privacy.html`, `culvertquest/privacy.html` — game privacy policies, served at `https://currentandcraft.net/plowline/privacy` and `https://currentandcraft.net/culvertquest/privacy`, built from one shared template in `scripts/app_privacy/`. See "App and game privacy policies" below.
 - `assets/app-privacy.css` — shared layout for app and game privacy policies.
 - `app-ads.txt` — AdMob seller authorization file for the games' ads, served at `https://currentandcraft.net/app-ads.txt`. See "app-ads.txt" below.
 - `404.html` — branded missing-page recovery with root-relative links for nested invalid URLs.
@@ -145,21 +145,42 @@ day or more.
 
 ## App and game privacy policies
 
-Each app or game that needs its own privacy policy (for example for its Google Play
-listing and its in-app Privacy Policy link) gets a folder named after it with a
-`privacy.html` page. GitHub Pages serves `<app>/privacy.html` at the extensionless
-address `https://currentandcraft.net/<app>/privacy`, which is the address to give
-Google Play and to put in the app.
+Each app or game gets a privacy policy at `https://currentandcraft.net/<app>/privacy` (GitHub
+Pages serves `<app>/privacy.html` at that extensionless address). That is the address to give
+Google Play and to put in the game's descriptor, so its Settings screen links to it.
 
-To add one: copy `plowline/privacy.html` into a new folder, rewrite every section from
-that app's own code and SDK settings (do not carry over Plowline's statements), set its
-canonical and `og:url` to the extensionless address, add the page to `APP_POLICIES` in
-`scripts/check_marketing_site.py` and its address to `sitemap.xml`, then run
-`python scripts/check_marketing_site.py`. These pages use root-relative links (`/assets/...`)
-because they sit one folder down, load no analytics, and need no sign-in.
+The pages are **built, not hand-edited**. One shared template holds the common text, and each
+game has a small data file with its own details and overrides:
+
+- `scripts/app_privacy/policy-template.html` — the shared policy, with `{{field}}` placeholders
+  and sections marked `<!-- section: id -->` ... `<!-- /section -->`.
+- `scripts/app_privacy/shared.json` — values every game uses unless it sets its own.
+- `scripts/app_privacy/games/<app>.json` — one game: `slug` (its address), `name`, `package_id`,
+  `effective_date`, `description`, `meta_description`, `status` (`final` or `provisional`),
+  `internal_notes`, game-specific `fields`, and optional `section_overrides` / `omit_sections`.
+- `scripts/build_app_privacy.py` — writes `<app>/privacy.html` for every game file
+  (`--check` changes nothing and fails if a page is out of date).
+
+Game-specific overrides: change a placeholder under `fields` (for example what the game saves,
+its ad formats or its audience sentence), replace a whole section with `section_overrides`
+(sections: summary, on-device, no-accounts, advertising, ad-choices, purchases, statistics,
+permissions, sharing, retention, children, security, contact, changes), or drop one with
+`omit_sections`. A game with no ads or no purchase must also override the summary, sharing and
+permissions sections, which mention them. The contents list is built from the sections kept.
+
+`"status": "provisional"` is internal only: it adds an HTML comment to the page source and never
+shows on the page. Use it for a game still in development, and set it to `final` after checking
+the policy against the release build. `internal_notes` are never published on the page.
+
+To add a game: copy `scripts/app_privacy/games/culvertquest.json` to `<new-slug>.json`, rewrite
+its values from that game's own code and SDK settings, run `python scripts/build_app_privacy.py`,
+add the address to `sitemap.xml`, then run `python scripts/check_marketing_site.py`. The checker
+finds the game files by itself and fails if a page is out of date with its template. To change
+text shared by every game, edit the template and rebuild; every page updates together. These
+pages use root-relative links (`/assets/...`), load no analytics, and need no sign-in.
 
 The Plowline policy was written from the game's source in `mplepera-ai/casual-puzzle-games`
 (AdMob and consent setup, Google Play Billing, the switched-off statistics feature, local
 saves and Android permissions). Update it, and its effective date, whenever the game adds an
-ad network, turns statistics on, or changes what it stores or sends.
-
+ad network, turns statistics on, or changes what it stores or sends. The Culvert Quest policy is
+provisional: the game is in development, so check it against its final build before Google Play.
