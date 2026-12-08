@@ -1,0 +1,18 @@
+{
+  "slug": "plowline",
+  "name": "Plowline",
+  "package_id": "com.currentcraft.plowline",
+  "status": "final",
+  "effective_date": "December 8, 2026",
+  "description": "a snow-plow puzzle game for Android",
+  "meta_description": "How the Plowline puzzle game for Android handles game progress, Google AdMob advertising, Google Play purchases and your privacy choices.",
+  "internal_notes": [
+    "Written December 8, 2026 from the game's source in mplepera-ai/casual-puzzle-games (AdMob with Google UMP consent, Google Play Billing 'Remove ads', statistics built but off, local saves only, Android backup off).",
+    "Update this file and the effective date before releasing a build that adds an ad network, turns statistics on, or changes what the game stores or sends."
+  ],
+  "fields": {
+    "saved_progress": "which levels you have cleared, your best star rating on each level, in-game credits, hints, and the vehicles you have unlocked and chosen.",
+    "ad_formats": "Full-screen ads may appear between levels, and you can choose to watch optional reward videos for in-game bonuses.",
+    "remove_ads_effect": "turns off the ads that appear between levels and on menus. Optional reward videos remain available only if you choose to watch them."
+  }
+}

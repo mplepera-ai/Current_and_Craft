@@ -24,9 +24,16 @@ PAGES = (
 )
 CANONICAL = 'https://currentandcraft.net/'
 # App and game privacy policies: one folder per app, page <app>/privacy.html, served by
-# GitHub Pages at the extensionless address /<app>/privacy. Add each new app here.
+# GitHub Pages at the extensionless address /<app>/privacy. They are built from one shared
+# template by scripts/build_app_privacy.py, and listed here from its game files
+# (scripts/app_privacy/games/<app>.json), so a new game needs no change in this file.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_app_privacy  # noqa: E402
+
+APP_POLICY_GAMES = build_app_privacy.load_games()
 APP_POLICIES = {
-    'plowline/privacy.html': CANONICAL + 'plowline/privacy',
+    build_app_privacy.page_for(game['slug']): build_app_privacy.url_for(game['slug'])
+    for game in APP_POLICY_GAMES
 }
 CHECKED = PAGES + tuple(APP_POLICIES)
 # The AdMob publisher entry for Current & Craft's games (Google's certification authority id).
@@ -212,6 +219,16 @@ def check():
                 expected = hashlib.sha256(target.read_bytes()).hexdigest()[:12]
                 if given != 'v=' + expected:
                     fail(f'asset fingerprint for {url} must be v={expected}')
+    # Each app policy page must match what the shared template builds from its game file.
+    for game in APP_POLICY_GAMES:
+        page = build_app_privacy.page_for(game['slug'])
+        try:
+            built = build_app_privacy.render(game)
+        except build_app_privacy.PolicyError as problem:
+            issues.append(f'{page}: {problem}')
+            continue
+        if (ROOT / page).read_text(encoding='utf-8') != built:
+            issues.append(f'{page}: out of date with its template; run python scripts/build_app_privacy.py')
     # Site discovery is explicit: all eleven public marketing pages, no error page.
     try:
         tree = ET.parse(ROOT / 'sitemap.xml')

@@ -1,0 +1,19 @@
+{
+  "slug": "culvertquest",
+  "name": "Culvert Quest",
+  "package_id": "com.currentcraft.culvertquest",
+  "status": "provisional",
+  "effective_date": "December 8, 2026",
+  "description": "a stormwater puzzle game for Android",
+  "meta_description": "How the Culvert Quest puzzle game for Android handles game progress, Google AdMob advertising, Google Play purchases and your privacy choices.",
+  "internal_notes": [
+    "PROVISIONAL. Culvert Quest is in development: no game code existed when this was written (December 8, 2026). This policy assumes what its concept brief (docs/culvert-quest/CONCEPT.md in mplepera-ai/casual-puzzle-games) and the shared game kernel do today: free with Google AdMob ads and Google UMP consent, one 'Remove ads' purchase through Google Play Billing, the shared statistics feature switched off, saves on the device only, Android backup off, the same Android permissions as Plowline, and a 13+ Google Play target audience.",
+    "Not confirmed by code yet: the package name (proposed, final at the first build), whether reward videos and in-game rewards exist, exactly what the save file holds, the ad formats and the permissions in its own export preset.",
+    "Before submitting to Google Play: compare every section with the final build, update the effective date, set status to final, rebuild, and update the game's Data safety answers to match."
+  ],
+  "fields": {
+    "saved_progress": "which levels you have cleared, your best star rating on each level, and any in-game rewards you have earned.",
+    "ad_formats": "Full-screen ads may appear between levels, and the game may offer optional reward videos that you can choose to watch for in-game bonuses.",
+    "remove_ads_effect": "turns off the full-screen ads between levels and any banner ads. Optional reward videos, if offered, remain available only if you choose to watch them."
+  }
+}
