@@ -29,6 +29,8 @@ APP_POLICIES = {
     'plowline/privacy.html': CANONICAL + 'plowline/privacy',
 }
 CHECKED = PAGES + tuple(APP_POLICIES)
+# The AdMob publisher entry for Current & Craft's games (Google's certification authority id).
+ADMOB_RECORD = 'google.com, pub-4433661663415971, DIRECT, f08c47fec0942fa0'
 
 
 class Document(HTMLParser):
@@ -221,6 +223,27 @@ def check():
         issues.append('sitemap missing or invalid XML')
     if 'Sitemap: ' + CANONICAL + 'sitemap.xml' not in (ROOT / 'robots.txt').read_text():
         issues.append('robots.txt missing canonical sitemap URL')
+    # app-ads.txt: the AdMob seller file the crawler reads at https://currentandcraft.net/app-ads.txt
+    try:
+        app_ads = (ROOT / 'app-ads.txt').read_bytes().decode('ascii')
+    except OSError:
+        issues.append('app-ads.txt is missing from the site root')
+    except UnicodeDecodeError:
+        issues.append('app-ads.txt must be plain ASCII (no byte-order mark or special characters)')
+    else:
+        records = []
+        for number, raw_line in enumerate(app_ads.splitlines(), 1):
+            line = raw_line.split('#')[0].strip()
+            if not line:
+                continue
+            fields = [part.strip() for part in line.split(',')]
+            if len(fields) not in (3, 4) or not all(fields[:3]) or fields[2].upper() not in ('DIRECT', 'RESELLER'):
+                issues.append(f'app-ads.txt line {number} is not "domain, publisher id, DIRECT or RESELLER[, certification id]"')
+            records.append(', '.join(fields))
+        if ADMOB_RECORD not in records:
+            issues.append(f'app-ads.txt is missing the AdMob record: {ADMOB_RECORD}')
+        if not app_ads.endswith('\n'):
+            issues.append('app-ads.txt must end with a newline')
     return stats, issues
 
 
