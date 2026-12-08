@@ -12,6 +12,8 @@ Static company website for engineering software, project management, and games a
 - `tresanor.html` — product information, captured public-demo imagery, public demo links, and the existing Google pricing form.
 - `contact.html` — accessible, product-prefilled email draft with an independent copy fallback; the website does not send messages.
 - `privacy.html` — website privacy notice and analytics preferences.
+- `plowline/privacy.html` — Plowline (Android game) privacy policy, served at `https://currentandcraft.net/plowline/privacy`. See "App and game privacy policies" below.
+- `assets/app-privacy.css` — shared layout for app and game privacy policies.
 - `404.html` — branded missing-page recovery with root-relative links for nested invalid URLs.
 - `assets/styles.css` — shared Ink & Brass design tokens, layout, components, and responsive rules.
 - `assets/catalog.css` — engineering and games/everyday-app catalog layouts.
@@ -127,3 +129,24 @@ Before publishing related content or links, run
 `python scripts/check_marketing_site.py` and visually inspect the marketing pages
 in a browser, including keyboard focus, forced colors, and the mobile menu.
 Details and verification boundaries are in `docs/PRODUCT_PAGE_COMPLETION.md`.
+
+## App and game privacy policies
+
+Each app or game that needs its own privacy policy (for example for its Google Play
+listing and its in-app Privacy Policy link) gets a folder named after it with a
+`privacy.html` page. GitHub Pages serves `<app>/privacy.html` at the extensionless
+address `https://currentandcraft.net/<app>/privacy`, which is the address to give
+Google Play and to put in the app.
+
+To add one: copy `plowline/privacy.html` into a new folder, rewrite every section from
+that app's own code and SDK settings (do not carry over Plowline's statements), set its
+canonical and `og:url` to the extensionless address, add the page to `APP_POLICIES` in
+`scripts/check_marketing_site.py` and its address to `sitemap.xml`, then run
+`python scripts/check_marketing_site.py`. These pages use root-relative links (`/assets/...`)
+because they sit one folder down, load no analytics, and need no sign-in.
+
+The Plowline policy was written from the game's source in `mplepera-ai/casual-puzzle-games`
+(AdMob and consent setup, Google Play Billing, the switched-off statistics feature, local
+saves and Android permissions). Update it, and its effective date, whenever the game adds an
+ad network, turns statistics on, or changes what it stores or sends.
+

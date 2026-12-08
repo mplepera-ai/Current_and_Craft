@@ -1,0 +1,18 @@
+/* Current & Craft — shared layout for app and game privacy policies (/<app>/privacy). */
+.app-policy .policy-meta { margin-bottom: 28px; padding: 16px 18px; border: 1px solid var(--color-line); border-radius: var(--radius); background: var(--color-paper); }
+.app-policy .policy-meta p { margin: 0 0 6px; }
+.app-policy .policy-meta p:last-child { margin-bottom: 0; }
+.app-policy h3 { margin: 24px 0 10px; font-size: 20px; }
+.app-policy ul { margin: 0 0 20px; padding-left: 22px; color: var(--color-muted); }
+.app-policy li { margin-bottom: 8px; }
+.app-policy li:last-child { margin-bottom: 0; }
+.app-policy strong { color: var(--color-ink); }
+.app-policy .policy-contents { margin-bottom: 8px; }
+.app-policy .policy-contents ol { margin: 0 0 20px; padding-left: 22px; columns: 2 260px; column-gap: 32px; color: var(--color-muted); }
+.app-policy .policy-contents li { margin-bottom: 4px; break-inside: avoid; }
+.app-policy .table-scroll { margin: 0 0 20px; overflow-x: auto; }
+.app-policy table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.app-policy caption { margin-bottom: 8px; color: var(--color-muted); text-align: left; }
+.app-policy th, .app-policy td { padding: 10px 12px; border: 1px solid var(--color-line); text-align: left; vertical-align: top; }
+.app-policy th { background: var(--color-soft); color: var(--color-ink); font-weight: 600; }
+.app-policy td { color: var(--color-muted); }
