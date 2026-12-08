@@ -14,6 +14,7 @@ Static company website for engineering software, project management, and games a
 - `privacy.html` — website privacy notice and analytics preferences.
 - `plowline/privacy.html` — Plowline (Android game) privacy policy, served at `https://currentandcraft.net/plowline/privacy`. See "App and game privacy policies" below.
 - `assets/app-privacy.css` — shared layout for app and game privacy policies.
+- `app-ads.txt` — AdMob seller authorization file for the games' ads, served at `https://currentandcraft.net/app-ads.txt`. See "app-ads.txt" below.
 - `404.html` — branded missing-page recovery with root-relative links for nested invalid URLs.
 - `assets/styles.css` — shared Ink & Brass design tokens, layout, components, and responsive rules.
 - `assets/catalog.css` — engineering and games/everyday-app catalog layouts.
@@ -129,6 +130,18 @@ Before publishing related content or links, run
 `python scripts/check_marketing_site.py` and visually inspect the marketing pages
 in a browser, including keyboard focus, forced colors, and the mobile menu.
 Details and verification boundaries are in `docs/PRODUCT_PAGE_COMPLETION.md`.
+
+## app-ads.txt
+
+`app-ads.txt` sits in the repository root so GitHub Pages serves it at
+`https://currentandcraft.net/app-ads.txt`. AdMob reads it from the developer website named in a
+game's Google Play listing, so that listing's website must be `https://currentandcraft.net`. It holds one
+line per ad seller, in the form `domain, publisher id, DIRECT or RESELLER, certification id`; today it
+has only Google AdMob (publisher `pub-4433661663415971`). Keep it plain ASCII, one record per line, and
+do not add it to `sitemap.xml`. Add a line only when a new ad network or mediation partner is set up,
+using the exact line that network publishes. `python scripts/check_marketing_site.py` checks the file.
+AdMob shows the verification status per app in its console after the game is published; that can take a
+day or more.
 
 ## App and game privacy policies
 
