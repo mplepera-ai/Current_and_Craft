@@ -3,16 +3,18 @@
   "name": "Plowline",
   "package_id": "com.currentcraft.plowline",
   "status": "final",
-  "effective_date": "December 8, 2026",
+  "effective_date": "December 9, 2026",
   "description": "a snow-plow puzzle game for Android",
   "meta_description": "How the Plowline puzzle game for Android handles game progress, Google AdMob advertising, Google Play purchases and your privacy choices.",
   "internal_notes": [
     "Written December 8, 2026 from the game's source in mplepera-ai/casual-puzzle-games (AdMob with Google UMP consent, Google Play Billing 'Remove ads', statistics built but off, local saves only, Android backup off).",
-    "Update this file and the effective date before releasing a build that adds an ad network, turns statistics on, or changes what the game stores or sends."
+    "Update this file and the effective date before releasing a build that adds an ad network, turns statistics on, or changes what the game stores or sends.",
+    "December 9, 2026: the game now downloads plowline/ad_settings.json from this website (remote ad settings, casual-puzzle-games docs/AD_TUNING.md); the permissions line says so."
   ],
   "fields": {
     "saved_progress": "which levels you have cleared, your best star rating on each level, in-game credits, hints, and the vehicles you have unlocked and chosen.",
     "ad_formats": "Full-screen ads may appear between levels, and you can choose to watch optional reward videos for in-game bonuses.",
-    "remove_ads_effect": "turns off the ads that appear between levels and on menus. Optional reward videos remain available only if you choose to watch them."
+    "remove_ads_effect": "turns off the ads that appear between levels and on menus. Optional reward videos remain available only if you choose to watch them.",
+    "network_use": "to load ads, to communicate with Google Play, and to download a small file of ad-timing settings (numbers only, such as how often ads may appear) from our website at most every 12 hours. The app sends no game data with that request; like any website, our host (GitHub Pages) receives your device’s IP address and basic request details, and we do not use them to identify you."
   }
 }
