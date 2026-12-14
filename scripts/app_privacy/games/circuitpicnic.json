@@ -1,0 +1,21 @@
+{
+  "slug": "circuitpicnic",
+  "name": "Circuit Picnic",
+  "package_id": "com.currentcraft.circuitpicnic",
+  "status": "provisional",
+  "effective_date": "December 14, 2026",
+  "description": "a circuit-building puzzle game for Android",
+  "meta_description": "How the Circuit Picnic puzzle game for Android handles game progress, Google AdMob advertising, Google Play purchases and your privacy choices.",
+  "internal_notes": [
+    "PROVISIONAL. Written December 14, 2026 from the game's source in mplepera-ai/casual-puzzle-games (games/circuit_picnic, PR 'ads, consent and Remove Ads'): AdMob with Google UMP consent, Google Play Billing 'Remove ads' (product circuit_picnic_remove_ads, one-time), shared statistics feature off, local saves only (progress, stars, collected looks and mastery, local play statistics), Android backup off, remote ad settings URL empty.",
+    "Real ads were still OFF in the shipped settings when this was written (production_ads and compliance_confirmed both false). Do not submit to Google Play until: the Play target-audience answer is final (the audience line below is the company default of 13+ and is NOT confirmed for this game), the Data safety and Ads declarations match this text, and the deployed URL has been opened and checked.",
+    "Circuit Picnic has no banner ads, no app-open ads and no sign-in. Hints are optional: a short reward video or a hint earned by finishing puzzles; a hinted try is capped at two stars. The game never asks for more permissions than the shared kernel's internet, network state and Play Billing.",
+    "Update this file and the effective date before releasing a build that adds an ad network or format, turns statistics on, adds a remote settings file, or changes what the game stores or sends."
+  ],
+  "fields": {
+    "saved_progress": "which puzzles you have finished, your best star rating and fewest moves on each, the looks you have collected and chosen in the Workshop, equipment medals, and simple play statistics shown on the My Stats screen (such as taps, undos and time spent), which stay on your device.",
+    "ad_formats": "Full-screen ads may appear between puzzles, after you finish one and choose to go on. You can also choose to watch optional reward videos to get a hint or ten minutes without ads between puzzles. Ads never appear while you are solving a puzzle, and no ad or purchase changes a puzzle or earns extra stars.",
+    "remove_ads_effect": "turns off the ads that appear between puzzles. Optional reward videos remain available only if you choose to watch them. It does not unlock puzzles, give hints or change your stars."
+  },
+  "omit_sections": []
+}

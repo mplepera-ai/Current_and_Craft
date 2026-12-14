@@ -12,7 +12,7 @@ Static company website for engineering software, project management, and games a
 - `tresanor.html` — product information, captured public-demo imagery, public demo links, and the existing Google pricing form.
 - `contact.html` — accessible, product-prefilled email draft with an independent copy fallback; the website does not send messages.
 - `privacy.html` — website privacy notice and analytics preferences.
-- `plowline/privacy.html`, `culvertquest/privacy.html` — game privacy policies, served at `https://currentandcraft.net/plowline/privacy` and `https://currentandcraft.net/culvertquest/privacy`, built from one shared template in `scripts/app_privacy/`. See "App and game privacy policies" below.
+- `plowline/privacy.html`, `culvertquest/privacy.html`, `circuitpicnic/privacy.html` — game privacy policies, served at `https://currentandcraft.net/plowline/privacy` and `https://currentandcraft.net/culvertquest/privacy`, built from one shared template in `scripts/app_privacy/`. See "App and game privacy policies" below.
 - `assets/app-privacy.css` — shared layout for app and game privacy policies.
 - `app-ads.txt` — AdMob seller authorization file for the games' ads, served at `https://currentandcraft.net/app-ads.txt`. See "app-ads.txt" below.
 - `404.html` — branded missing-page recovery with root-relative links for nested invalid URLs.
