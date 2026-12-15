@@ -1,0 +1,68 @@
+name: Tresanor page preview (temporary)
+# Temporary for the Tresanor page change: before and after pictures of the page, and the field ids of the
+# public pricing form so the page's own quote form can post to it. Sends nothing to the form. Removed before merge.
+on:
+  pull_request:
+    paths: ['tresanor.html', 'assets/products.css', '.github/workflows/tresanor-page-preview.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Read the pricing form's field ids (read only)
+        run: |
+          mkdir -p preview-out
+          curl -fsSL "https://docs.google.com/forms/d/e/1FAIpQLScBwSeAIS_IXDrfAEbyWwCA46WY4fnMRp6IFMAESRqiq7lsaA/viewform" -o /tmp/form.html
+          python3 - <<'PY'
+          import json, re
+          html = open('/tmp/form.html', encoding='utf-8').read()
+          m = re.search(r'FB_PUBLIC_LOAD_DATA_ = (.*?);</script>', html, re.S)
+          data = json.loads(m.group(1))
+          out = {'collects_email_setting': data[1][10][6] if len(data[1]) > 10 and data[1][10] else None, 'questions': []}
+          for q in data[1][1]:
+              if not q[4]: continue
+              for f in q[4]:
+                  out['questions'].append({'title': q[1], 'type': q[3], 'entry': f[0], 'required': f[2],
+                                           'options': [o[0] for o in (f[1] or [])]})
+          print(json.dumps(out, indent=1))
+          open('preview-out/form-fields.json', 'w').write(json.dumps(out, indent=1))
+          PY
+      - name: Serve the candidate
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 > /tmp/preview.log 2>&1 &
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8765/ -o /dev/null
+      - name: Take the pictures
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright-core@1
+          cat > /tmp/shots.cjs <<'JS'
+          const { chromium } = require(process.cwd() + '/node_modules/playwright-core');
+          (async () => {
+            const b = await chromium.launch({ headless: true, executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+            const sites = { before: 'https://currentandcraft.net/tresanor.html', after: 'http://127.0.0.1:8765/tresanor.html' };
+            for (const [name, url] of Object.entries(sites)) for (const vp of [{ n: 'desktop', w: 1440, h: 900 }, { n: 'phone', w: 390, h: 844 }]) {
+              const ctx = await b.newContext({ viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: vp.n === 'phone' ? 2 : 1, reducedMotion: 'reduce' });
+              const pg = await ctx.newPage();
+              await pg.goto(url, { waitUntil: 'networkidle' });
+              await pg.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 150)); } window.scrollTo(0, 0); });
+              await pg.waitForTimeout(1500);
+              await pg.screenshot({ path: `preview-out/${name}-${vp.n}-full.png`, fullPage: true });
+              await pg.locator('#pricing').scrollIntoViewIfNeeded(); await pg.evaluate(() => document.getElementById('pricing').scrollIntoView());
+              await pg.waitForTimeout(1500);
+              await pg.screenshot({ path: `preview-out/${name}-${vp.n}-quote.png` });
+              console.log(name, vp.n, await pg.evaluate(() => document.body.scrollHeight));
+              await ctx.close();
+            }
+            await b.close();
+          })();
+          JS
+          node /tmp/shots.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tresanor-page-preview
+          path: preview-out/
+          retention-days: 7
