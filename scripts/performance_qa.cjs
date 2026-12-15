@@ -109,16 +109,21 @@ async function main(){
       const preview=await page.locator("#inquiry-preview").inputValue();
       record("contact accessible draft preview",preview.includes("Synthetic QA message"),"Local preview only");
     }
-    if(route==="tresanor.html"&&vp.name==="desktop"&&expectRelease){
-      const embed=page.locator(".tr-form-frame iframe");
-      const initiallyDeferred=await embed.count()===0;
-      const [request]=await Promise.all([
-        page.waitForRequest(req=>req.url().startsWith("https://docs.google.com/forms/")&&
-          req.url().includes("embedded=true")),
-        page.getByRole("link",{name:"Request a pricing quote",exact:true}).click()
-      ]);
-      record("Tresanor pricing embed loads at the pricing section",initiallyDeferred&&
-        await embed.getAttribute("title")==="Request a pricing quote",request.url());
+    if(route==="tresanor.html"&&expectRelease){
+      // The quote form is a short native form that posts to the pricing form; nothing is sent here.
+      const form=page.locator("#tr-quote-form");
+      await page.getByRole("link",{name:"Request a pricing quote",exact:true}).click();
+      await page.waitForTimeout(400);
+      const box=await form.boundingBox();
+      const action=await form.getAttribute("action");
+      record(vp.name+" Tresanor quote form fits on one screen",!!box&&box.height<=vp.height-40,box&&Math.round(box.height));
+      record(vp.name+" Tresanor quote form posts to the pricing form",
+        action?.startsWith("https://docs.google.com/forms/")&&action.endsWith("/formResponse")&&
+        await form.getAttribute("target")==="tr-quote-sink",action);
+      await form.locator("[type=submit]").focus();
+      await page.keyboard.press("Enter");
+      record(vp.name+" Tresanor quote required-field keyboard validation",
+        await page.locator("#tr-q-agency").evaluate(el=>!el.validity.valid&&el===document.activeElement),"No quote request sent");
     }
     if(route==="games.html"||route==="engineering.html"){
       const selector=route==="games.html"?'img[alt="Incident Lab promotional scenario artwork"]':"button.ws-art-button img";
@@ -150,10 +155,10 @@ async function main(){
  if(expectRelease){
   await fallback.setViewportSize({width:1440,height:900});
   await fallback.goto(root+"tresanor.html",{waitUntil:"domcontentloaded"});
-  const quoteFallback=fallback.locator(".tr-form-frame noscript iframe");
-  const quoteSource=await quoteFallback.getAttribute("src");
-  record("Tresanor desktop quote fallback without JavaScript",await quoteFallback.isVisible()&&
-    quoteSource?.startsWith("https://docs.google.com/forms/"),quoteSource);
+  const quoteFallback=fallback.locator("#tr-quote-form");
+  const quoteAction=await quoteFallback.getAttribute("action");
+  record("Tresanor quote form without JavaScript",await quoteFallback.isVisible()&&
+    quoteAction?.startsWith("https://docs.google.com/forms/")&&await quoteFallback.getAttribute("target")==="_blank",quoteAction);
  }
  await noJs.close();
  await browser.close();
