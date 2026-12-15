@@ -115,6 +115,7 @@
 }
 .tr-about h2 { margin-bottom: 0; }
 .tr-about p { margin: 0 0 12px; }
+.tr-about .tr-actions { margin: 20px 0 12px; }
 
 /* The quote request: a short form that fits on one screen. */
 .tr-quote {
