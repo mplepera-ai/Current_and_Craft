@@ -19,7 +19,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = (
     'index.html', 'engineering.html', 'stormroute.html', 'copestone.html', 'reamwright.html',
-    'project-management.html', 'games.html', 'tresanor.html', 'stagewick.html',
+    'project-management.html', 'games.html', 'tresanor.html', 'exfiltration-trench-design.html', 'capital-improvement-plan.html', 'stagewick.html',
     'privacy.html', 'contact.html', '404.html',
 )
 CANONICAL = 'https://currentandcraft.net/'
