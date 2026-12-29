@@ -1,0 +1,22 @@
+{
+  "slug": "snapsprout",
+  "name": "Snap Sprout",
+  "package_id": "com.currentcraft.snapsprout",
+  "status": "provisional",
+  "effective_date": "December 19, 2026",
+  "description": "a plant-growing arcade puzzle game for Android",
+  "meta_description": "How the Snap Sprout plant-growing game for Android handles game progress, Google AdMob advertising, Google Play purchases and your privacy choices.",
+  "internal_notes": [
+    "PROVISIONAL. Written December 19, 2026 from the game's source in mplepera-ai/casual-puzzle-games (games/snap_sprout, kernel/arcade): AdMob with Google UMP consent through the shared ads service, Google Play Billing 'Remove ads' (product snap_sprout_remove_ads, one-time), statistics off (analytics.enabled false, endpoint empty), remote ad settings URL empty, local saves only, Android backup off, data removed on uninstall.",
+    "Real ads are OFF in the shipped settings (production_ads and compliance_confirmed both false) and the AdMob ids for this game are still empty. Do not submit to Google Play until: the Play target-audience answer is final (13+ is the company default and NOT confirmed for this game), the Data safety and Ads declarations match this text, and the deployed URL has been opened and checked.",
+    "The game keeps a small crash log on the device (last few notes: screen, frame rate, memory, node count) shown only in test builds; it is never sent anywhere. No banner or app-open ads. Rewarded videos are optional: a second chance in endless or today's garden (which never sets a best score) or ten minutes without ads.",
+    "Update this file and the effective date before releasing a build that adds an ad network or format, turns statistics on, adds a remote settings file, or changes what the game stores or sends."
+  ],
+  "fields": {
+    "saved_progress": "your best scores and heights, today's best, the sunlight you have gathered, which challenges you have finished and your best star rating on each, the plants and planters you have earned and chosen, and a short technical log (which screen was open, frame rate and memory use) that helps us find crashes in test builds.",
+    "saved_settings": "whether sound effects, music, vibration and animation are on, and whether you have seen the How to play card.",
+    "ad_formats": "Full-screen ads may appear between games, after a climb ends and you choose to go on. You can also choose to watch optional reward videos for a second chance on a climb or for ten minutes without ads between games. Ads never appear while you are playing, and a second chance never counts towards your best score.",
+    "remove_ads_effect": "turns off the ads that appear between games and makes the second chance free. It does not unlock plants, planters or challenges, or change your scores or stars."
+  },
+  "omit_sections": []
+}
