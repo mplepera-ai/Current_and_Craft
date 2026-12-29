@@ -1,0 +1,22 @@
+{
+  "slug": "swipesilo",
+  "name": "Swipe Silo",
+  "package_id": "com.currentcraft.swipesilo",
+  "status": "provisional",
+  "effective_date": "December 29, 2026",
+  "description": "a farm puzzle game for Android",
+  "meta_description": "How the Swipe Silo puzzle game for Android handles game progress, Google AdMob advertising, Google Play purchases and your privacy choices.",
+  "internal_notes": [
+    "PROVISIONAL. Written December 29, 2026 from the game's source in mplepera-ai/casual-puzzle-games at main (games/swipe_silo, kernel/arcade): AdMob through the shared ads kernel with Google UMP consent and a Privacy and ad choices button, Google Play Billing 'Remove ads' (product swipe_silo_remove_ads, one-time), shared statistics feature off, remote ad settings URL empty, local saves only, Android backup off and data not kept on uninstall, permissions internet, network state and vibration (plus Play Billing and the advertising ID added by the plugins).",
+    "Real ads were still OFF in the game's settings when this was written (production_ads and compliance_confirmed both false, AdMob ids empty). The audience line is the company default of 13+ and must match the Play target-audience answer.",
+    "Swipe Silo has no banner ads, no app-open ads and no sign-in. Three hints come free; after that a hint costs an optional reward video, and Remove ads makes hints free. A small on-device test log (trace.txt, which screen was open, frame rate and memory) is kept for Settings > Test diagnostics and is never sent.",
+    "Update this file and the effective date before releasing a build that adds an ad network or format, turns statistics on, adds a remote settings file, or changes what the game stores or sends."
+  ],
+  "fields": {
+    "saved_progress": "which puzzles you have finished, your best star rating on each, how many free hints you have left, simple play statistics shown on the My play stats screen (such as swipes, undos, hints and time spent), and a short log of which screen was open and how smoothly the game ran, kept only to show what happened after a crash on the Test diagnostics screen. These stay on your device unless you copy your play statistics yourself.",
+    "saved_settings": "sound, music, vibration, reduced motion and the summer or autumn look.",
+    "ad_formats": "Full-screen ads may appear between puzzles, after you finish one and choose to go on. You can also choose to watch optional reward videos to get a hint or ten minutes without ads between puzzles. Ads never appear while you are solving a puzzle, and no ad changes a puzzle or your stars.",
+    "remove_ads_effect": "turns off the ads that appear between puzzles and makes hints free. Optional reward videos remain available only if you choose to watch them. It does not unlock puzzles or change your stars."
+  },
+  "omit_sections": []
+}
